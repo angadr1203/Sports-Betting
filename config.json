@@ -23,7 +23,8 @@
       "espn": "football/nfl",
       "markets": [
         "h2h",
-        "spreads"
+        "spreads",
+        "totals"
       ],
       "injuries": true
     },
@@ -32,9 +33,16 @@
       "espn": "basketball/nba",
       "markets": [
         "h2h",
-        "spreads"
+        "spreads",
+        "totals"
       ],
-      "injuries": true
+      "injuries": true,
+      "props": {
+        "markets": [
+          "player_points"
+        ],
+        "games": 3
+      }
     },
     "mma_mixed_martial_arts": {
       "label": "UFC",
@@ -47,7 +55,8 @@
       "label": "Premier League",
       "espn": "soccer/eng.1",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 39
     },
@@ -55,7 +64,8 @@
       "label": "La Liga",
       "espn": "soccer/esp.1",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 140
     },
@@ -63,7 +73,8 @@
       "label": "Serie A",
       "espn": "soccer/ita.1",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 135
     },
@@ -71,7 +82,8 @@
       "label": "Bundesliga",
       "espn": "soccer/ger.1",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 78
     },
@@ -79,7 +91,8 @@
       "label": "Ligue 1",
       "espn": "soccer/fra.1",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 61
     },
@@ -87,7 +100,8 @@
       "label": "Champions League",
       "espn": "soccer/uefa.champions",
       "markets": [
-        "h2h"
+        "h2h",
+        "totals"
       ],
       "apifootball": 2
     }
@@ -127,6 +141,13 @@
       "name": "Value bets",
       "min_ev": 0.02,
       "max_picks": 6,
+      "kelly_fraction": 0.25
+    },
+    "props": {
+      "name": "NBA player points",
+      "min_ev": 0.02,
+      "min_books": 3,
+      "max_picks": 5,
       "kelly_fraction": 0.25
     }
   }

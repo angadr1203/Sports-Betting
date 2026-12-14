@@ -38,6 +38,23 @@ def odds(sport, markets, bookmakers):
     return r.json()
 
 
+def event_odds(sport, event_id, markets, bookmakers):
+    """Odds for one event, needed for player props. Costs one credit per market."""
+    global credits_left
+    h = {"x-api-key": os.environ.get("ODDS_API_KEY", "proxy-injected")}
+    r = _get(f"{ODDS}/sports/{sport}/events/{event_id}/odds", h, {
+        "markets": ",".join(markets),
+        "bookmakers": ",".join(bookmakers[:10]),
+        "oddsFormat": "decimal",
+    })
+    credits_left = int(r.headers.get("x-requests-remaining", credits_left or 0))
+    return r.json()
+
+
+def espn_summary(path, event_id):
+    return _get(f"{ESPN}/{path}/summary", params={"event": event_id}).json()
+
+
 def odds_credits():
     """Remaining monthly credits, read from the free events call's headers."""
     global credits_left

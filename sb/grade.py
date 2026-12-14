@@ -52,6 +52,12 @@ def grade_pick(p, cfg, cache):
         return "P"
     if st.get("state") != "post":
         return None
+    if p["market"] == "totals":
+        tot = sides[0][1] + sides[1][1]
+        diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
+        return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["market"].startswith("player_"):
+        return _grade_prop(p, path, comp["id"])
     if p["team"] == "Draw":
         return "W" if sides[0][1] is not None and sides[0][1] == sides[1][1] else "L"
     mine = max(sides, key=lambda x: sim(x[0], p["team"]))
@@ -63,6 +69,29 @@ def grade_pick(p, cfg, cache):
         return "W" if mine[2] else "L" if other[2] else "P"
     return "W" if mine[2] else "L"
     return None
+
+
+STAT_KEYS = {"player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists"}
+
+
+def _grade_prop(p, path, event_id):
+    try:
+        box = feeds.espn_summary(path, event_id)["boxscore"]["players"]
+    except Exception:
+        return None
+    key = STAT_KEYS.get(p["market"])
+    for team in box:
+        for block in team.get("statistics", []):
+            keys = block.get("keys", [])
+            for a in block.get("athletes", []):
+                if sim(a["athlete"]["displayName"], p["player"]) < 0.6:
+                    continue
+                if a.get("didNotPlay") or not a.get("stats") or key not in keys:
+                    return "P"
+                val = float(a["stats"][keys.index(key)])
+                diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
+                return "W" if diff > 0 else "L" if diff < 0 else "P"
+    return "P"  # player not in the box score: did not dress
 
 
 def grade_day(day, cfg, cache):
@@ -87,7 +116,7 @@ def bets(day):
     """Every 1-unit bet a day's card made, with its result and profit in units."""
     picks = day["picks"]
     out = []
-    for tier in ("straight", "value"):
+    for tier in ("straight", "value", "props"):
         for pid in day["tiers"].get(tier) or []:
             p = picks[pid]
             r = p.get("result")

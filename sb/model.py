@@ -51,18 +51,39 @@ def american(d):
     return f"+{round((d - 1) * 100)}" if d >= 2 else f"-{round(100 / (d - 1))}"
 
 
-def _book_probs(book, market_key, point_of):
-    """No-vig probabilities {(name, point): p} for one book's market. point_of filters spreads."""
+def _same_line(mkey, x, o):
+    """Outcomes priced against each other: same player and line (spreads: the mirrored line)."""
+    if mkey == "h2h":
+        return True
+    if x.get("description") != o.get("description"):
+        return False
+    if mkey == "spreads":
+        return abs(x.get("point", 0)) == abs(o.get("point", 0))
+    return x.get("point") == o.get("point")
+
+
+def _book_prob(book, mkey, o):
+    """One book's no-vig probability for outcome o, or None if it doesn't price the same line."""
     for m in book.get("markets", []):
-        if m["key"] != market_key:
+        if m["key"] != mkey:
             continue
-        outs = m["outcomes"]
-        if point_of is not None:
-            if not any(o["name"] == point_of[0] and o.get("point") == point_of[1] for o in outs):
-                return {}
-        tot = sum(1 / o["price"] for o in outs)
-        return {(o["name"], o.get("point")): (1 / o["price"]) / tot for o in outs}
-    return {}
+        outs = [x for x in m["outcomes"] if _same_line(mkey, x, o)]
+        me = [x for x in outs if x["name"] == o["name"] and x.get("point") == o.get("point")]
+        if len(outs) < 2 or not me:
+            return None
+        return (1 / me[0]["price"]) / sum(1 / x["price"] for x in outs)
+    return None
+
+
+def _label(mkey, o):
+    if mkey == "h2h":
+        return o["name"]
+    if mkey == "spreads":
+        return f'{o["name"]} {o["point"]:+g}'
+    if mkey == "totals":
+        return f'{o["name"]} {o["point"]:g}'
+    stat = mkey.replace("player_", "")
+    return f'{o.get("description", "")} {o["name"].lower()} {o["point"]:g} {stat}'
 
 
 def candidates(event, cfg, sport_key):
@@ -73,28 +94,31 @@ def candidates(event, cfg, sport_key):
     for my in mine:
         for m in my.get("markets", []):
             for o in m["outcomes"]:
-                key = (o["name"], o.get("point"))
-                point_of = key if m["key"] == "spreads" else None
                 sharp = [p for k in cfg["sharp_books"] if k in books
-                         for p in [_book_probs(books[k], m["key"], point_of).get(key)] if p]
+                         for p in [_book_prob(books[k], m["key"], o)] if p]
                 ref = [p for k in cfg["reference_books"] + cfg["my_books"] if k in books
-                       for p in [_book_probs(books[k], m["key"], point_of).get(key)] if p]
-                probs = sharp or ref
+                       for p in [_book_prob(books[k], m["key"], o)] if p]
+                if m["key"].startswith("player_"):
+                    # No exchange prices props: use every other book's no-vig price, not FanDuel's own.
+                    probs = sharp + [p for k in cfg["reference_books"] if k in books
+                                     for p in [_book_prob(books[k], m["key"], o)] if p]
+                else:
+                    probs = sharp or ref
                 if not probs:
                     continue
                 p = sum(probs) / len(probs)
                 d = o["price"]
-                sel = o["name"] if m["key"] == "h2h" else f'{o["name"]} {o["point"]:+g}'
+                player = o.get("description")
                 out.append({
-                    "id": f'{event["id"]}:{m["key"]}:{o["name"]}:{o.get("point", "")}',
+                    "id": f'{event["id"]}:{m["key"]}:{player or ""}:{o["name"]}:{o.get("point", "")}',
                     "event_id": event["id"], "sport": sport_key, "league": cfg["sports"][sport_key]["label"],
                     "event": f'{event["away_team"]} at {event["home_team"]}',
                     "home": event["home_team"], "away": event["away_team"],
                     "commence": event["commence_time"], "market": m["key"],
-                    "team": o["name"], "point": o.get("point"), "selection": sel,
+                    "team": o["name"], "player": player, "point": o.get("point"), "selection": _label(m["key"], o),
                     "book": my["key"], "odds": d, "american": american(d),
                     "fair_p": round(p, 4), "fair_american": american(1 / p),
-                    "ev": round(p * d - 1, 4), "sharp": bool(sharp),
+                    "ev": round(p * d - 1, 4), "sharp": bool(sharp), "n_books": len(probs),
                     "flags": [],
                 })
     return out
@@ -104,6 +128,13 @@ def apply_injuries(cands, espn_inj, soccer_inj):
     """Flag picks whose team has uncertain players. Markets price confirmed absences; a
     questionable star is the main risk a 'safe' leg can carry, so those legs are ranked lower."""
     for c in cands:
+        if c.get("player"):
+            hits = [(n, fs or st) for rows in espn_inj.get(c["sport"], {}).values() for n, st, fs, _ in rows
+                    if sim(n, c["player"]) >= 0.8]
+            if hits:
+                c["flags"].append(f"{hits[0][0]} listed {hits[0][1]}")
+            c["risk"] = 0.03 if hits else 0
+            continue
         if c["sport"] in espn_inj:
             inj = espn_inj[c["sport"]]
             team = best_match(c["team"], inj, 0.6)
@@ -181,9 +212,27 @@ def straights(cands, t):
 def value(cands, t):
     best = {}
     for c in cands:
-        if c["sharp"] and c["ev"] >= t["min_ev"] and c["fair_p"] >= 0.2:
+        if c["market"].startswith("player_"):
+            continue
+        if (c["sharp"] or c["n_books"] >= 3) and c["ev"] >= t["min_ev"] and c["fair_p"] >= 0.2:
             if c["event_id"] not in best or c["ev"] > best[c["event_id"]]["ev"]:
                 best[c["event_id"]] = c
+    picks = sorted(best.values(), key=lambda c: c["ev"], reverse=True)[:t["max_picks"]]
+    for c in picks:
+        c["kelly_pct"] = round(100 * t["kelly_fraction"] * c["ev"] / (c["odds"] - 1), 2)
+    return [c["id"] for c in picks]
+
+
+def props(cands, t):
+    """Player props where FanDuel pays more than the other books' no-vig consensus. Props have no
+    exchange-grade sharp price, so a pick needs at least min_books books on the same line."""
+    best = {}
+    for c in cands:
+        if not c["market"].startswith("player_") or c["n_books"] < t["min_books"] or c["ev"] < t["min_ev"]:
+            continue
+        k = (c["event_id"], c["player"])
+        if k not in best or c["ev"] > best[k]["ev"]:
+            best[k] = c
     picks = sorted(best.values(), key=lambda c: c["ev"], reverse=True)[:t["max_picks"]]
     for c in picks:
         c["kelly_pct"] = round(100 * t["kelly_fraction"] * c["ev"] / (c["odds"] - 1), 2)

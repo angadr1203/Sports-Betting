@@ -73,6 +73,23 @@ def build_card():
             cands += c
             n += bool(c)
         log.append(f"{s['label']}: {len(events)} games in window, {n} priced at FanDuel")
+        pr = s.get("props")
+        if pr and data:
+            # Featured games: the ones with the highest FanDuel total, where scoring props are deepest.
+            def total_line(e):
+                return max((o.get("point", 0) for b in e["bookmakers"] if b["key"] in CFG["my_books"]
+                            for m in b["markets"] if m["key"] == "totals" for o in m["outcomes"]), default=0)
+            got = 0
+            for e in sorted(data, key=total_line, reverse=True)[:pr["games"]]:
+                if credits - len(pr["markets"]) < CFG["min_api_credits"]:
+                    log.append("Skipped player props: keeping credits in reserve")
+                    break
+                ev = feeds.event_odds(key, e["id"], pr["markets"], books)
+                credits = feeds.credits_left
+                c = [x for x in model.candidates(ev, CFG, key) if x["market"].startswith("player_")]
+                cands += c
+                got += len(c)
+            log.append(f"{s['label']} player props: {got} lines priced at FanDuel in {min(pr['games'], len(data))} games")
 
     sports_in = {c["sport"] for c in cands}
     espn_inj = {k: feeds.espn_injuries(s["espn"]) for k, s in CFG["sports"].items() if s.get("injuries") and k in sports_in}
@@ -86,8 +103,9 @@ def build_card():
         "hailmary": model.parlay(cands, t["hailmary"]),
         "straight": model.straights(cands, t["straight"]),
         "value": model.value(cands, t["value"]),
+        "props": model.props(cands, t["props"]),
     }
-    used = set(tiers["straight"]) | set(tiers["value"])
+    used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     for k in ("safe", "banker", "hailmary"):
         if tiers[k]:
             used |= set(tiers[k]["legs"])
