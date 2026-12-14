@@ -1,0 +1,114 @@
+"""Grades past picks against ESPN final scores and computes the results ledger."""
+import datetime as dt
+from zoneinfo import ZoneInfo
+
+from . import feeds
+from .model import sim
+
+ET = ZoneInfo("America/New_York")
+
+
+def _finals(path, day, cache):
+    key = (path, day)
+    if key not in cache:
+        try:
+            cache[key] = feeds.espn_scoreboard(path, day)
+        except Exception:
+            cache[key] = None
+    return cache[key]
+
+
+def _sides(comp):
+    rows = []
+    for x in comp["competitors"]:
+        name = (x.get("team") or x.get("athlete") or {}).get("displayName", "")
+        rows.append((name, float(x.get("score") or 0) if str(x.get("score", "")).replace(".", "").isdigit() else None, x.get("winner")))
+    return rows
+
+
+def grade_pick(p, cfg, cache):
+    """'W', 'L', 'P' (push/void) or None if not final yet."""
+    path = cfg["sports"][p["sport"]]["espn"]
+    start = dt.datetime.fromisoformat(p["commence"].replace("Z", "+00:00")).astimezone(ET).date()
+    best, best_s = None, 1.0
+    for day in (start, start + dt.timedelta(days=1), start - dt.timedelta(days=1)):
+        for ev in _finals(path, day.strftime("%Y%m%d"), cache) or []:
+            for comp in ev.get("competitions", []):
+                sides = _sides(comp)
+                if len(sides) != 2:
+                    continue
+                a, b = sides[0][0], sides[1][0]
+                s = max(sim(a, p["home"]) + sim(b, p["away"]), sim(a, p["away"]) + sim(b, p["home"]))
+                if s > best_s:
+                    best, best_s = (comp, sides), s
+        if best:
+            break
+    if not best:
+        return None
+    comp, sides = best
+    st = comp["status"]["type"]
+    name = st.get("name", "").lower()
+    if "cancel" in name or "postpon" in name:
+        return "P"
+    if st.get("state") != "post":
+        return None
+    if p["team"] == "Draw":
+        return "W" if sides[0][1] is not None and sides[0][1] == sides[1][1] else "L"
+    mine = max(sides, key=lambda x: sim(x[0], p["team"]))
+    other = sides[1] if mine is sides[0] else sides[0]
+    if p["market"] == "spreads":
+        diff = mine[1] + p["point"] - other[1]
+        return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["sport"].startswith("mma"):
+        return "W" if mine[2] else "L" if other[2] else "P"
+    return "W" if mine[2] else "L"
+    return None
+
+
+def grade_day(day, cfg, cache):
+    now = dt.datetime.now(dt.timezone.utc)
+    changed = False
+    for p in day["picks"].values():
+        if p.get("result"):
+            continue
+        start = dt.datetime.fromisoformat(p["commence"].replace("Z", "+00:00"))
+        if now - start < dt.timedelta(hours=2):
+            continue
+        r = grade_pick(p, cfg, cache)
+        if r is None and now - start > dt.timedelta(days=4):
+            r = "P"  # no result found after 4 days: void it rather than guess
+        if r:
+            p["result"] = r
+            changed = True
+    return changed
+
+
+def bets(day):
+    """Every 1-unit bet a day's card made, with its result and profit in units."""
+    picks = day["picks"]
+    out = []
+    for tier in ("straight", "value"):
+        for pid in day["tiers"].get(tier) or []:
+            p = picks[pid]
+            r = p.get("result")
+            profit = None if not r else (p["odds"] - 1 if r == "W" else -1 if r == "L" else 0)
+            out.append({"date": day["date"], "tier": tier, "label": p["selection"], "sport": p["league"],
+                        "odds": p["odds"], "result": r, "profit": profit, "clv": p.get("clv")})
+    for tier in ("safe", "banker", "hailmary"):
+        par = day["tiers"].get(tier)
+        if not par:
+            continue
+        legs = [picks[i] for i in par["legs"]]
+        res = [l.get("result") for l in legs]
+        if "L" in res:
+            r, profit = "L", -1
+        elif None in res:
+            r, profit = None, None
+        else:
+            odds = 1.0
+            for l in legs:
+                odds *= l["odds"] if l["result"] == "W" else 1
+            r, profit = ("W", odds - 1) if odds > 1 else ("P", 0)
+        out.append({"date": day["date"], "tier": tier, "label": f'{len(legs)}-leg parlay',
+                    "sport": "Mixed", "odds": par["odds"], "result": r, "profit": profit, "clv": None})
+    return out

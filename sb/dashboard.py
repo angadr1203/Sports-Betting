@@ -1,0 +1,212 @@
+"""Builds docs/index.html: today's card, results tracking and stats, as one self-contained page."""
+import json
+
+from .grade import bets
+
+TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value"]
+
+
+def _summary(all_bets):
+    done = [b for b in all_bets if b["result"]]
+    w = sum(b["result"] == "W" for b in done)
+    l = sum(b["result"] == "L" for b in done)
+    units = round(sum(b["profit"] for b in done), 2)
+    staked = sum(1 for b in done if b["result"] != "P")
+    return {"bets": len(done), "w": w, "l": l, "p": len(done) - w - l, "units": units,
+            "roi": round(100 * units / staked, 1) if staked else 0, "pending": len(all_bets) - len(done)}
+
+
+def build(days, cfg, out_path):
+    all_bets = [b for d in days for b in bets(d)]
+    stats = {"all": _summary(all_bets)}
+    for t in TIER_ORDER:
+        stats[t] = _summary([b for b in all_bets if b["tier"] == t])
+    sports = sorted({b["sport"] for b in all_bets if b["sport"] != "Mixed"})
+    by_sport = {s: _summary([b for b in all_bets if b["sport"] == s]) for s in sports}
+    curve, run = [], 0.0
+    for b in sorted((b for b in all_bets if b["result"]), key=lambda b: b["date"]):
+        run += b["profit"]
+        curve.append([b["date"], round(run, 2)])
+    data = {
+        "today": days[-1] if days else None,
+        "stats": stats, "by_sport": by_sport, "curve": curve,
+        "recent": sorted(all_bets, key=lambda b: b["date"], reverse=True)[:60],
+        "tier_names": {k: v["name"] for k, v in cfg["tiers"].items()},
+    }
+    blob = json.dumps(data).replace("</", "<\\/")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(PAGE.replace("__DATA__", blob))
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily betting card</title>
+<meta name="claude:search" content="A daily sports betting card and results tracker for NBA, soccer and UFC. It lists the day's safe parlay, banker parlay, hail mary parlay, safest straight moneylines and value bets with FanDuel prices, fair odds and injury flags, then tracks record, units and ROI over time. Laid out like a stark railway timetable or bet slip, black on white with signal red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--ln:light-dark(#d9d9d9,#2c2c2c);--red:light-dark(#e4002b,#ff3b55);--pan:light-dark(#f3f3f3,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px);border-top:6px solid var(--ink)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:16px}
+.mut{color:var(--mut)}
+.red{color:var(--red)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:28px;border-top:1px solid var(--ln)}
+.kpi{padding:14px 16px 4px 0;border-right:1px solid var(--ln)}
+.kpi:last-child{border-right:0}
+.kpi .num{font-size:clamp(34px,5vw,52px)}
+.kpi div:last-child{font-size:14px;color:var(--mut)}
+.slips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.slip{border:2px solid var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.slip header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:2px solid var(--ink)}
+.slip header b{font-size:20px;font-stretch:112%;font-weight:800}
+.slip header .num{font-size:34px;text-align:right}
+.slip.hot header{background:var(--ink);color:var(--bg)}
+.slip.hot header .num{color:var(--bg)}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.leg:last-of-type{border-bottom:0}
+.leg .sel{font-weight:700}
+.leg .px{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.leg .meta{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.leg .flag{grid-column:1/-1;font-size:13px;color:var(--red)}
+.res{font-weight:800;margin-left:6px}
+.slip footer{margin-top:auto;padding:10px 16px;background:var(--pan);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.empty{padding:16px;color:var(--mut)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--ln);padding:8px 8px 8px 0;vertical-align:top}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+.bar{height:10px;background:var(--ln);position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.bar i.neg{background:var(--red)}
+svg{display:block;width:100%;height:220px}
+nav.scroll{display:flex;gap:18px;font-weight:700;padding:12px max(5vw,16px);border-top:1px solid var(--ln)}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+ul{padding-left:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band" style="border-top:0">
+ <div class="in">
+  <div class="top"><span id="date">Daily betting card</span><span id="gen"></span></div>
+  <h1 id="headline">Daily betting card</h1>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</section>
+<nav class="scroll"><a href="#card">Today</a><a href="#results">Results</a><a href="#board">Market board</a><a href="#method">How picks are made</a></nav>
+<section class="band" id="card"><div class="in">
+ <h2>Today's card</h2>
+ <p class="mut" style="margin-top:-8px">Prices are FanDuel's at the time of the run. bet365 isn't in the free odds feed, so each leg shows the lowest bet365 price worth taking.</p>
+ <div class="slips" id="slips"></div>
+</div></section>
+<section class="band" id="results"><div class="in">
+ <h2>Results</h2>
+ <p class="mut" style="margin-top:-8px">Every slip is tracked as a flat 1-unit bet.</p>
+ <svg id="curve" role="img" aria-label="Cumulative units won over time"></svg>
+ <div class="two" style="margin-top:24px">
+  <div><h3>By slip type</h3><div class="scroll"><table id="bytier"></table></div></div>
+  <div><h3>By sport</h3><div id="bysport"></div></div>
+ </div>
+ <h3 style="margin-top:32px">Recent bets</h3>
+ <div class="scroll"><table class="stack" id="recent"></table></div>
+</div></section>
+<section class="band" id="board"><div class="in">
+ <h2>Market board</h2>
+ <p class="mut" style="margin-top:-8px">Every FanDuel moneyline today, most likely first.</p>
+ <div class="scroll"><table class="stack" id="boardt"></table></div>
+</div></section>
+<section class="band" id="method"><div class="in">
+ <h2>How picks are made</h2>
+ <ul>
+  <li><b>Fair chance.</b> Pinnacle and the Betfair exchange take the largest bets and set the sharpest prices. Their odds with the bookmaker margin removed are the estimate of each outcome's true chance.</li>
+  <li><b>Value.</b> A pick has value when FanDuel pays more than the fair price. The edge shown is the expected profit per unit at FanDuel.</li>
+  <li><b>Parlays.</b> One leg per game. Legs are chosen for the most payout per unit of risk, and the fewest legs that reach the target are used, because every extra leg adds the book's margin again.</li>
+  <li><b>Injuries.</b> ESPN NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
+  <li><b>No guarantee.</b> A 75% leg still loses one time in four. Stake sizes on value bets are a quarter of the Kelly stake.</li>
+ </ul>
+ <details><summary>Run log</summary><pre id="log"></pre></details>
+</div></section>
+<script>
+{
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=p=>Math.round(p*100)+'%';
+const am=d=>d>=2?'+'+Math.round((d-1)*100):'-'+Math.round(100/(d-1));
+const u=x=>(x>0?'+':'')+x.toFixed(2)+'u';
+const T=D.today, S=D.stats;
+const time=iso=>new Date(iso).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
+const resTag=r=>r?`<span class="res ${r==='L'?'red':''}">${r==='W'?'Won':r==='L'?'Lost':'Void'}</span>`:'';
+if(T){
+ $('date').textContent=new Date(T.date+'T12:00').toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('gen').textContent='Updated '+new Date(T.generated_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · '+T.credits_left+' odds credits left';
+ const b=T.tiers.banker;
+ $('headline').textContent=b?`Today's banker: ${b.legs.length} legs at ${b.american}, about ${pct(b.fair_p)} to hit`:(T.tiers.straight.length?`${T.tiers.straight.length} straight bets on today's card`:'No bets clear the bar today');
+ $('log').textContent=(T.log||[]).join('\n');
+}
+const k=S.all;
+$('kpis').innerHTML=[
+ [k.w+'–'+k.l+(k.p?'–'+k.p:''),'Record, all slips'],
+ [u(k.units),'Units won'],
+ [(k.roi>0?'+':'')+k.roi+'%','Return on stakes'],
+ [k.pending,'Bets still open'],
+].map(([n,l],i)=>`<div class="kpi"><div class="num ${i===1&&k.units<0?'red':''}">${esc(n)}</div><div>${l}</div></div>`).join('');
+const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}</div><div class="px">${esc(p.american)}</div>
+ <div class="meta">${esc(p.league)} · ${esc(p.event)} · ${time(p.commence)}</div>
+ <div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>
+ ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}</div>`;
+const slips=[];
+if(T){
+ for(const t of ['safe','banker','hailmary']){
+  const par=T.tiers[t];
+  if(!par){slips.push(`<div class="slip"><header><b>${esc(D.tier_names[t])}</b></header><div class="empty">Not enough games clear this slip's bar today.</div></div>`);continue}
+  slips.push(`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit</div></div><div class="num">${esc(par.american)}</div></header>
+  ${par.legs.map(i=>leg(T.picks[i])).join('')}
+  <footer><span>$10 pays $${(10*par.odds).toFixed(2)}</span><span>Edge ${(par.ev*100).toFixed(1)}%</span>${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
+ }
+ for(const t of ['straight','value']){
+  const ids=T.tiers[t];
+  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${t==='straight'?'Highest chance to win':'FanDuel pays more than fair'}</div></div><div class="num">${ids.length}</div></header>
+  ${ids.length?ids.map(i=>leg(T.picks[i])).join(''):'<div class="empty">Nothing clears the bar today.</div>'}</div>`);
+ }
+}
+$('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
+const tiers=['safe','banker','hailmary','straight','value'];
+$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}</td><td class="r">${s.roi}%</td></tr>`}).join('');
+const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
+$('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
+$('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${esc(am(b.odds))}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
+$('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
+const svg=$('curve');
+function draw(){
+ const w=svg.clientWidth,h=220,pts=D.curve;
+ if(!pts.length){svg.innerHTML=`<text x="0" y="110" fill="currentColor" font-size="15">The units line starts once the first bets settle.</text>`;return}
+ const ys=pts.map(p=>p[1]).concat(0),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1;
+ const X=i=>pts.length<2?w/2:40+i*(w-56)/(pts.length-1),Y=v=>12+(h-36)*(hi-v)/r;
+ svg.innerHTML=`<line x1="40" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ln)"/><text x="0" y="${Y(0)+4}" font-size="13" fill="var(--mut)">0u</text>
+ <polyline fill="none" stroke="var(--ink)" stroke-width="3" points="${pts.map((p,i)=>X(i)+','+Y(p[1])).join(' ')}"/>
+ <circle cx="${X(pts.length-1)}" cy="${Y(pts.at(-1)[1])}" r="5" fill="var(--red)"/>
+ <text x="${Math.max(40,X(pts.length-1)-80)}" y="${Math.max(14,Y(pts.at(-1)[1])-10)}" font-size="14" font-weight="800" fill="currentColor">${u(pts.at(-1)[1])}</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
+"""

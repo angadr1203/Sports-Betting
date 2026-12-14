@@ -1,0 +1,123 @@
+{
+  "timezone": "America/New_York",
+  "my_books": [
+    "fanduel"
+  ],
+  "untracked_books": [
+    "bet365"
+  ],
+  "sharp_books": [
+    "pinnacle",
+    "betfair_ex_eu"
+  ],
+  "reference_books": [
+    "draftkings",
+    "betmgm",
+    "williamhill",
+    "betrivers"
+  ],
+  "min_api_credits": 25,
+  "sports": {
+    "basketball_nba": {
+      "label": "NBA",
+      "espn": "basketball/nba",
+      "markets": [
+        "h2h",
+        "spreads"
+      ]
+    },
+    "mma_mixed_martial_arts": {
+      "label": "UFC",
+      "espn": "mma/ufc",
+      "markets": [
+        "h2h"
+      ]
+    },
+    "soccer_epl": {
+      "label": "Premier League",
+      "espn": "soccer/eng.1",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 39
+    },
+    "soccer_spain_la_liga": {
+      "label": "La Liga",
+      "espn": "soccer/esp.1",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 140
+    },
+    "soccer_italy_serie_a": {
+      "label": "Serie A",
+      "espn": "soccer/ita.1",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 135
+    },
+    "soccer_germany_bundesliga": {
+      "label": "Bundesliga",
+      "espn": "soccer/ger.1",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 78
+    },
+    "soccer_france_ligue_one": {
+      "label": "Ligue 1",
+      "espn": "soccer/fra.1",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 61
+    },
+    "soccer_uefa_champs_league": {
+      "label": "Champions League",
+      "espn": "soccer/uefa.champions",
+      "markets": [
+        "h2h"
+      ],
+      "apifootball": 2
+    }
+  },
+  "tiers": {
+    "banker": {
+      "name": "Banker parlay",
+      "min_prob": 0.72,
+      "min_legs": 2,
+      "max_legs": 4,
+      "target_odds": 2.0,
+      "floor_prob": 0.66
+    },
+    "safe": {
+      "name": "Safe parlay",
+      "min_prob": 0.8,
+      "min_legs": 2,
+      "max_legs": 4,
+      "target_odds": 1.5,
+      "floor_prob": 0.7
+    },
+    "hailmary": {
+      "name": "Hail Mary",
+      "min_prob": 0.55,
+      "min_legs": 5,
+      "max_legs": 12,
+      "target_odds": 15.0,
+      "floor_prob": 0.52
+    },
+    "straight": {
+      "name": "Safest straight bets",
+      "min_prob": 0.68,
+      "max_picks": 6,
+      "min_ev": -0.04
+    },
+    "value": {
+      "name": "Value bets",
+      "min_ev": 0.02,
+      "max_picks": 6,
+      "kelly_fraction": 0.25
+    }
+  }
+}
