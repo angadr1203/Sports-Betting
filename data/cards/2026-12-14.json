@@ -226,6 +226,82 @@
     "Out: Jaylen Clark, Terrence Shannon Jr., Donte DiVincenzo, Anthony Edwards"
    ],
    "risk": 0.03
+  },
+  "claude:0:Jakobi Meyers over 4.5 receptions": {
+   "sport": "americanfootball_nfl",
+   "event": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "home": "Jacksonville Jaguars",
+   "away": "Pittsburgh Steelers",
+   "commence": "2026-12-15T01:15:00Z",
+   "market": "player_receptions",
+   "player": "Jakobi Meyers",
+   "team": "Over",
+   "point": 4.5,
+   "selection": "Jakobi Meyers over 4.5 receptions",
+   "american": "-135",
+   "reason": "Parker Washington is out; Meyers had 6 and 9 catches on 23 targets in the two games Washington missed.",
+   "id": "claude:0:Jakobi Meyers over 4.5 receptions",
+   "league": "NFL",
+   "odds": 1.7407,
+   "flags": [],
+   "result": null
+  },
+  "claude:1:Trevor Lawrence under 225.5 passing yards": {
+   "sport": "americanfootball_nfl",
+   "event": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "home": "Jacksonville Jaguars",
+   "away": "Pittsburgh Steelers",
+   "commence": "2026-12-15T01:15:00Z",
+   "market": "player_pass_yds",
+   "player": "Trevor Lawrence",
+   "team": "Under",
+   "point": 225.5,
+   "selection": "Trevor Lawrence under 225.5 passing yards",
+   "american": "-115",
+   "reason": "Heavy rain and wind forecast, total down to 37.5, and Jacksonville favored by 6 points to a run-heavy script.",
+   "id": "claude:1:Trevor Lawrence under 225.5 passing yards",
+   "league": "NFL",
+   "odds": 1.8696,
+   "flags": [],
+   "result": null
+  },
+  "claude:2:Derrick White over 17.5 points": {
+   "sport": "basketball_nba",
+   "event": "Washington Wizards at Boston Celtics",
+   "home": "Boston Celtics",
+   "away": "Washington Wizards",
+   "commence": "2026-12-15T00:40:00Z",
+   "market": "player_points",
+   "player": "Derrick White",
+   "team": "Over",
+   "point": 17.5,
+   "selection": "Derrick White over 17.5 points",
+   "american": "-115",
+   "reason": "Tatum and Pritchard are both out, leaving White as Boston's lead guard with more shots.",
+   "id": "claude:2:Derrick White over 17.5 points",
+   "league": "NBA",
+   "odds": 1.8696,
+   "flags": [],
+   "result": null
+  },
+  "claude:3:Karl-Anthony Towns over 19.5 points": {
+   "sport": "basketball_nba",
+   "event": "New York Knicks at Houston Rockets",
+   "home": "Houston Rockets",
+   "away": "New York Knicks",
+   "commence": "2026-12-15T01:40:00Z",
+   "market": "player_points",
+   "player": "Karl-Anthony Towns",
+   "team": "Over",
+   "point": 19.5,
+   "selection": "Karl-Anthony Towns over 19.5 points",
+   "american": "-120",
+   "reason": "Clarkson and McBride out and Brunson questionable (wrist): less guard scoring, more of the offense through Towns.",
+   "id": "claude:3:Karl-Anthony Towns over 19.5 points",
+   "league": "NBA",
+   "odds": 1.8333,
+   "flags": [],
+   "result": null
   }
  },
  "board": [
@@ -501,6 +577,12 @@
    "c1a10c3775ac149135effcb2e95d48e8:h2h::Dallas Mavericks:"
   ],
   "value": [],
-  "props": []
+  "props": [],
+  "claude": [
+   "claude:0:Jakobi Meyers over 4.5 receptions",
+   "claude:1:Trevor Lawrence under 225.5 passing yards",
+   "claude:2:Derrick White over 17.5 points",
+   "claude:3:Karl-Anthony Towns over 19.5 points"
+  ]
  }
 }

@@ -71,27 +71,44 @@ def grade_pick(p, cfg, cache):
     return None
 
 
-STAT_KEYS = {"player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists"}
+STAT_KEYS = {
+    "player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists",
+    "player_threes": "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+    "player_receptions": "receptions", "player_reception_yds": "receivingYards",
+    "player_pass_yds": "passingYards", "player_pass_tds": "passingTouchdowns",
+    "player_rush_yds": "rushingYards",
+}
 
 
 def _grade_prop(p, path, event_id):
+    """Grades a player prop from the ESPN box score. A player who appears in the box score but not
+    in the stat's table (a receiver with no catches) counts as 0; one who didn't play is a push."""
+    key = STAT_KEYS.get(p["market"])
+    if not key:
+        return None
     try:
         box = feeds.espn_summary(path, event_id)["boxscore"]["players"]
     except Exception:
         return None
-    key = STAT_KEYS.get(p["market"])
+    seen, val = False, None
     for team in box:
         for block in team.get("statistics", []):
             keys = block.get("keys", [])
             for a in block.get("athletes", []):
                 if sim(a["athlete"]["displayName"], p["player"]) < 0.6:
                     continue
-                if a.get("didNotPlay") or not a.get("stats") or key not in keys:
+                if a.get("didNotPlay") or not a.get("stats"):
                     return "P"
-                val = float(a["stats"][keys.index(key)])
-                diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
-                return "W" if diff > 0 else "L" if diff < 0 else "P"
-    return "P"  # player not in the box score: did not dress
+                seen = True
+                if key in keys:
+                    raw = a["stats"][keys.index(key)]
+                    val = float(str(raw).replace("/", "-").split("-")[0] or 0)
+    if val is None:
+        if not seen:
+            return "P"
+        val = 0.0
+    diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
+    return "W" if diff > 0 else "L" if diff < 0 else "P"
 
 
 def grade_day(day, cfg, cache):
@@ -116,7 +133,7 @@ def bets(day):
     """Every 1-unit bet a day's card made, with its result and profit in units."""
     picks = day["picks"]
     out = []
-    for tier in ("straight", "value", "props"):
+    for tier in ("straight", "value", "props", "claude"):
         for pid in day["tiers"].get(tier) or []:
             p = picks[pid]
             r = p.get("result")
