@@ -1,37 +1,163 @@
 {
  "date": "2026-12-14",
- "generated_at": "2026-12-14T17:59-05:00",
- "credits_left": 493,
+ "generated_at": "2026-12-14T17:15-06:00",
+ "credits_left": 489,
  "log": [
-  "Odds API credits left this month: 495",
+  "Odds API credits left this month: 493",
+  "NFL: 1 games in window, 1 priced at FanDuel",
   "NBA: 11 games in window, 11 priced at FanDuel"
  ],
  "picks": {
-  "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:": {
-   "id": "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:",
-   "event_id": "c1a10c3775ac149135effcb2e95d48e8",
+  "522e09623b9c203304b3d3d82d727fd4:h2h:Minnesota Timberwolves:": {
+   "id": "522e09623b9c203304b3d3d82d727fd4:h2h:Minnesota Timberwolves:",
+   "event_id": "522e09623b9c203304b3d3d82d727fd4",
    "sport": "basketball_nba",
    "league": "NBA",
-   "event": "Milwaukee Bucks at Dallas Mavericks",
-   "home": "Dallas Mavericks",
-   "away": "Milwaukee Bucks",
-   "commence": "2026-12-15T01:10:00Z",
+   "event": "Minnesota Timberwolves at Utah Jazz",
+   "home": "Utah Jazz",
+   "away": "Minnesota Timberwolves",
+   "commence": "2026-12-15T02:10:00Z",
    "market": "h2h",
-   "team": "Dallas Mavericks",
+   "team": "Minnesota Timberwolves",
    "point": null,
-   "selection": "Dallas Mavericks",
+   "selection": "Minnesota Timberwolves",
    "book": "fanduel",
-   "odds": 1.34,
-   "american": "-294",
-   "fair_p": 0.727,
-   "fair_american": "-266",
-   "ev": -0.0258,
+   "odds": 1.51,
+   "american": "-196",
+   "fair_p": 0.6432,
+   "fair_american": "-180",
+   "ev": -0.0287,
    "sharp": true,
    "flags": [
-    "Questionable: Moussa Cisse (GTD), Kyrie Irving (GTD), Jett Howard (GTD)",
-    "Out: Sergio de Larrea, Dereck Lively II, Tarik Biberovic"
+    "Questionable: LaMelo Ball (GTD), Joan Beringer (GTD)",
+    "Out: Jaylen Clark, Terrence Shannon Jr., Donte DiVincenzo, Anthony Edwards"
    ],
-   "risk": 0.04
+   "risk": 0.03
+  },
+  "690e2ee2ed5f0875f7cbaecdc51373f5:h2h:Jacksonville Jaguars:": {
+   "id": "690e2ee2ed5f0875f7cbaecdc51373f5:h2h:Jacksonville Jaguars:",
+   "event_id": "690e2ee2ed5f0875f7cbaecdc51373f5",
+   "sport": "americanfootball_nfl",
+   "league": "NFL",
+   "event": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "home": "Jacksonville Jaguars",
+   "away": "Pittsburgh Steelers",
+   "commence": "2026-12-15T01:15:00Z",
+   "market": "h2h",
+   "team": "Jacksonville Jaguars",
+   "point": null,
+   "selection": "Jacksonville Jaguars",
+   "book": "fanduel",
+   "odds": 1.36,
+   "american": "-278",
+   "fair_p": 0.6959,
+   "fair_american": "-229",
+   "ev": -0.0536,
+   "sharp": true,
+   "flags": [
+    "Questionable: Bhayshul Tuten (QUESTIONABLE)",
+    "Out: Parker Washington"
+   ],
+   "risk": 0.015
+  },
+  "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:": {
+   "id": "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:",
+   "event_id": "d14b3874b13c4a8222d11b881936eb0f",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "New Orleans Pelicans at Los Angeles Lakers",
+   "home": "Los Angeles Lakers",
+   "away": "New Orleans Pelicans",
+   "commence": "2026-12-15T03:10:00Z",
+   "market": "h2h",
+   "team": "Los Angeles Lakers",
+   "point": null,
+   "selection": "Los Angeles Lakers",
+   "book": "fanduel",
+   "odds": 1.36,
+   "american": "-278",
+   "fair_p": 0.7264,
+   "fair_american": "-266",
+   "ev": -0.0121,
+   "sharp": true,
+   "flags": [
+    "Out: Bronny James, Luka Doncic"
+   ],
+   "risk": 0.0
+  },
+  "ed41f375a2f17a48806f9238016f5ff9:h2h:Houston Rockets:": {
+   "id": "ed41f375a2f17a48806f9238016f5ff9:h2h:Houston Rockets:",
+   "event_id": "ed41f375a2f17a48806f9238016f5ff9",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "New York Knicks at Houston Rockets",
+   "home": "Houston Rockets",
+   "away": "New York Knicks",
+   "commence": "2026-12-15T01:40:00Z",
+   "market": "h2h",
+   "team": "Houston Rockets",
+   "point": null,
+   "selection": "Houston Rockets",
+   "book": "fanduel",
+   "odds": 1.65,
+   "american": "-154",
+   "fair_p": 0.5795,
+   "fair_american": "-138",
+   "ev": -0.0438,
+   "sharp": true,
+   "flags": [
+    "Questionable: Alperen Sengun (GTD)",
+    "Out: Fred VanVleet"
+   ],
+   "risk": 0.015
+  },
+  "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:": {
+   "id": "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:",
+   "event_id": "c4840ea749393e514e5c22fa27b3ee75",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Miami Heat at Chicago Bulls",
+   "home": "Chicago Bulls",
+   "away": "Miami Heat",
+   "commence": "2026-12-15T01:10:00Z",
+   "market": "h2h",
+   "team": "Miami Heat",
+   "point": null,
+   "selection": "Miami Heat",
+   "book": "fanduel",
+   "odds": 1.3,
+   "american": "-333",
+   "fair_p": 0.7468,
+   "fair_american": "-295",
+   "ev": -0.0292,
+   "sharp": true,
+   "flags": [],
+   "risk": 0.0
+  },
+  "f4d948ed327d7ce30cc713731b47fee0:h2h:Detroit Pistons:": {
+   "id": "f4d948ed327d7ce30cc713731b47fee0:h2h:Detroit Pistons:",
+   "event_id": "f4d948ed327d7ce30cc713731b47fee0",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Brooklyn Nets at Detroit Pistons",
+   "home": "Detroit Pistons",
+   "away": "Brooklyn Nets",
+   "commence": "2026-12-15T00:10:00Z",
+   "market": "h2h",
+   "team": "Detroit Pistons",
+   "point": null,
+   "selection": "Detroit Pistons",
+   "book": "fanduel",
+   "odds": 1.29,
+   "american": "-345",
+   "fair_p": 0.7505,
+   "fair_american": "-301",
+   "ev": -0.0318,
+   "sharp": true,
+   "flags": [
+    "Out: Jalen Duren, Javonte Green, Paul Reed, Cade Cunningham"
+   ],
+   "risk": 0.0
   },
   "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:": {
    "id": "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:",
@@ -58,130 +184,31 @@
    ],
    "risk": 0.0
   },
-  "f4d948ed327d7ce30cc713731b47fee0:h2h:Detroit Pistons:": {
-   "id": "f4d948ed327d7ce30cc713731b47fee0:h2h:Detroit Pistons:",
-   "event_id": "f4d948ed327d7ce30cc713731b47fee0",
+  "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:": {
+   "id": "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:",
+   "event_id": "c1a10c3775ac149135effcb2e95d48e8",
    "sport": "basketball_nba",
    "league": "NBA",
-   "event": "Brooklyn Nets at Detroit Pistons",
-   "home": "Detroit Pistons",
-   "away": "Brooklyn Nets",
-   "commence": "2026-12-15T00:10:00Z",
-   "market": "h2h",
-   "team": "Detroit Pistons",
-   "point": null,
-   "selection": "Detroit Pistons",
-   "book": "fanduel",
-   "odds": 1.29,
-   "american": "-345",
-   "fair_p": 0.749,
-   "fair_american": "-298",
-   "ev": -0.0338,
-   "sharp": true,
-   "flags": [
-    "Out: Jalen Duren, Javonte Green, Paul Reed, Cade Cunningham"
-   ],
-   "risk": 0.0
-  },
-  "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:": {
-   "id": "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:",
-   "event_id": "d14b3874b13c4a8222d11b881936eb0f",
-   "sport": "basketball_nba",
-   "league": "NBA",
-   "event": "New Orleans Pelicans at Los Angeles Lakers",
-   "home": "Los Angeles Lakers",
-   "away": "New Orleans Pelicans",
-   "commence": "2026-12-15T03:10:00Z",
-   "market": "h2h",
-   "team": "Los Angeles Lakers",
-   "point": null,
-   "selection": "Los Angeles Lakers",
-   "book": "fanduel",
-   "odds": 1.36,
-   "american": "-278",
-   "fair_p": 0.7257,
-   "fair_american": "-265",
-   "ev": -0.0131,
-   "sharp": true,
-   "flags": [
-    "Out: Bronny James, Luka Doncic"
-   ],
-   "risk": 0.0
-  },
-  "522e09623b9c203304b3d3d82d727fd4:h2h:Minnesota Timberwolves:": {
-   "id": "522e09623b9c203304b3d3d82d727fd4:h2h:Minnesota Timberwolves:",
-   "event_id": "522e09623b9c203304b3d3d82d727fd4",
-   "sport": "basketball_nba",
-   "league": "NBA",
-   "event": "Minnesota Timberwolves at Utah Jazz",
-   "home": "Utah Jazz",
-   "away": "Minnesota Timberwolves",
-   "commence": "2026-12-15T02:10:00Z",
-   "market": "h2h",
-   "team": "Minnesota Timberwolves",
-   "point": null,
-   "selection": "Minnesota Timberwolves",
-   "book": "fanduel",
-   "odds": 1.51,
-   "american": "-196",
-   "fair_p": 0.6392,
-   "fair_american": "-177",
-   "ev": -0.0348,
-   "sharp": true,
-   "flags": [
-    "Questionable: LaMelo Ball (GTD), Joan Beringer (GTD)",
-    "Out: Jaylen Clark, Terrence Shannon Jr., Donte DiVincenzo, Anthony Edwards"
-   ],
-   "risk": 0.03
-  },
-  "ed41f375a2f17a48806f9238016f5ff9:h2h:Houston Rockets:": {
-   "id": "ed41f375a2f17a48806f9238016f5ff9:h2h:Houston Rockets:",
-   "event_id": "ed41f375a2f17a48806f9238016f5ff9",
-   "sport": "basketball_nba",
-   "league": "NBA",
-   "event": "New York Knicks at Houston Rockets",
-   "home": "Houston Rockets",
-   "away": "New York Knicks",
-   "commence": "2026-12-15T01:40:00Z",
-   "market": "h2h",
-   "team": "Houston Rockets",
-   "point": null,
-   "selection": "Houston Rockets",
-   "book": "fanduel",
-   "odds": 1.65,
-   "american": "-154",
-   "fair_p": 0.5771,
-   "fair_american": "-136",
-   "ev": -0.0478,
-   "sharp": true,
-   "flags": [
-    "Questionable: Alperen Sengun (GTD)",
-    "Out: Fred VanVleet"
-   ],
-   "risk": 0.015
-  },
-  "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:": {
-   "id": "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:",
-   "event_id": "c4840ea749393e514e5c22fa27b3ee75",
-   "sport": "basketball_nba",
-   "league": "NBA",
-   "event": "Miami Heat at Chicago Bulls",
-   "home": "Chicago Bulls",
-   "away": "Miami Heat",
+   "event": "Milwaukee Bucks at Dallas Mavericks",
+   "home": "Dallas Mavericks",
+   "away": "Milwaukee Bucks",
    "commence": "2026-12-15T01:10:00Z",
    "market": "h2h",
-   "team": "Miami Heat",
+   "team": "Dallas Mavericks",
    "point": null,
-   "selection": "Miami Heat",
+   "selection": "Dallas Mavericks",
    "book": "fanduel",
-   "odds": 1.3,
-   "american": "-333",
-   "fair_p": 0.7456,
-   "fair_american": "-293",
-   "ev": -0.0307,
+   "odds": 1.34,
+   "american": "-294",
+   "fair_p": 0.727,
+   "fair_american": "-266",
+   "ev": -0.0258,
    "sharp": true,
-   "flags": [],
-   "risk": 0.0
+   "flags": [
+    "Questionable: Jett Howard (GTD)",
+    "Out: Kyrie Irving, Sergio de Larrea, Dereck Lively II, Tarik Biberovic"
+   ],
+   "risk": 0.015
   }
  },
  "board": [
@@ -190,8 +217,8 @@
    "event": "Brooklyn Nets at Detroit Pistons",
    "selection": "Detroit Pistons",
    "american": "-345",
-   "fair_p": 0.749,
-   "ev": -0.0338,
+   "fair_p": 0.7505,
+   "ev": -0.0318,
    "commence": "2026-12-15T00:10:00Z"
   },
   {
@@ -199,8 +226,8 @@
    "event": "Miami Heat at Chicago Bulls",
    "selection": "Miami Heat",
    "american": "-333",
-   "fair_p": 0.7456,
-   "ev": -0.0307,
+   "fair_p": 0.7468,
+   "ev": -0.0292,
    "commence": "2026-12-15T01:10:00Z"
   },
   {
@@ -226,17 +253,26 @@
    "event": "New Orleans Pelicans at Los Angeles Lakers",
    "selection": "Los Angeles Lakers",
    "american": "-278",
-   "fair_p": 0.7257,
-   "ev": -0.0131,
+   "fair_p": 0.7264,
+   "ev": -0.0121,
    "commence": "2026-12-15T03:10:00Z"
+  },
+  {
+   "league": "NFL",
+   "event": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "selection": "Jacksonville Jaguars",
+   "american": "-278",
+   "fair_p": 0.6959,
+   "ev": -0.0536,
+   "commence": "2026-12-15T01:15:00Z"
   },
   {
    "league": "NBA",
    "event": "Minnesota Timberwolves at Utah Jazz",
    "selection": "Minnesota Timberwolves",
    "american": "-196",
-   "fair_p": 0.6392,
-   "ev": -0.0348,
+   "fair_p": 0.6432,
+   "ev": -0.0287,
    "commence": "2026-12-15T02:10:00Z"
   },
   {
@@ -244,8 +280,8 @@
    "event": "New York Knicks at Houston Rockets",
    "selection": "Houston Rockets",
    "american": "-154",
-   "fair_p": 0.5771,
-   "ev": -0.0478,
+   "fair_p": 0.5795,
+   "ev": -0.0438,
    "commence": "2026-12-15T01:40:00Z"
   },
   {
@@ -253,8 +289,8 @@
    "event": "Philadelphia 76ers at Orlando Magic",
    "selection": "Philadelphia 76ers",
    "american": "-127",
-   "fair_p": 0.5397,
-   "ev": -0.0339,
+   "fair_p": 0.5439,
+   "ev": -0.0263,
    "commence": "2026-12-15T00:10:00Z"
   },
   {
@@ -262,17 +298,35 @@
    "event": "Atlanta Hawks at Phoenix Suns",
    "selection": "Phoenix Suns",
    "american": "-118",
-   "fair_p": 0.519,
-   "ev": -0.0399,
+   "fair_p": 0.5202,
+   "ev": -0.0376,
    "commence": "2026-12-15T02:10:00Z"
   },
   {
    "league": "NBA",
    "event": "Toronto Raptors at Charlotte Hornets",
    "selection": "Toronto Raptors",
-   "american": "-116",
-   "fair_p": 0.5044,
-   "ev": -0.0617,
+   "american": "-112",
+   "fair_p": 0.5032,
+   "ev": -0.049,
+   "commence": "2026-12-15T00:10:00Z"
+  },
+  {
+   "league": "NBA",
+   "event": "Golden State Warriors at Memphis Grizzlies",
+   "selection": "Memphis Grizzlies",
+   "american": "-112",
+   "fair_p": 0.5032,
+   "ev": -0.049,
+   "commence": "2026-12-15T01:10:00Z"
+  },
+  {
+   "league": "NBA",
+   "event": "Toronto Raptors at Charlotte Hornets",
+   "selection": "Charlotte Hornets",
+   "american": "-104",
+   "fair_p": 0.4968,
+   "ev": -0.0262,
    "commence": "2026-12-15T00:10:00Z"
   },
   {
@@ -280,35 +334,17 @@
    "event": "Golden State Warriors at Memphis Grizzlies",
    "selection": "Golden State Warriors",
    "american": "-104",
-   "fair_p": 0.5,
-   "ev": -0.0199,
+   "fair_p": 0.4968,
+   "ev": -0.0262,
    "commence": "2026-12-15T01:10:00Z"
-  },
-  {
-   "league": "NBA",
-   "event": "Golden State Warriors at Memphis Grizzlies",
-   "selection": "Memphis Grizzlies",
-   "american": "-112",
-   "fair_p": 0.5,
-   "ev": -0.055,
-   "commence": "2026-12-15T01:10:00Z"
-  },
-  {
-   "league": "NBA",
-   "event": "Toronto Raptors at Charlotte Hornets",
-   "selection": "Charlotte Hornets",
-   "american": "-102",
-   "fair_p": 0.4956,
-   "ev": -0.0188,
-   "commence": "2026-12-15T00:10:00Z"
   },
   {
    "league": "NBA",
    "event": "Atlanta Hawks at Phoenix Suns",
    "selection": "Atlanta Hawks",
    "american": "+100",
-   "fair_p": 0.481,
-   "ev": -0.038,
+   "fair_p": 0.4798,
+   "ev": -0.0404,
    "commence": "2026-12-15T02:10:00Z"
   },
   {
@@ -316,8 +352,8 @@
    "event": "Philadelphia 76ers at Orlando Magic",
    "selection": "Orlando Magic",
    "american": "+108",
-   "fair_p": 0.4603,
-   "ev": -0.0426,
+   "fair_p": 0.4561,
+   "ev": -0.0514,
    "commence": "2026-12-15T00:10:00Z"
   },
   {
@@ -325,8 +361,8 @@
    "event": "New York Knicks at Houston Rockets",
    "selection": "New York Knicks",
    "american": "+130",
-   "fair_p": 0.4229,
-   "ev": -0.0273,
+   "fair_p": 0.4205,
+   "ev": -0.0329,
    "commence": "2026-12-15T01:40:00Z"
   },
   {
@@ -334,17 +370,26 @@
    "event": "Minnesota Timberwolves at Utah Jazz",
    "selection": "Utah Jazz",
    "american": "+166",
-   "fair_p": 0.3608,
-   "ev": -0.0404,
+   "fair_p": 0.3568,
+   "ev": -0.051,
    "commence": "2026-12-15T02:10:00Z"
+  },
+  {
+   "league": "NFL",
+   "event": "Pittsburgh Steelers at Jacksonville Jaguars",
+   "selection": "Pittsburgh Steelers",
+   "american": "+225",
+   "fair_p": 0.3041,
+   "ev": -0.0116,
+   "commence": "2026-12-15T01:15:00Z"
   },
   {
    "league": "NBA",
    "event": "New Orleans Pelicans at Los Angeles Lakers",
    "selection": "New Orleans Pelicans",
    "american": "+230",
-   "fair_p": 0.2743,
-   "ev": -0.0948,
+   "fair_p": 0.2736,
+   "ev": -0.0972,
    "commence": "2026-12-15T03:10:00Z"
   },
   {
@@ -370,8 +415,8 @@
    "event": "Miami Heat at Chicago Bulls",
    "selection": "Chicago Bulls",
    "american": "+265",
-   "fair_p": 0.2544,
-   "ev": -0.0715,
+   "fair_p": 0.2532,
+   "ev": -0.0758,
    "commence": "2026-12-15T01:10:00Z"
   },
   {
@@ -379,8 +424,8 @@
    "event": "Brooklyn Nets at Detroit Pistons",
    "selection": "Brooklyn Nets",
    "american": "+280",
-   "fair_p": 0.251,
-   "ev": -0.0462,
+   "fair_p": 0.2495,
+   "ev": -0.0521,
    "commence": "2026-12-15T00:10:00Z"
   }
  ],
@@ -393,8 +438,8 @@
    ],
    "odds": 1.677,
    "american": "-148",
-   "fair_p": 0.5585,
-   "ev": -0.0635,
+   "fair_p": 0.5605,
+   "ev": -0.0601,
    "reached_target": true,
    "min_prob": 0.74
   },
@@ -402,13 +447,13 @@
    "name": "Banker parlay",
    "legs": [
     "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:",
-    "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:",
-    "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:"
+    "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:",
+    "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:"
    ],
    "odds": 2.351,
    "american": "+135",
-   "fair_p": 0.3935,
-   "ev": -0.0748,
+   "fair_p": 0.3945,
+   "ev": -0.0724,
    "reached_target": true,
    "min_prob": 0.72
   },
@@ -416,17 +461,18 @@
    "name": "Hail Mary",
    "legs": [
     "d14b3874b13c4a8222d11b881936eb0f:h2h:Los Angeles Lakers:",
-    "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:",
     "c4840ea749393e514e5c22fa27b3ee75:h2h:Miami Heat:",
+    "d046e964a12354295244efb4fedeff55:h2h:Boston Celtics:",
     "f4d948ed327d7ce30cc713731b47fee0:h2h:Detroit Pistons:",
     "ed41f375a2f17a48806f9238016f5ff9:h2h:Houston Rockets:",
+    "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:",
     "522e09623b9c203304b3d3d82d727fd4:h2h:Minnesota Timberwolves:",
-    "c1a10c3775ac149135effcb2e95d48e8:h2h:Dallas Mavericks:"
+    "690e2ee2ed5f0875f7cbaecdc51373f5:h2h:Jacksonville Jaguars:"
    ],
-   "odds": 10.127,
-   "american": "+913",
-   "fair_p": 0.079,
-   "ev": -0.1996,
+   "odds": 13.773,
+   "american": "+1277",
+   "fair_p": 0.0558,
+   "ev": -0.2311,
    "reached_target": false,
    "min_prob": 0.52
   },

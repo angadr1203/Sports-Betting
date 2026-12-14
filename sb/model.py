@@ -100,15 +100,16 @@ def candidates(event, cfg, sport_key):
     return out
 
 
-def apply_injuries(cands, nba_inj, soccer_inj):
+def apply_injuries(cands, espn_inj, soccer_inj):
     """Flag picks whose team has uncertain players. Markets price confirmed absences; a
     questionable star is the main risk a 'safe' leg can carry, so those legs are ranked lower."""
     for c in cands:
-        if c["sport"] == "basketball_nba":
-            team = best_match(c["team"], nba_inj, 0.6)
-            q = [f"{n} ({fs or st})" for n, st, fs, _ in nba_inj.get(team, [])
+        if c["sport"] in espn_inj:
+            inj = espn_inj[c["sport"]]
+            team = best_match(c["team"], inj, 0.6)
+            q = [f"{n} ({fs or st})" for n, st, fs, _ in inj.get(team, [])
                  if (fs or st).lower() in INJURY_FLAGS]
-            out = [n for n, st, fs, _ in nba_inj.get(team, []) if st.lower() == "out" and fs.upper() != "GTD"]
+            out = [n for n, st, fs, _ in inj.get(team, []) if st.lower() == "out" and fs.upper() != "GTD"]
             if q:
                 c["flags"].append("Questionable: " + ", ".join(q[:4]))
             if out:

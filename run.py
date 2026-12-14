@@ -74,9 +74,10 @@ def build_card():
             n += bool(c)
         log.append(f"{s['label']}: {len(events)} games in window, {n} priced at FanDuel")
 
-    nba_inj = feeds.nba_injuries() if any(c["sport"] == "basketball_nba" for c in cands) else {}
+    sports_in = {c["sport"] for c in cands}
+    espn_inj = {k: feeds.espn_injuries(s["espn"]) for k, s in CFG["sports"].items() if s.get("injuries") and k in sports_in}
     soc_inj = feeds.soccer_injuries(start.date().isoformat()) if any(c["sport"].startswith("soccer") for c in cands) else {}
-    model.apply_injuries(cands, nba_inj, soc_inj)
+    model.apply_injuries(cands, espn_inj, soc_inj)
 
     t = CFG["tiers"]
     tiers = {

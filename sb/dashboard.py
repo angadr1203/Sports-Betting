@@ -44,7 +44,7 @@ PAGE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily betting card</title>
-<meta name="claude:search" content="A daily sports betting card and results tracker for NBA, soccer and UFC. It lists the day's safe parlay, banker parlay, hail mary parlay, safest straight moneylines and value bets with FanDuel prices, fair odds and injury flags, then tracks record, units and ROI over time. Laid out like a stark railway timetable or bet slip, black on white with signal red.">
+<meta name="claude:search" content="A daily sports betting card and results tracker for NFL, NBA, soccer and UFC. It lists the day's safe parlay, banker parlay, hail mary parlay, safest straight moneylines and value bets with FanDuel prices, fair odds and injury flags, then tracks record, units and ROI over time. Laid out like a stark railway timetable or bet slip, black on white with signal red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +137,7 @@ ul{padding-left:20px}
   <li><b>Fair chance.</b> Pinnacle and the Betfair exchange take the largest bets and set the sharpest prices. Their odds with the bookmaker margin removed are the estimate of each outcome's true chance.</li>
   <li><b>Value.</b> A pick has value when FanDuel pays more than the fair price. The edge shown is the expected profit per unit at FanDuel.</li>
   <li><b>Parlays.</b> One leg per game. Legs are chosen for the most payout per unit of risk, and the fewest legs that reach the target are used, because every extra leg adds the book's margin again.</li>
-  <li><b>Injuries.</b> ESPN NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
+  <li><b>Injuries.</b> ESPN NFL and NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
   <li><b>No guarantee.</b> A 75% leg still loses one time in four. Stake sizes on value bets are a quarter of the Kelly stake.</li>
  </ul>
  <details><summary>Run log</summary><pre id="log"></pre></details>
