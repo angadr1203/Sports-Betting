@@ -149,6 +149,9 @@
       "min_books": 3,
       "max_picks": 5,
       "kelly_fraction": 0.25
+    },
+    "claude": {
+      "name": "Claude's picks"
     }
   }
 }

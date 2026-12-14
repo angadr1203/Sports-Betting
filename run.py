@@ -13,6 +13,7 @@ from sb import feeds, grade, model, dashboard
 
 ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "data" / "cards"
+CLAUDE = ROOT / "data" / "claude"
 CFG = json.loads((ROOT / "config.json").read_text())
 TZ = ZoneInfo(CFG["timezone"])
 
@@ -122,6 +123,29 @@ def build_card():
     }
 
 
+def american_to_decimal(a):
+    a = float(str(a).replace("+", ""))
+    return round(1 + (a / 100 if a > 0 else 100 / -a), 4)
+
+
+def merge_claude(day):
+    """Adds Claude's judgment picks from data/claude/<date>.json (written by the daily session) to the card."""
+    f = CLAUDE / f'{day["date"]}.json'
+    if not f.exists():
+        return False
+    ids = []
+    for n, c in enumerate(json.loads(f.read_text())):
+        pid = f'claude:{n}:{c["selection"]}'
+        old = day["picks"].get(pid, {})
+        sport = c["sport"]
+        day["picks"][pid] = {**c, "id": pid, "league": CFG["sports"][sport]["label"],
+                             "odds": american_to_decimal(c["american"]), "flags": c.get("flags", []),
+                             "result": old.get("result")}
+        ids.append(pid)
+    day["tiers"]["claude"] = ids
+    return True
+
+
 def main():
     cache = {}
     days = load_days()
@@ -138,6 +162,9 @@ def main():
         save_day(card)
         days = load_days()
         print("\n".join(card["log"]))
+    for day in days:
+        if merge_claude(day):
+            save_day(day)
     dashboard.build(days, CFG, ROOT / "docs" / "index.html")
     print("Dashboard written to docs/index.html")
 

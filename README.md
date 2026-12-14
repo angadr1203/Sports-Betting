@@ -24,3 +24,12 @@ API keys are injected by the cloud environment's network proxy. Locally, set `OD
 The Odds API free plan has 500 credits a month. A run spends about 1 credit per market for each sport with games that day, and stops when 25 remain.
 
 Settings (books, leagues, tier thresholds, time zone) are in `config.json`.
+
+## Claude's picks
+The daily session adds 3–5 judgment picks after researching news, injuries and matchups, written to `data/claude/<date>.json` (Calgary date) as a list of:
+```
+{"sport": "basketball_nba", "event": "Away at Home", "home": "...", "away": "...", "commence": "2026-12-15T00:40:00Z",
+ "market": "player_points", "player": "Derrick White", "team": "Over", "point": 17.5,
+ "selection": "Derrick White over 17.5 points", "american": "-115", "reason": "..."}
+```
+`sport` is a key of `config.json` sports. `market` is `h2h`, `spreads` or `totals` (with `team` the side, `Over` or `Under`), or a player prop: `player_points`, `player_rebounds`, `player_assists`, `player_threes`, `player_receptions`, `player_reception_yds`, `player_pass_yds`, `player_pass_tds`, `player_rush_yds`. Then `python3 run.py --no-odds` adds them to the card. They use no odds credits and are graded and tracked like every other slip.

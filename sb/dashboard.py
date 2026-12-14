@@ -3,7 +3,7 @@ import json
 
 from .grade import bets
 
-TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props"]
+TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude"]
 
 
 def _summary(all_bets):
@@ -138,6 +138,7 @@ ul{padding-left:20px}
   <li><b>Value.</b> A pick has value when FanDuel pays more than the fair price. The edge shown is the expected profit per unit at FanDuel.</li>
   <li><b>Parlays.</b> One leg per game. Legs are chosen for the most payout per unit of risk, and the fewest legs that reach the target are used, because every extra leg adds the book's margin again.</li>
   <li><b>Totals and props.</b> Over/unders are priced the same way as sides. NBA player points props are pulled for the 3 highest-scoring games each day; with no exchange price for props, the fair chance is the no-vig average of at least 3 books.</li>
+  <li><b>Claude's picks.</b> Each morning Claude reads injury news, matchups and previews and adds a few judgment calls with the reason for each. They use no odds credits and are tracked separately, so you can see whether judgment beats the model.</li>
   <li><b>Injuries.</b> ESPN NFL and NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
   <li><b>No guarantee.</b> A 75% leg still loses one time in four. Stake sizes on value bets are a quarter of the Kelly stake.</li>
  </ul>
@@ -170,7 +171,7 @@ $('kpis').innerHTML=[
 ].map(([n,l],i)=>`<div class="kpi"><div class="num ${i===1&&k.units<0?'red':''}">${esc(n)}</div><div>${l}</div></div>`).join('');
 const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}</div><div class="px">${esc(p.american)}</div>
  <div class="meta">${esc(p.league)} · ${esc(p.event)} · ${time(p.commence)}</div>
- <div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>
+ ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}</div>`;
 const slips=[];
 if(T){
@@ -181,14 +182,14 @@ if(T){
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
   <footer><span>$10 pays $${(10*par.odds).toFixed(2)}</span><span>Edge ${(par.ev*100).toFixed(1)}%</span>${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
  }
- for(const t of ['straight','value','props']){
+ for(const t of ['straight','value','props','claude']){
   const ids=T.tiers[t]||[];
-  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${({straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books'})[t]}</div></div><div class="num">${ids.length}</div></header>
+  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${({straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups'})[t]}</div></div><div class="num">${ids.length}</div></header>
   ${ids.length?ids.map(i=>leg(T.picks[i])).join(''):'<div class="empty">Nothing clears the bar today.</div>'}</div>`);
  }
 }
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
-const tiers=['safe','banker','hailmary','straight','value','props'];
+const tiers=['safe','banker','hailmary','straight','value','props','claude'];
 $('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}</td><td class="r">${s.roi}%</td></tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
