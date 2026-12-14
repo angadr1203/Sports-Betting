@@ -1,0 +1,127 @@
+"""Daily run: grade yesterday's card, pull today's odds and injuries, build today's card and the dashboard.
+
+    python3 run.py            # full run
+    python3 run.py --no-odds  # grade and rebuild the dashboard only (spends no API credits)
+"""
+import datetime as dt
+import json
+import pathlib
+import sys
+from zoneinfo import ZoneInfo
+
+from sb import feeds, grade, model, dashboard
+
+ROOT = pathlib.Path(__file__).parent
+DATA = ROOT / "data" / "cards"
+CFG = json.loads((ROOT / "config.json").read_text())
+TZ = ZoneInfo(CFG["timezone"])
+
+
+def load_days():
+    return [json.loads(f.read_text()) for f in sorted(DATA.glob("*.json"))]
+
+
+def save_day(day):
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / f'{day["date"]}.json').write_text(json.dumps(day, indent=1))
+
+
+def window():
+    """Games starting from now until 6am tomorrow, local time."""
+    now = dt.datetime.now(TZ)
+    end = dt.datetime.combine(now.date() + dt.timedelta(days=1), dt.time(6), TZ)
+    return now, end
+
+
+def ufc_names(start, end):
+    """Fighters on ESPN's UFC cards in the window, to keep UFC fights and drop other MMA promotions."""
+    names = []
+    d = start.date()
+    while d <= end.date():
+        for ev in feeds.espn_scoreboard("mma/ufc", d.strftime("%Y%m%d")):
+            for comp in ev.get("competitions", []):
+                names += [x["athlete"]["displayName"] for x in comp["competitors"] if x.get("athlete")]
+        d += dt.timedelta(days=1)
+    return names
+
+
+def build_card():
+    start, end = window()
+    log = []
+    credits = feeds.odds_credits()
+    log.append(f"Odds API credits left this month: {credits}")
+    books = CFG["my_books"] + CFG["sharp_books"] + CFG["reference_books"]
+    cands = []
+    ufc = None
+    for key, s in CFG["sports"].items():
+        events = [e for e in feeds.odds_events(key)
+                  if start <= dt.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= end]
+        if key.startswith("mma"):
+            ufc = ufc if ufc is not None else ufc_names(start, end)
+            events = [e for e in events if any(model.same_name(e["home_team"], n) for n in ufc)]
+        if not events:
+            continue
+        if credits - len(s["markets"]) < CFG["min_api_credits"]:
+            log.append(f"Skipped {s['label']}: keeping the last {CFG['min_api_credits']} credits in reserve")
+            continue
+        ids = {e["id"] for e in events}
+        data = [e for e in feeds.odds(key, s["markets"], books) if e["id"] in ids]
+        credits = feeds.credits_left
+        n = 0
+        for e in data:
+            c = model.candidates(e, CFG, key)
+            cands += c
+            n += bool(c)
+        log.append(f"{s['label']}: {len(events)} games in window, {n} priced at FanDuel")
+
+    nba_inj = feeds.nba_injuries() if any(c["sport"] == "basketball_nba" for c in cands) else {}
+    soc_inj = feeds.soccer_injuries(start.date().isoformat()) if any(c["sport"].startswith("soccer") for c in cands) else {}
+    model.apply_injuries(cands, nba_inj, soc_inj)
+
+    t = CFG["tiers"]
+    tiers = {
+        "safe": model.parlay(cands, t["safe"]),
+        "banker": model.parlay(cands, t["banker"]),
+        "hailmary": model.parlay(cands, t["hailmary"]),
+        "straight": model.straights(cands, t["straight"]),
+        "value": model.value(cands, t["value"]),
+    }
+    used = set(tiers["straight"]) | set(tiers["value"])
+    for k in ("safe", "banker", "hailmary"):
+        if tiers[k]:
+            used |= set(tiers[k]["legs"])
+    by_id = {c["id"]: c for c in cands}
+    board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]
+    return {
+        "date": start.date().isoformat(),
+        "generated_at": dt.datetime.now(TZ).isoformat(timespec="minutes"),
+        "credits_left": credits,
+        "log": log,
+        "picks": {i: by_id[i] for i in used},
+        "board": [{k: c[k] for k in ("league", "event", "selection", "american", "fair_p", "ev", "commence")} for c in board],
+        "tiers": tiers,
+    }
+
+
+def main():
+    cache = {}
+    days = load_days()
+    for day in days:
+        if grade.grade_day(day, CFG, cache):
+            save_day(day)
+    if "--no-odds" not in sys.argv:
+        today = dt.datetime.now(TZ).date().isoformat()
+        old = next((d for d in days if d["date"] == today), None)
+        card = build_card()
+        if old:  # re-run on the same day: keep earlier picks and their results, add new ones
+            card["picks"] = {**card["picks"], **old["picks"]}
+            card["tiers"] = old["tiers"] if any(old["tiers"].values()) else card["tiers"]
+        save_day(card)
+        days = load_days()
+        print("\n".join(card["log"]))
+    dashboard.build(days, CFG, ROOT / "docs" / "index.html")
+    print("Dashboard written to docs/index.html")
+
+
+if __name__ == "__main__":
+    main()
