@@ -56,6 +56,10 @@ def grade_pick(p, cfg, cache):
         tot = sides[0][1] + sides[1][1]
         diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
         return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["market"] == "player_goal_scorer_anytime":
+        return _grade_goalscorer(p, path, comp["id"])
+    if p["market"] in ("fight_distance", "win_inside_distance", "win_by_decision"):
+        return _grade_fight(p, comp, sides)
     if p["market"].startswith("player_"):
         return _grade_prop(p, path, comp["id"])
     if p["team"] == "Draw":
@@ -109,6 +113,39 @@ def _grade_prop(p, path, event_id):
         val = 0.0
     diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
     return "W" if diff > 0 else "L" if diff < 0 else "P"
+
+
+def _grade_goalscorer(p, path, event_id):
+    """Anytime goalscorer from ESPN key events (own goals don't count). A player not in the matchday
+    squad's starters or substitutes used is a push."""
+    try:
+        d = feeds.espn_summary(path, event_id)
+    except Exception:
+        return None
+    for k in d.get("keyEvents", []):
+        if k.get("scoringPlay") and "own goal" not in k.get("type", {}).get("text", "").lower():
+            who = (k.get("participants") or [{}])[0].get("athlete", {}).get("displayName", "")
+            if sim(who, p["player"]) >= 0.6:
+                return "W"
+    for team in d.get("rosters", []):
+        for r in team.get("roster", []):
+            if sim(r.get("athlete", {}).get("displayName", ""), p["player"]) >= 0.6:
+                return "L" if r.get("starter") or r.get("subbedIn") else "P"
+    return "P"
+
+
+def _grade_fight(p, comp, sides):
+    """UFC: went the distance if the fight ended at 5:00 of its last scheduled round."""
+    rounds = (comp.get("format") or {}).get("regulation", {}).get("periods", 3)
+    st = comp["status"]
+    distance = st.get("period") == rounds and float(st.get("clock", 0)) >= 300
+    if p["market"] == "fight_distance":
+        return "W" if distance == (p["team"] == "Yes") else "L"
+    mine = max(sides, key=lambda x: sim(x[0], p["player"]))
+    if not mine[2]:
+        return "L" if any(x[2] for x in sides) else "P"
+    want_distance = p["market"] == "win_by_decision"
+    return "W" if distance == want_distance else "L"
 
 
 def grade_day(day, cfg, cache):
