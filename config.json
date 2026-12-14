@@ -120,7 +120,7 @@
     "straight": {
       "name": "Safest straight bets",
       "min_prob": 0.68,
-      "max_picks": 6,
+      "max_picks": 5,
       "min_ev": -0.04
     },
     "value": {
