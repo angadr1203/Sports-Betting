@@ -51,10 +51,10 @@ def espn_scoreboard(path, yyyymmdd):
     return _get(f"{ESPN}/{path}/scoreboard", params={"dates": yyyymmdd}).json().get("events", [])
 
 
-def nba_injuries():
-    """{team display name: [(player, status, note)]} for players not fully available."""
+def espn_injuries(path):
+    """{team display name: [(player, status, fantasy status, note)]} from ESPN, e.g. path "basketball/nba"."""
     out = {}
-    for team in _get(f"{ESPN}/basketball/nba/injuries").json().get("injuries", []):
+    for team in _get(f"{ESPN}/{path}/injuries").json().get("injuries", []):
         rows = []
         for i in team.get("injuries", []):
             status = i.get("status", "")

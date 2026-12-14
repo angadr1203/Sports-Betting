@@ -18,13 +18,23 @@
   ],
   "min_api_credits": 25,
   "sports": {
+    "americanfootball_nfl": {
+      "label": "NFL",
+      "espn": "football/nfl",
+      "markets": [
+        "h2h",
+        "spreads"
+      ],
+      "injuries": true
+    },
     "basketball_nba": {
       "label": "NBA",
       "espn": "basketball/nba",
       "markets": [
         "h2h",
         "spreads"
-      ]
+      ],
+      "injuries": true
     },
     "mma_mixed_martial_arts": {
       "label": "UFC",

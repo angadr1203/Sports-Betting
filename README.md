@@ -1,6 +1,6 @@
 # Sports-Betting
 
-Daily betting card for NBA, soccer (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League) and UFC, priced for FanDuel, with results tracking. The dashboard is `docs/index.html`.
+Daily betting card for NFL, NBA, soccer (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League) and UFC, priced for FanDuel, with results tracking. The dashboard is `docs/index.html`.
 
 ## What it builds each morning
 - **Safe parlay**: 2–4 legs, each about 74%+ to win. Smallest payout, highest hit rate.
@@ -10,7 +10,7 @@ Daily betting card for NBA, soccer (Premier League, La Liga, Serie A, Bundesliga
 - **Value bets**: picks where FanDuel pays more than the sharp market's fair price, with quarter-Kelly stakes.
 
 ## How
-1. `sb/feeds.py` pulls odds from The Odds API (FanDuel, Pinnacle, Betfair exchange and US books), schedules and results from ESPN, NBA injuries from ESPN and soccer absences from API-Football.
+1. `sb/feeds.py` pulls odds from The Odds API (FanDuel, Pinnacle, Betfair exchange and US books), schedules and results from ESPN, NFL and NBA injuries from ESPN and soccer absences from API-Football.
 2. `sb/model.py` removes the bookmaker margin from the Pinnacle and Betfair prices to get each outcome's fair chance, then compares FanDuel's price with it. bet365 isn't in the feed, so each pick also shows the lowest bet365 price worth taking.
 3. `sb/grade.py` grades past picks from ESPN final scores. Every slip is tracked as a flat 1-unit bet.
 4. `sb/dashboard.py` writes the dashboard.
