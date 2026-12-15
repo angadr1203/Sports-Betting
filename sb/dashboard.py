@@ -79,6 +79,8 @@ h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:16px}
 .leg .meta{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .leg .flag{grid-column:1/-1;font-size:13px;color:var(--red)}
 .res{font-weight:800;margin-left:6px}
+.note{grid-column:1/-1;font-size:14px;font-weight:700;border-left:3px solid var(--red);padding-left:8px;margin-top:4px}
+.check{font-weight:700}
 .slip footer{margin-top:auto;padding:10px 16px;background:var(--pan);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
 .empty{padding:16px;color:var(--mut)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
@@ -140,6 +142,7 @@ ul{padding-left:20px}
   <li><b>Totals and props.</b> Over/unders are priced the same way as sides. NBA player points props are pulled for the 3 highest-scoring games each day; with no exchange price for props, the fair chance is the no-vig average of at least 3 books.</li>
   <li><b>Claude's picks.</b> Each morning Claude reads injury news, matchups and previews and adds a few judgment calls with the reason for each. They use no odds credits and are tracked separately, so you can see whether judgment beats the model.</li>
   <li><b>Injuries.</b> ESPN NFL and NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
+  <li><b>Game-time decisions.</b> The card is built in the morning, before most questionable players are decided. For every questionable key player (NBA 14+ points or 28+ minutes a game; NFL starting quarterback or 400+ scrimmage yards), the leg says what to do if he's ruled out: skip it if he's on your side, still take it if he's on the other side.</li>
   <li><b>No guarantee.</b> A 75% leg still loses one time in four. Stake sizes on value bets are a quarter of the Kelly stake.</li>
  </ul>
  <details><summary>Run log</summary><pre id="log"></pre></details>
@@ -172,7 +175,8 @@ $('kpis').innerHTML=[
 const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}</div><div class="px">${esc(p.american)}</div>
  <div class="meta">${esc(p.league)} · ${esc(p.event)} · ${time(p.commence)}</div>
  ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
- ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}</div>`;
+ ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
+ ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')}</div>`;
 const slips=[];
 if(T){
  for(const t of ['safe','banker','hailmary']){
@@ -180,6 +184,7 @@ if(T){
   if(!par){slips.push(`<div class="slip"><header><b>${esc(D.tier_names[t])}</b></header><div class="empty">Not enough games clear this slip's bar today.</div></div>`);continue}
   slips.push(`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit</div></div><div class="num">${esc(par.american)}</div></header>
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
+  ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} game-time decision${n>1?'s':''} before betting: see the notes on each leg.</footer>`:''})()}
   <footer><span>$10 pays $${(10*par.odds).toFixed(2)}</span><span>Edge ${(par.ev*100).toFixed(1)}%</span>${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
  }
  for(const t of ['straight','value','props','claude']){

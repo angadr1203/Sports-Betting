@@ -124,28 +124,63 @@ def candidates(event, cfg, sport_key):
     return out
 
 
-def apply_injuries(cands, espn_inj, soccer_inj):
-    """Flag picks whose team has uncertain players. Markets price confirmed absences; a
-    questionable star is the main risk a 'safe' leg can carry, so those legs are ranked lower."""
+def _uncertain(st, fs):
+    return (fs or st).lower() in INJURY_FLAGS
+
+
+def apply_injuries(cands, espn_inj, soccer_inj, impact=None, paths=None):
+    """Flags injuries on each pick and adds a decision note for every game-time decision that
+    matters: whether to still take the bet if that player is ruled out. The card is built in the
+    morning, before most of these are decided, so the note is what to check before betting."""
+    impact = impact or (lambda path, aid: ("", False))
+    paths = paths or {}
     for c in cands:
+        c.setdefault("notes", [])
+        inj = espn_inj.get(c["sport"], {})
+        path = paths.get(c["sport"], "")
         if c.get("player"):
-            hits = [(n, fs or st) for rows in espn_inj.get(c["sport"], {}).values() for n, st, fs, _ in rows
-                    if sim(n, c["player"]) >= 0.8]
+            hits = [(n, fs or st) for rows in inj.values() for n, st, fs, _, _ in rows if sim(n, c["player"]) >= 0.8]
             if hits:
                 c["flags"].append(f"{hits[0][0]} listed {hits[0][1]}")
+                c["notes"].append(f"Only bet this once {hits[0][0]} is confirmed playing.")
             c["risk"] = 0.03 if hits else 0
             continue
-        if c["sport"] in espn_inj:
-            inj = espn_inj[c["sport"]]
-            team = best_match(c["team"], inj, 0.6)
-            q = [f"{n} ({fs or st})" for n, st, fs, _ in inj.get(team, [])
-                 if (fs or st).lower() in INJURY_FLAGS]
-            out = [n for n, st, fs, _ in inj.get(team, []) if st.lower() == "out" and fs.upper() != "GTD"]
+        if inj:
+            home, away = best_match(c["home"], inj, 0.6), best_match(c["away"], inj, 0.6)
+            if c["market"] == "totals":
+                mine, theirs = [home, away], []
+            else:
+                mine_t = best_match(c["team"], inj, 0.6)
+                mine = [mine_t]
+                theirs = [t for t in (home, away) if t and t != mine_t]
+            rows = inj.get(mine[0], []) if c["market"] != "totals" else []
+            q = [f"{n} ({fs or st})" for n, st, fs, _, _ in rows if _uncertain(st, fs)]
+            out = [n for n, st, fs, _, _ in rows if st.lower() == "out" and fs.upper() != "GTD"]
             if q:
                 c["flags"].append("Questionable: " + ", ".join(q[:4]))
             if out:
                 c["flags"].append("Out: " + ", ".join(out[:4]))
-            c["risk"] = min(0.04, 0.015 * len(q))
+            risk = 0.0
+            for side, teams in (("mine", mine), ("theirs", theirs)):
+                for t in teams:
+                    for n, st, fs, _, aid in inj.get(t, []):
+                        if not _uncertain(st, fs):
+                            continue
+                        line, key = impact(path, aid)
+                        if not key:
+                            continue
+                        who = f"{n} ({line})" if line else n
+                        if c["market"] == "totals":
+                            note = (f"If {who} is ruled out, skip the Over." if c["team"] == "Over"
+                                    else f"If {who} is ruled out, the Under gets stronger: still take it.")
+                        elif side == "mine":
+                            note = f"If {who} is ruled out, don't take this: find a replacement leg."
+                            risk += 0.02
+                        else:
+                            note = (f"If {n} ({t}{', ' + line if line else ''}) is ruled out, "
+                                    "this gets stronger: still take it.")
+                        c["notes"].append(note)
+            c["risk"] = min(0.05, risk + 0.01 * len(q))
         elif c["sport"].startswith("soccer") and c["market"] == "h2h" and c["team"] != "Draw":
             team = best_match(c["team"], soccer_inj)
             miss = soccer_inj.get(team, [])
