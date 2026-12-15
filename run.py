@@ -95,7 +95,8 @@ def build_card():
     sports_in = {c["sport"] for c in cands}
     espn_inj = {k: feeds.espn_injuries(s["espn"]) for k, s in CFG["sports"].items() if s.get("injuries") and k in sports_in}
     soc_inj = feeds.soccer_injuries(start.date().isoformat()) if any(c["sport"].startswith("soccer") for c in cands) else {}
-    model.apply_injuries(cands, espn_inj, soc_inj)
+    model.apply_injuries(cands, espn_inj, soc_inj, feeds.player_impact,
+                         {k: s["espn"] for k, s in CFG["sports"].items()})
 
     t = CFG["tiers"]
     tiers = {

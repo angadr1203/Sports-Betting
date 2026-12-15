@@ -76,9 +76,38 @@ def espn_injuries(path):
         for i in team.get("injuries", []):
             status = i.get("status", "")
             fantasy = (i.get("details") or {}).get("fantasyStatus", {}).get("abbreviation", "")
-            rows.append((i["athlete"]["displayName"], status, fantasy, i.get("shortComment", "")))
+            link = next((l["href"] for l in i["athlete"].get("links", []) if "/id/" in l.get("href", "")), "")
+            aid = link.split("/id/")[1].split("/")[0] if link else ""
+            rows.append((i["athlete"]["displayName"], status, fantasy, i.get("shortComment", ""), aid))
         out[team.get("displayName", "")] = rows
     return out
+
+
+_impact = {}
+
+
+def player_impact(path, athlete_id):
+    """(short stat line, is a key player) from ESPN season stats. Key: NBA 14+ points or 28+ minutes
+    a game; NFL a starting quarterback (1,000+ passing yards) or 400+ rushing and receiving yards."""
+    if not athlete_id:
+        return "", False
+    if (path, athlete_id) not in _impact:
+        try:
+            st = _get(f"https://site.web.api.espn.com/apis/common/v3/sports/{path}/athletes/{athlete_id}/overview").json()["statistics"]
+            vals = dict(zip(st["names"], st["splits"][0]["stats"]))
+            num = lambda k: float(str(vals.get(k, "0")).replace(",", "") or 0)
+            if path.endswith("nba"):
+                ppg, mins = num("avgPoints"), num("avgMinutes")
+                _impact[(path, athlete_id)] = (f"{ppg:g} pts, {mins:g} min a game", ppg >= 14 or mins >= 28)
+            else:
+                pas, yds = num("passingYards"), num("rushingYards") + num("receivingYards")
+                if pas >= 1000:
+                    _impact[(path, athlete_id)] = (f"{pas:,.0f} passing yards", True)
+                else:
+                    _impact[(path, athlete_id)] = (f"{yds:,.0f} scrimmage yards", yds >= 400)
+        except Exception:
+            _impact[(path, athlete_id)] = ("", False)
+    return _impact[(path, athlete_id)]
 
 
 def soccer_injuries(date_iso):

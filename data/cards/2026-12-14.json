@@ -34,7 +34,8 @@
    "flags": [
     "Out: Mitchell Robinson, Payton Pritchard, Jayson Tatum"
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "f4d948ed327d7ce30cc713731b47fee0:h2h::Detroit Pistons:": {
    "id": "f4d948ed327d7ce30cc713731b47fee0:h2h::Detroit Pistons:",
@@ -61,7 +62,8 @@
    "flags": [
     "Out: Jalen Duren, Javonte Green, Paul Reed, Cade Cunningham"
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "c4840ea749393e514e5c22fa27b3ee75:h2h::Miami Heat:": {
    "id": "c4840ea749393e514e5c22fa27b3ee75:h2h::Miami Heat:",
@@ -170,7 +172,8 @@
     "Questionable: Joel Embiid (Day-To-Day)",
     "Out: Jaylen Brown, Dean Wade, Ariel Hukporti"
    ],
-   "risk": 0.015
+   "risk": 0.015,
+   "result": "L"
   },
   "d14b3874b13c4a8222d11b881936eb0f:h2h::Los Angeles Lakers:": {
    "id": "d14b3874b13c4a8222d11b881936eb0f:h2h::Los Angeles Lakers:",
@@ -282,7 +285,7 @@
    "league": "NBA",
    "odds": 1.8696,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:3:Karl-Anthony Towns over 19.5 points": {
    "sport": "basketball_nba",
