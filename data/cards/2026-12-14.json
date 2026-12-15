@@ -88,7 +88,8 @@
    "sharp": true,
    "n_books": 2,
    "flags": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "c1a10c3775ac149135effcb2e95d48e8:h2h::Dallas Mavericks:": {
    "id": "c1a10c3775ac149135effcb2e95d48e8:h2h::Dallas Mavericks:",
@@ -116,7 +117,8 @@
     "Questionable: Jett Howard (GTD)",
     "Out: Kyrie Irving, Sergio de Larrea, Dereck Lively II, Tarik Biberovic"
    ],
-   "risk": 0.015
+   "risk": 0.015,
+   "result": "W"
   },
   "ed41f375a2f17a48806f9238016f5ff9:h2h::Houston Rockets:": {
    "id": "ed41f375a2f17a48806f9238016f5ff9:h2h::Houston Rockets:",
@@ -144,7 +146,8 @@
     "Questionable: Alperen Sengun (GTD)",
     "Out: Fred VanVleet"
    ],
-   "risk": 0.015
+   "risk": 0.015,
+   "result": "L"
   },
   "8c46b2e825f00219fbdec92b9216d252:h2h::Philadelphia 76ers:": {
    "id": "8c46b2e825f00219fbdec92b9216d252:h2h::Philadelphia 76ers:",
@@ -200,7 +203,8 @@
    "flags": [
     "Out: Bronny James, Luka Doncic"
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "522e09623b9c203304b3d3d82d727fd4:h2h::Minnesota Timberwolves:": {
    "id": "522e09623b9c203304b3d3d82d727fd4:h2h::Minnesota Timberwolves:",
@@ -228,7 +232,8 @@
     "Questionable: LaMelo Ball (GTD), Joan Beringer (GTD)",
     "Out: Jaylen Clark, Terrence Shannon Jr., Donte DiVincenzo, Anthony Edwards"
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "W"
   },
   "claude:0:Jakobi Meyers over 4.5 receptions": {
    "sport": "americanfootball_nfl",
@@ -247,7 +252,7 @@
    "league": "NFL",
    "odds": 1.7407,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:1:Trevor Lawrence under 225.5 passing yards": {
    "sport": "americanfootball_nfl",
@@ -266,7 +271,7 @@
    "league": "NFL",
    "odds": 1.8696,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:2:Derrick White over 17.5 points": {
    "sport": "basketball_nba",
@@ -304,7 +309,7 @@
    "league": "NBA",
    "odds": 1.8333,
    "flags": [],
-   "result": null
+   "result": "L"
   }
  },
  "board": [

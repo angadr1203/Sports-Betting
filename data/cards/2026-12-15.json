@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-15",
+ "generated_at": "2026-12-15T11:01-06:00",
+ "credits_left": 454,
+ "log": [
+  "Odds API credits left this month: 459",
+  "NBA: 2 games in window, 2 priced at FanDuel",
+  "NBA player props: 52 lines priced at FanDuel in 2 games"
+ ],
+ "picks": {},
+ "board": [
+  {
+   "league": "NBA",
+   "event": "San Antonio Spurs at Cleveland Cavaliers",
+   "selection": "San Antonio Spurs",
+   "american": "-196",
+   "fair_p": 0.6397,
+   "ev": -0.0341,
+   "commence": "2026-12-16T01:11:00Z"
+  },
+  {
+   "league": "NBA",
+   "event": "Denver Nuggets at Portland Trail Blazers",
+   "selection": "Denver Nuggets",
+   "american": "-122",
+   "fair_p": 0.5335,
+   "ev": -0.0291,
+   "commence": "2026-12-16T04:10:00Z"
+  },
+  {
+   "league": "NBA",
+   "event": "Denver Nuggets at Portland Trail Blazers",
+   "selection": "Portland Trail Blazers",
+   "american": "+104",
+   "fair_p": 0.4665,
+   "ev": -0.0483,
+   "commence": "2026-12-16T04:10:00Z"
+  },
+  {
+   "league": "NBA",
+   "event": "San Antonio Spurs at Cleveland Cavaliers",
+   "selection": "Cleveland Cavaliers",
+   "american": "+164",
+   "fair_p": 0.3603,
+   "ev": -0.0488,
+   "commence": "2026-12-16T01:11:00Z"
+  }
+ ],
+ "tiers": {
+  "safe": null,
+  "banker": null,
+  "hailmary": null,
+  "straight": [],
+  "value": [],
+  "props": []
+ }
+}
