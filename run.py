@@ -108,21 +108,32 @@ def build_card():
         "props": model.props(cands, t["props"]),
     }
     by_id = {c["id"]: c for c in cands}
-    # NBA player picks from ESPN game logs: free, so they run even when odds credits are low.
+    # Player picks from ESPN game logs (NBA and soccer): free, so they run even when odds credits are low.
+    ps, pl = [], []
     if "basketball_nba" in CFG["sports"]:
         win = {c["team"]: c["fair_p"] for c in cands if c["market"] == "h2h" and c["sport"] == "basketball_nba"}
         try:
-            ps, pl = players.build(start, end, win, CFG)
+            s_, l_ = players.build(start, end, win, CFG)
         except Exception as e:
-            ps, pl = [], []
+            s_, l_ = [], []
             log.append(f"NBA player picks skipped: {e}")
         else:
-            log.append(f"NBA player picks from game logs: {len(ps)} safe, {len(pl)} leads")
-        for p in ps + pl:
-            by_id[p["id"]] = p
-        tiers["player_safe"] = [p["id"] for p in ps]
-        tiers["player_lead"] = [p["id"] for p in pl]
-        tiers["combo_safe"], tiers["combo_value"] = players.combos(cands, ps, pl, CFG)
+            log.append(f"NBA player picks from game logs: {len(s_)} safe, {len(l_)} leads")
+        ps, pl = ps + s_, pl + l_
+    if any(k.startswith("soccer") for k in CFG["sports"]):
+        try:
+            s_, l_ = players.build_soccer(start, end, CFG)
+        except Exception as e:
+            s_, l_ = [], []
+            log.append(f"Soccer player picks skipped: {e}")
+        else:
+            log.append(f"Soccer player picks from game logs: {len(s_)} safe, {len(l_)} leads")
+        ps, pl = ps + s_, pl + l_
+    for p in ps + pl:
+        by_id[p["id"]] = p
+    tiers["player_safe"] = [p["id"] for p in ps]
+    tiers["player_lead"] = [p["id"] for p in pl]
+    tiers["combo_safe"], tiers["combo_value"] = players.combos(cands, ps, pl, CFG)
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
     for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):

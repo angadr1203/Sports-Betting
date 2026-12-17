@@ -156,12 +156,14 @@
     "player_safe": {
       "name": "Safe player picks",
       "max_picks": 8,
-      "assumed_american": -300
+      "assumed_american": -300,
+      "soccer_max_picks": 5
     },
     "player_lead": {
       "name": "Player leads",
       "max_picks": 8,
-      "assumed_american": -115
+      "assumed_american": -115,
+      "soccer_max_picks": 5
     },
     "combo_safe": {
       "name": "Safe combo parlay",

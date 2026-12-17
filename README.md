@@ -34,7 +34,7 @@ The daily session adds 3–5 judgment picks after researching news, injuries and
 ```
 `sport` is a key of `config.json` sports. `market` is `h2h`, `spreads` or `totals` (with `team` the side, `Over` or `Under`), or a player prop: `player_points`, `player_rebounds`, `player_assists`, `player_threes`, `player_receptions`, `player_reception_yds`, `player_pass_yds`, `player_pass_tds`, `player_rush_yds`, soccer `player_goal_scorer_anytime` (`team` "Yes"), and UFC `fight_distance` (`team` "Yes" or "No"), `win_inside_distance` or `win_by_decision` (`player` is the fighter). Claude's player picks are limited to NBA, soccer and UFC. Then `python3 run.py --no-odds` adds them to the card. They use no odds credits and are graded and tracked like every other slip.
 
-## NBA player picks (free)
+## Player picks: NBA and soccer (free)
 
 `sb/players.py` reads every rotation player's ESPN game log each morning (no Odds API credits) and adds two lists to the card:
 
@@ -51,3 +51,7 @@ Two a day mixing NBA moneylines and player picks, one leg per game (`players.com
 - **Value combo parlay**: about +300 (`target_odds` 4.0): one likely moneyline (62–80%, best payout for the risk), the two best player leads, then more moneylines until the target is reached.
 
 Player legs are priced at the assumed odds, so the payout is an estimate. Both are tracked in the "Player picks: units won" section.
+
+### Soccer player picks
+
+`players.build_soccer` does the same for the tracked soccer leagues (no cups), using attacking players' ESPN league game logs: shots, shots on target and anytime goal. Safe picks need 85%+ of games and all of the last 6; leads 62%+. Injured players (API-Football) are skipped, and each pick says to bet only once the player is in the starting lineup. Up to 5 of each a day (`soccer_max_picks`). Shots and shots-on-target bets are graded from the ESPN match rosters; a player who doesn't come on is void. Combo parlays take moneylines from any sport on the card, never draws.

@@ -170,7 +170,7 @@ def combos(cands, safe, leads, cfg):
     dec = lambda a: 1 + (a / 100 if a > 0 else 100 / -a)
     p_odds = {"player_safe": dec(t["player_safe"]["assumed_american"]),
               "player_lead": dec(t["player_lead"]["assumed_american"])}
-    mls = sorted((c for c in cands if c["market"] == "h2h" and c["sport"] == "basketball_nba"),
+    mls = sorted((c for c in cands if c["market"] == "h2h" and c["team"] != "Draw"),
                  key=lambda c: c["fair_p"] - c.get("risk", 0), reverse=True)
 
     def build(name, ml_pool, n_ml, pl_pool, kind, cap, n_pl, target=None, max_legs=6):
@@ -214,3 +214,129 @@ def combos(cands, safe, leads, cfg):
     value_combo = build(t["combo_value"]["name"], good_ml, 1, leads, "player_lead", 0.8, 2,
                         target=t["combo_value"]["target_odds"], max_legs=5)
     return safe_combo, value_combo
+
+
+SOCCER_STATS = {  # gamelog key, market, label, milestones
+    "shots_on_target": ("shotsOnTarget", "player_shots_on_target", "shots on target", [1, 2, 3]),
+    "shots": ("totalShots", "player_shots", "shots", [1, 2, 3, 4, 5]),
+    "goals": ("totalGoals", "player_goal_scorer_anytime", "goal", [1]),
+}
+ATTACK = ("forward", "midfielder", "attack", "striker", "wing")
+
+
+def _soccer_gamelog(path, athlete_id):
+    """This season's games for a soccer player, most recent first. ESPN has no minutes here, so
+    substitute appearances count too and pull the hit rates down a little."""
+    try:
+        d = feeds._get(f"https://site.web.api.espn.com/apis/common/v3/sports/{path}/athletes/{athlete_id}/gamelog").json()
+    except Exception:
+        return []
+    names, evs, rows = d.get("names", []), d.get("events", {}), []
+    for st in d.get("seasonTypes", [])[:1]:  # the current season
+        for cat in st.get("categories", []):
+            for e in cat.get("events", []):
+                row = dict(zip(names, e["stats"]))
+                row["_date"] = evs.get(e["eventId"], {}).get("gameDate", "")
+                rows.append(row)
+    return sorted(rows, key=lambda r: r["_date"], reverse=True)
+
+
+def build_soccer(start, end, cfg):
+    """(safe picks, player leads) for tracked soccer leagues: shots, shots on target and anytime goal.
+    Cup games aren't tracked. Every pick needs the player in the starting lineup."""
+    from .model import same_name
+    games = []
+    for key, s in cfg["sports"].items():
+        if not key.startswith("soccer"):
+            continue
+        d = start.date()
+        for day in (d, d + dt.timedelta(days=1)):
+            for ev in feeds.espn_scoreboard(s["espn"], day.strftime("%Y%m%d")):
+                t = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+                if start <= t <= end and ev["id"] not in {g[1]["id"] for g in games}:
+                    games.append((key, ev))
+    if not games:
+        return [], []
+    try:
+        inj = feeds.soccer_injuries(start.date().isoformat())
+    except Exception:
+        inj = {}
+    hurt = [n for rows in inj.values() for n, *_ in rows]
+
+    players = []
+    for key, ev in games:
+        path = cfg["sports"][key]["espn"]
+        comp = ev["competitions"][0]
+        for me in comp["competitors"]:
+            try:
+                roster = feeds._get(f"{feeds.ESPN}/{path}/teams/{me['team']['id']}/roster").json()
+            except Exception:
+                continue
+            for a in roster.get("athletes", []):
+                pos = str((a.get("position") or {}).get("displayName", "")).lower()
+                if any(x in pos for x in ATTACK):
+                    players.append((key, path, ev, me["team"]["displayName"], a["id"], a["displayName"]))
+    with ThreadPoolExecutor(12) as ex:
+        logs = list(ex.map(lambda p: _soccer_gamelog(p[1], p[4]), players))
+
+    safe, leads = [], []
+    for (key, path, ev, team, _aid, name), gl in zip(players, logs):
+        if len(gl) < 8 or any(same_name(name, h) for h in hurt):
+            continue
+        comp = ev["competitions"][0]
+        home = next(x for x in comp["competitors"] if x["homeAway"] == "home")["team"]["displayName"]
+        away = next(x for x in comp["competitors"] if x["homeAway"] == "away")["team"]["displayName"]
+        base = {"sport": key, "league": cfg["sports"][key]["label"], "event": f"{away} at {home}", "home": home,
+                "away": away, "commence": ev["date"], "team": "Over", "player": name, "book": "fanduel",
+                "odds": None, "american": "", "fair_p": None, "flags": [],
+                "notes": [f"Only bet this once {name} is in the starting lineup (out about an hour before kickoff)."]}
+        for stat, (k, market, label, marks) in SOCCER_STATS.items():
+            vals = [_num(g.get(k, 0)) for g in gl]
+            v6 = vals[:6]
+            avg = sum(vals) / len(vals)
+            if stat != "goals":
+                for m in sorted(marks, reverse=True):
+                    if m > avg + 0.5:
+                        continue
+                    season, recent = _rate(vals, m - 0.5), _rate(v6, m - 0.5)
+                    if season >= 0.85 and recent == 1.0:
+                        hits = sum(v >= m for v in vals)
+                        safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                                     "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
+                                     "american": f"{round(100 * season)}%",
+                                     "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}."})
+                        break
+            # Lead: about an even-money line he usually clears.
+            lines = [0.5] if stat == "goals" else [l + 0.5 for l in range(int(avg), -1, -1) if l + 0.5 >= 0.6 * avg]
+            for line in lines:
+                season, recent = _rate(vals, line), _rate(v6, line)
+                need = 0.5 if stat == "goals" else 0.62
+                if season >= need and recent >= need + 0.05 and not (stat != "goals" and line < 1):
+                    desc = "Scored" if stat == "goals" else f"Over {line:g} {label}"
+                    leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
+                                  "selection": f"{name} to score" if stat == "goals" else f"{name} over {line:g} {label}",
+                                  "hit": (season + recent) / 2, "avg": avg, "boost": False,
+                                  "american": "any time" if stat == "goals" else f"≤ {line:g}",
+                                  "reason": f"{desc} in {sum(v > line for v in vals)} of {len(vals)} games, "
+                                            f"{sum(v > line for v in v6)} of his last 6. Averages {avg:.1f}."
+                                            + ("" if stat == "goals" else f" Take it at {line:g} or lower.")})
+                    break
+
+    def pick(rows, n, rank):
+        rows = sorted(rows, key=rank, reverse=True)
+        out, seen, per = [], set(), {}
+        for r in rows:
+            if r["player"] in seen or per.get(r["event"], 0) >= 2:
+                continue
+            out.append(r)
+            seen.add(r["player"])
+            per[r["event"]] = per.get(r["event"], 0) + 1
+            if len(out) >= n:
+                break
+        return out
+
+    t = cfg["tiers"]
+    n_safe = t["player_safe"].get("soccer_max_picks", 5)
+    n_lead = t["player_lead"].get("soccer_max_picks", 5)
+    return (pick(safe, n_safe, lambda r: (r["hit"], r["point"] / max(r["avg"], 0.1))),
+            pick(leads, n_lead, lambda r: (r["hit"], r["point"])))
