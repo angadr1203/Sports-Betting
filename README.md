@@ -55,3 +55,7 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 ### Soccer player picks
 
 `players.build_soccer` does the same for the tracked soccer leagues (no cups), using attacking players' ESPN league game logs: shots, shots on target and anytime goal. Safe picks need 85%+ of games and all of the last 6; leads 62%+. Injured players (API-Football) are skipped, and each pick says to bet only once the player is in the starting lineup. Up to 5 of each a day (`soccer_max_picks`). Shots and shots-on-target bets are graded from the ESPN match rosters; a player who doesn't come on is void. Combo parlays take moneylines from any sport on the card, never draws.
+
+### Real prices for combo legs
+
+`players.Pricer` prices each combo player leg at FanDuel through The Odds API event odds (NBA alternate lines; soccer shots and goalscorer markets), at most `combo_price_credits` (6) a day and never below the reserve. A milestone FanDuel doesn't offer at a safe enough number is swapped for the next pick. The old "NBA player points" pull (3 credits a day) is off to make room.
