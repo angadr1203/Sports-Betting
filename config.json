@@ -152,6 +152,14 @@
     },
     "claude": {
       "name": "Claude's picks"
+    },
+    "player_safe": {
+      "name": "Safe player picks",
+      "max_picks": 8
+    },
+    "player_lead": {
+      "name": "Player leads",
+      "max_picks": 8
     }
   }
 }

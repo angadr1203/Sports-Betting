@@ -170,11 +170,12 @@ def bets(day):
     """Every 1-unit bet a day's card made, with its result and profit in units."""
     picks = day["picks"]
     out = []
-    for tier in ("straight", "value", "props", "claude"):
+    for tier in ("straight", "value", "props", "claude", "player_safe", "player_lead"):
         for pid in day["tiers"].get(tier) or []:
             p = picks[pid]
             r = p.get("result")
-            profit = None if not r else (p["odds"] - 1 if r == "W" else -1 if r == "L" else 0)
+            # Player picks from game logs carry no price: tracked by record, not units.
+            profit = None if not r or not p["odds"] else (p["odds"] - 1 if r == "W" else -1 if r == "L" else 0)
             out.append({"date": day["date"], "tier": tier, "label": p["selection"], "sport": p["league"],
                         "odds": p["odds"], "result": r, "profit": profit, "clv": p.get("clv")})
     for tier in ("safe", "banker", "hailmary"):

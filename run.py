@@ -9,7 +9,7 @@ import pathlib
 import sys
 from zoneinfo import ZoneInfo
 
-from sb import feeds, grade, model, dashboard
+from sb import feeds, grade, model, dashboard, players
 
 ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "data" / "cards"
@@ -107,11 +107,26 @@ def build_card():
         "value": model.value(cands, t["value"]),
         "props": model.props(cands, t["props"]),
     }
+    by_id = {c["id"]: c for c in cands}
+    # NBA player picks from ESPN game logs: free, so they run even when odds credits are low.
+    if "basketball_nba" in CFG["sports"]:
+        win = {c["team"]: c["fair_p"] for c in cands if c["market"] == "h2h" and c["sport"] == "basketball_nba"}
+        try:
+            ps, pl = players.build(start, end, win, CFG)
+        except Exception as e:
+            ps, pl = [], []
+            log.append(f"NBA player picks skipped: {e}")
+        else:
+            log.append(f"NBA player picks from game logs: {len(ps)} safe, {len(pl)} leads")
+        for p in ps + pl:
+            by_id[p["id"]] = p
+        tiers["player_safe"] = [p["id"] for p in ps]
+        tiers["player_lead"] = [p["id"] for p in pl]
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
+    used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
     for k in ("safe", "banker", "hailmary"):
         if tiers[k]:
             used |= set(tiers[k]["legs"])
-    by_id = {c["id"]: c for c in cands}
     board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]
     return {
         "date": start.date().isoformat(),

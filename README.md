@@ -33,3 +33,12 @@ The daily session adds 3–5 judgment picks after researching news, injuries and
  "selection": "Derrick White over 17.5 points", "american": "-115", "reason": "..."}
 ```
 `sport` is a key of `config.json` sports. `market` is `h2h`, `spreads` or `totals` (with `team` the side, `Over` or `Under`), or a player prop: `player_points`, `player_rebounds`, `player_assists`, `player_threes`, `player_receptions`, `player_reception_yds`, `player_pass_yds`, `player_pass_tds`, `player_rush_yds`, soccer `player_goal_scorer_anytime` (`team` "Yes"), and UFC `fight_distance` (`team` "Yes" or "No"), `win_inside_distance` or `win_by_decision` (`player` is the fighter). Claude's player picks are limited to NBA, soccer and UFC. Then `python3 run.py --no-odds` adds them to the card. They use no odds credits and are graded and tracked like every other slip.
+
+## NBA player picks (free)
+
+`sb/players.py` reads every rotation player's ESPN game log each morning (no Odds API credits) and adds two lists to the card:
+
+- **Safe player picks** (up to 8): "X+" milestones reached in 92%+ of games this season and all of the last 10. Short prices, for adding to parlays.
+- **Player leads** (up to 8): overs near the player's average that he cleared in 65%+ of games and 7+ of his last 10. Take one only if FanDuel's line is at or below the number shown.
+
+Questionable players are skipped, non-rebound overs are skipped when a side is 85%+ to win (blowouts), and assists overs are skipped on teams missing two key scorers. Both lists have no book price, so the dashboard tracks them by record only.
