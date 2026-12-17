@@ -3,8 +3,9 @@ import json
 
 from .grade import bets
 
-TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude", "player_safe", "player_lead"]
-UNPRICED = ("player_safe", "player_lead")  # from game logs, no book price: record only
+TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude", "player_safe", "player_lead",
+              "combo_safe", "combo_value"]
+UNPRICED = ("player_safe", "player_lead", "combo_safe", "combo_value")  # from game logs, no book price: record only
 
 
 def _summary(all_bets):
@@ -156,6 +157,7 @@ ul{padding-left:20px}
   <li><b>Parlays.</b> One leg per game. Legs are chosen for the most payout per unit of risk, and the fewest legs that reach the target are used, because every extra leg adds the book's margin again.</li>
   <li><b>Totals and props.</b> Over/unders are priced the same way as sides. NBA player points props are pulled for the 3 highest-scoring games each day; with no exchange price for props, the fair chance is the no-vig average of at least 3 books.</li>
   <li><b>Player picks (NBA).</b> Built each morning from every rotation player's ESPN game log, with no odds credits. <i>Safe player picks</i> are "X+" milestones the player reached in at least 92% of games and all of his last 10. <i>Player leads</i> are overs near his average that he cleared in 65%+ of games and 7 of his last 10: take one only if FanDuel's line is at or below the number shown. Questionable players are left out, overs are skipped in likely blowouts, and assists overs are skipped on teams missing two key scorers.</li>
+  <li><b>Combo parlays.</b> Two a day mixing NBA moneylines and player picks, one leg per game. The <i>safe combo</i> takes the two surest moneylines (80%+) and the two surest milestones. The <i>value combo</i> aims for about +300: one likely moneyline (62%+), the two best player leads, then more moneylines until the payout is reached. Player legs are priced at the assumed odds, so check the real price on FanDuel.</li>
   <li><b>Claude's picks.</b> Each morning Claude reads injury news, matchups and previews and adds a few judgment calls with the reason for each. They use no odds credits and are tracked separately, so you can see whether judgment beats the model.</li>
   <li><b>Injuries.</b> ESPN NFL and NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
   <li><b>Game-time decisions.</b> The card is built in the morning, before most questionable players are decided. For every questionable key player (NBA 14+ points or 28+ minutes a game; NFL starting quarterback or 400+ scrimmage yards), the leg says what to do if he's ruled out: skip it if he's on your side, still take it if he's on the other side.</li>
@@ -195,13 +197,14 @@ const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.re
  ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')}</div>`;
 const slips=[];
 if(T){
- for(const t of ['safe','banker','hailmary']){
+ for(const t of ['safe','banker','hailmary','combo_safe','combo_value']){
   const par=T.tiers[t];
+  if(t.startsWith('combo')&&!(t in T.tiers))continue;
   if(!par){slips.push(`<div class="slip"><header><b>${esc(D.tier_names[t])}</b></header><div class="empty">Not enough games clear this slip's bar today.</div></div>`);continue}
-  slips.push(`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit</div></div><div class="num">${esc(par.american)}</div></header>
+  slips.push(`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
   ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} game-time decision${n>1?'s':''} before betting: see the notes on each leg.</footer>`:''})()}
-  <footer><span>$10 pays $${(10*par.odds).toFixed(2)}</span><span>Edge ${(par.ev*100).toFixed(1)}%</span>${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
+  <footer><span>$10 pays about $${(10*par.odds).toFixed(2)}</span>${par.ev==null?'<span>Player legs priced at the assumed odds: check FanDuel\'s real price</span>':`<span>Edge ${(par.ev*100).toFixed(1)}%</span>`}${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
  }
  for(const t of ['straight','value','props','claude','player_safe','player_lead']){
   const ids=T.tiers[t]||[];
@@ -214,15 +217,15 @@ if(T){
  }
 }
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
-const tiers=['safe','banker','hailmary','straight','value','props','claude','player_safe','player_lead'];
-$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${t.startsWith('player_')?' est.':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
+const tiers=['safe','banker','hailmary','straight','value','props','claude','player_safe','player_lead','combo_safe','combo_value'];
+$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${/^(player|combo)_/.test(t)?' est.':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
 $('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds))+(b.est?' est.':''):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
 $('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
 const P=D.players;
-$('pnote').textContent=`A flat 1-unit bet on every safe player pick and player lead, tracked separately from the card above. The feed has no FanDuel price for these, so units are estimated: safe player picks at ${P.assumed.player_safe}, player leads at ${P.assumed.player_lead}. Your real price can be shorter or longer.`;
-$('pkpis').innerHTML=[['all','All player picks'],['player_safe',D.tier_names.player_safe],['player_lead',D.tier_names.player_lead]].map(([t,l])=>{const s=P[t];return `<div class="kpi"><div class="num ${s.units<0?'red':''}">${u(s.units)}</div><div>${esc(l)} · ${s.w}–${s.l}${s.pending?` · ${s.pending} open`:''}</div></div>`}).join('');
+$('pnote').textContent=`A flat 1-unit bet on every safe player pick and player lead, tracked separately from the card above. The feed has no FanDuel price for these, so units are estimated: safe player picks at ${P.assumed.player_safe}, player leads at ${P.assumed.player_lead}. The combo parlays use the real FanDuel price for moneyline legs and these estimates for player legs. Your real price can be shorter or longer.`;
+$('pkpis').innerHTML=[['all','All player picks and combos'],['player_safe',D.tier_names.player_safe],['player_lead',D.tier_names.player_lead],['combo_safe',D.tier_names.combo_safe],['combo_value',D.tier_names.combo_value]].map(([t,l])=>{const s=P[t];return `<div class="kpi"><div class="num ${s.units<0?'red':''}">${u(s.units)}</div><div>${esc(l)} · ${s.w}–${s.l}${s.pending?` · ${s.pending} open`:''}</div></div>`}).join('');
 function drawCurve(svg,pts){
  const w=svg.clientWidth,h=220;
  if(!pts.length){svg.innerHTML=`<text x="0" y="110" fill="currentColor" font-size="15">The units line starts once the first bets settle.</text>`;return}

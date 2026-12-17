@@ -42,3 +42,12 @@ The daily session adds 3–5 judgment picks after researching news, injuries and
 - **Player leads** (up to 8): overs near the player's average that he cleared in 65%+ of games and 7+ of his last 10. Take one only if FanDuel's line is at or below the number shown.
 
 Questionable players are skipped, non-rebound overs are skipped when a side is 85%+ to win (blowouts), and assists overs are skipped on teams missing two key scorers. Both lists have no book price, so their units are estimated at an assumed price (`assumed_american` in config.json: safe player picks -300, player leads -115) and shown in a separate "Player picks: units won" section, kept out of the main units total.
+
+## Combo parlays
+
+Two a day mixing NBA moneylines and player picks, one leg per game (`players.combos`):
+
+- **Safe combo parlay**: the two surest moneylines (80%+ fair chance) plus the two surest milestones.
+- **Value combo parlay**: about +300 (`target_odds` 4.0): one likely moneyline (62–80%, best payout for the risk), the two best player leads, then more moneylines until the target is reached.
+
+Player legs are priced at the assumed odds, so the payout is an estimate. Both are tracked in the "Player picks: units won" section.

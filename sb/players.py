@@ -155,3 +155,62 @@ def build(start, end, win_prob, cfg):
     safe = pick(safe, t["player_safe"]["max_picks"], 2, lambda r: (r["hit"], r["point"] / r["avg"]))
     leads = pick(leads, t["player_lead"]["max_picks"], 2, lambda r: (r["hit"] + 0.05 * r["boost"], r["point"] / r["avg"]))
     return safe, leads
+
+
+def combos(cands, safe, leads, cfg):
+    """Two mixed parlays of moneylines and player picks, at most one leg per game.
+    Safe combo: the surest moneylines plus the surest milestones.
+    Value combo: decent odds (about +300) from likely moneylines and player leads.
+    Player legs have no book price, so they're counted at the tier's assumed price; their chance is
+    the historical hit rate, capped because the past overstates it."""
+    import math
+    from .model import american, efficiency, same_name
+
+    t = cfg["tiers"]
+    dec = lambda a: 1 + (a / 100 if a > 0 else 100 / -a)
+    p_odds = {"player_safe": dec(t["player_safe"]["assumed_american"]),
+              "player_lead": dec(t["player_lead"]["assumed_american"])}
+    mls = sorted((c for c in cands if c["market"] == "h2h" and c["sport"] == "basketball_nba"),
+                 key=lambda c: c["fair_p"] - c.get("risk", 0), reverse=True)
+
+    def build(name, ml_pool, n_ml, pl_pool, kind, cap, n_pl, target=None, max_legs=6):
+        legs, homes = [], []
+        def free(home):
+            return not any(same_name(home, h) for h in homes)
+        def add(leg, home, odds, p):
+            legs.append((leg, odds, p))
+            homes.append(home)
+        for c in ml_pool:
+            if sum(1 for l in legs if l[0]["market"] == "h2h") >= n_ml:
+                break
+            if free(c["home"]):
+                add(c, c["home"], c["odds"], c["fair_p"])
+        for p in pl_pool:
+            if sum(1 for l in legs if l[0]["market"] != "h2h") >= n_pl:
+                break
+            if free(p["home"]):
+                add(p, p["home"], p_odds[kind], min(p["hit"], cap))
+        # Not enough of one kind: fill from the other, then keep adding moneylines until the target odds.
+        rest = [c for c in ml_pool if c not in [l[0] for l in legs]]
+        for c in rest:
+            odds = math.prod(l[1] for l in legs)
+            if len(legs) >= max_legs or (len(legs) >= 3 and (target is None or odds >= target)):
+                break
+            if free(c["home"]):
+                add(c, c["home"], c["odds"], c["fair_p"])
+        if len(legs) < 3:
+            return None
+        odds = math.prod(l[1] for l in legs)
+        p = math.prod(l[2] for l in legs)
+        return {"name": name, "legs": [l[0]["id"] for l in legs], "odds": round(odds, 3),
+                "american": american(odds), "fair_p": round(p, 4), "ev": None, "est": True,
+                "reached_target": target is None or odds >= target}
+
+    sure_ml = [c for c in mls if c["fair_p"] >= t["combo_safe"]["ml_min_prob"]]
+    # Value combo: moneylines that add payout (not the -900 locks), best payout for the risk first.
+    good_ml = sorted((c for c in mls if t["combo_value"]["ml_min_prob"] <= c["fair_p"] < t["combo_safe"]["ml_min_prob"]),
+                     key=efficiency, reverse=True)
+    safe_combo = build(t["combo_safe"]["name"], sure_ml, 2, safe, "player_safe", 0.95, 2)
+    value_combo = build(t["combo_value"]["name"], good_ml, 1, leads, "player_lead", 0.8, 2,
+                        target=t["combo_value"]["target_odds"], max_legs=5)
+    return safe_combo, value_combo

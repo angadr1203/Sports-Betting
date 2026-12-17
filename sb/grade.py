@@ -187,7 +187,13 @@ def bets(day, cfg=None):
             profit = None if not r or not odds else (odds - 1 if r == "W" else -1 if r == "L" else 0)
             out.append({"date": day["date"], "tier": tier, "label": p["selection"], "sport": p["league"],
                         "odds": odds, "est": est, "result": r, "profit": profit, "clv": p.get("clv")})
-    for tier in ("safe", "banker", "hailmary"):
+    def leg_odds(p):
+        if p["odds"]:
+            return p["odds"]
+        kind = "player_safe" if p["id"].startswith("ps:") else "player_lead"
+        return _decimal(tiers_cfg.get(kind, {}).get("assumed_american", -110))
+
+    for tier in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
         par = day["tiers"].get(tier)
         if not par:
             continue
@@ -200,8 +206,9 @@ def bets(day, cfg=None):
         else:
             odds = 1.0
             for l in legs:
-                odds *= l["odds"] if l["result"] == "W" else 1
+                odds *= leg_odds(l) if l["result"] == "W" else 1
             r, profit = ("W", odds - 1) if odds > 1 else ("P", 0)
         out.append({"date": day["date"], "tier": tier, "label": f'{len(legs)}-leg parlay',
-                    "sport": "Mixed", "odds": par["odds"], "result": r, "profit": profit, "clv": None})
+                    "sport": "Mixed", "odds": par["odds"], "est": bool(par.get("est")), "result": r,
+                    "profit": profit, "clv": None})
     return out
