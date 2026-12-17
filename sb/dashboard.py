@@ -3,28 +3,30 @@ import json
 
 from .grade import bets
 
-TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude"]
+TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude", "player_safe", "player_lead"]
+UNPRICED = ("player_safe", "player_lead")  # from game logs, no book price: record only
 
 
 def _summary(all_bets):
     done = [b for b in all_bets if b["result"]]
     w = sum(b["result"] == "W" for b in done)
     l = sum(b["result"] == "L" for b in done)
-    units = round(sum(b["profit"] for b in done), 2)
-    staked = sum(1 for b in done if b["result"] != "P")
+    units = round(sum(b["profit"] or 0 for b in done), 2)
+    staked = sum(1 for b in done if b["result"] != "P" and b["profit"] is not None)
     return {"bets": len(done), "w": w, "l": l, "p": len(done) - w - l, "units": units,
             "roi": round(100 * units / staked, 1) if staked else 0, "pending": len(all_bets) - len(done)}
 
 
 def build(days, cfg, out_path):
     all_bets = [b for d in days for b in bets(d)]
-    stats = {"all": _summary(all_bets)}
+    stats = {"all": _summary([b for b in all_bets if b["tier"] not in UNPRICED])}
     for t in TIER_ORDER:
         stats[t] = _summary([b for b in all_bets if b["tier"] == t])
-    sports = sorted({b["sport"] for b in all_bets if b["sport"] != "Mixed"})
-    by_sport = {s: _summary([b for b in all_bets if b["sport"] == s]) for s in sports}
+    priced = [b for b in all_bets if b["tier"] not in UNPRICED]
+    sports = sorted({b["sport"] for b in priced if b["sport"] != "Mixed"})
+    by_sport = {s: _summary([b for b in priced if b["sport"] == s]) for s in sports}
     curve, run = [], 0.0
-    for b in sorted((b for b in all_bets if b["result"]), key=lambda b: b["date"]):
+    for b in sorted((b for b in priced if b["result"]), key=lambda b: b["date"]):
         run += b["profit"]
         curve.append([b["date"], round(run, 2)])
     data = {
@@ -140,6 +142,7 @@ ul{padding-left:20px}
   <li><b>Value.</b> A pick has value when FanDuel pays more than the fair price. The edge shown is the expected profit per unit at FanDuel.</li>
   <li><b>Parlays.</b> One leg per game. Legs are chosen for the most payout per unit of risk, and the fewest legs that reach the target are used, because every extra leg adds the book's margin again.</li>
   <li><b>Totals and props.</b> Over/unders are priced the same way as sides. NBA player points props are pulled for the 3 highest-scoring games each day; with no exchange price for props, the fair chance is the no-vig average of at least 3 books.</li>
+  <li><b>Player picks (NBA).</b> Built each morning from every rotation player's ESPN game log, with no odds credits. <i>Safe player picks</i> are "X+" milestones the player reached in at least 92% of games and all of his last 10. <i>Player leads</i> are overs near his average that he cleared in 65%+ of games and 7 of his last 10: take one only if FanDuel's line is at or below the number shown. Questionable players are left out, overs are skipped in likely blowouts, and assists overs are skipped on teams missing two key scorers.</li>
   <li><b>Claude's picks.</b> Each morning Claude reads injury news, matchups and previews and adds a few judgment calls with the reason for each. They use no odds credits and are tracked separately, so you can see whether judgment beats the model.</li>
   <li><b>Injuries.</b> ESPN NFL and NBA injury reports and API-Football soccer absences. Teams with questionable players are ranked lower and flagged in red.</li>
   <li><b>Game-time decisions.</b> The card is built in the morning, before most questionable players are decided. For every questionable key player (NBA 14+ points or 28+ minutes a game; NFL starting quarterback or 400+ scrimmage yards), the leg says what to do if he's ruled out: skip it if he's on your side, still take it if he's on the other side.</li>
@@ -187,18 +190,22 @@ if(T){
   ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} game-time decision${n>1?'s':''} before betting: see the notes on each leg.</footer>`:''})()}
   <footer><span>$10 pays $${(10*par.odds).toFixed(2)}</span><span>Edge ${(par.ev*100).toFixed(1)}%</span>${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
  }
- for(const t of ['straight','value','props','claude']){
+ for(const t of ['straight','value','props','claude','player_safe','player_lead']){
   const ids=T.tiers[t]||[];
-  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${({straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups'})[t]}</div></div><div class="num">${ids.length}</div></header>
-  ${ids.length?ids.map(i=>leg(T.picks[i])).join(''):'<div class="empty">Nothing clears the bar today.</div>'}</div>`);
+  if(t.startsWith('player_')&&!(t in T.tiers))continue;
+  const all=t==='player_safe'&&ids.length?ids.slice(0,4).reduce((a,i)=>a*T.picks[i].hit,1):null;
+  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${({straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones hit in almost every game: add to parlays',player_lead:'Overs near a normal line that usually clear'})[t]}</div></div><div class="num">${ids.length}</div></header>
+  ${ids.length?ids.map(i=>leg(T.picks[i])).join(''):'<div class="empty">Nothing clears the bar today.</div>'}
+  ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
+  ${t.startsWith('player_')&&ids.length?`<footer class="mut"><span>From ESPN game logs, no odds credits. Check FanDuel's price yourself; tracked by record only.</span></footer>`:''}</div>`);
  }
 }
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
-const tiers=['safe','banker','hailmary','straight','value','props','claude'];
-$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}</td><td class="r">${s.roi}%</td></tr>`}).join('');
+const tiers=['safe','banker','hailmary','straight','value','props','claude','player_safe','player_lead'];
+$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td>${t.startsWith('player_')?'<td class="r mut">record only</td><td></td>':`<td class="r ${s.units<0?'red':''}">${u(s.units)}</td><td class="r">${s.roi}%</td>`}</tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
-$('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${esc(am(b.odds))}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
+$('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds)):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
 $('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
 const svg=$('curve');
 function draw(){
