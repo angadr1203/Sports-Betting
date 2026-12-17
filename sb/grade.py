@@ -166,18 +166,27 @@ def grade_day(day, cfg, cache):
     return changed
 
 
-def bets(day):
-    """Every 1-unit bet a day's card made, with its result and profit in units."""
+def _decimal(american):
+    a = float(american)
+    return 1 + (a / 100 if a > 0 else 100 / -a)
+
+
+def bets(day, cfg=None):
+    """Every 1-unit bet a day's card made, with its result and profit in units. Player picks from game
+    logs carry no book price: their units are estimated at the tier's assumed price in config.json."""
     picks = day["picks"]
+    tiers_cfg = (cfg or {}).get("tiers", {})
     out = []
     for tier in ("straight", "value", "props", "claude", "player_safe", "player_lead"):
         for pid in day["tiers"].get(tier) or []:
             p = picks[pid]
             r = p.get("result")
-            # Player picks from game logs carry no price: tracked by record, not units.
-            profit = None if not r or not p["odds"] else (p["odds"] - 1 if r == "W" else -1 if r == "L" else 0)
+            odds, est = p["odds"], False
+            if not odds and "assumed_american" in tiers_cfg.get(tier, {}):
+                odds, est = round(_decimal(tiers_cfg[tier]["assumed_american"]), 4), True
+            profit = None if not r or not odds else (odds - 1 if r == "W" else -1 if r == "L" else 0)
             out.append({"date": day["date"], "tier": tier, "label": p["selection"], "sport": p["league"],
-                        "odds": p["odds"], "result": r, "profit": profit, "clv": p.get("clv")})
+                        "odds": odds, "est": est, "result": r, "profit": profit, "clv": p.get("clv")})
     for tier in ("safe", "banker", "hailmary"):
         par = day["tiers"].get(tier)
         if not par:
