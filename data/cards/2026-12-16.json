@@ -38,7 +38,8 @@
     "If P.J. Washington (14 pts, 30.5 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Kyrie Irving (20.2 pts, 31.4 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "16f867fb5d297f5c60361395cdce6950:h2h::Minnesota Timberwolves:": {
    "id": "16f867fb5d297f5c60361395cdce6950:h2h::Minnesota Timberwolves:",
@@ -69,7 +70,8 @@
    "notes": [
     "If Luka Doncic (Los Angeles Lakers, 35.9 pts, 36.5 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "L"
   },
   "7cf4e4adc40a4d2ac7eeaae1ef52e091:h2h::Charlotte Hornets:": {
    "id": "7cf4e4adc40a4d2ac7eeaae1ef52e091:h2h::Charlotte Hornets:",
@@ -97,7 +99,8 @@
     "Out: Kon Knueppel"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "f1c980f857dd11d640f972dc5a5f09e3:h2h::Orlando Magic:": {
    "id": "f1c980f857dd11d640f972dc5a5f09e3:h2h::Orlando Magic:",
@@ -125,7 +128,8 @@
     "Out: Noah Penda, Jonathan Isaac, Paolo Banchero, Franz Wagner"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "70168519507adc9713c8efb4db3d0947:h2h::New York Knicks:": {
    "id": "70168519507adc9713c8efb4db3d0947:h2h::New York Knicks:",
@@ -153,7 +157,8 @@
     "Out: Mohamed Diawara, Jordan Clarkson, Miles McBride"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "049474ab261099ef149b8dd94d7668fa:h2h::Boston Celtics:": {
    "id": "049474ab261099ef149b8dd94d7668fa:h2h::Boston Celtics:",
@@ -184,7 +189,8 @@
     "If Payton Pritchard (13.7 pts, 28.3 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Derrick White (13.6 pts, 30.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "17d31bfbbb6873458ab165e698b20714:h2h::Oklahoma City Thunder:": {
    "id": "17d31bfbbb6873458ab165e698b20714:h2h::Oklahoma City Thunder:",
@@ -215,7 +221,8 @@
    "notes": [
     "If Keegan Murray (Sacramento Kings, 11.4 pts, 31.8 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "2d35573021ca035b35bd0414818bedd9:h2h::Detroit Pistons:": {
    "id": "2d35573021ca035b35bd0414818bedd9:h2h::Detroit Pistons:",
@@ -244,7 +251,8 @@
     "Out: Paul Reed, Javonte Green, Cade Cunningham, Taurean Prince"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "7e166451c3b8a399a026860b1dd00ab6:h2h::Houston Rockets:": {
    "id": "7e166451c3b8a399a026860b1dd00ab6:h2h::Houston Rockets:",
@@ -274,7 +282,8 @@
    "notes": [
     "If Alperen Sengun (22.4 pts, 33.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "W"
   }
  },
  "board": [
