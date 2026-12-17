@@ -116,6 +116,7 @@ def build(start, end, win_prob, cfg):
                     hits = sum(v >= m for v in vals)
                     safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                  "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
+                                 "vals": vals, "label": label,
                                  "american": f"{round(100 * season)}%",
                                  "reason": f"Reached {m}+ in {hits} of {len(vals)} games and all of his last 10. Averages {avg:.1f}."})
                     break
@@ -130,6 +131,7 @@ def build(start, end, win_prob, cfg):
                 if season >= 0.65 and recent >= 0.7 and r5 >= 0.6:
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": f"{name} over {line:g} {label}", "hit": (season + recent) / 2,
+                                  "vals": vals, "label": label,
                                   "avg": avg, "boost": bool(out), "american": f"≤ {line:g}",
                                   "reason": f"Cleared {line:g} in {sum(v > line for v in vals)} of {len(vals)} games, "
                                             f"{sum(v > line for v in v10)} of his last 10. Averages {avg:.1f}. "
@@ -157,12 +159,99 @@ def build(start, end, win_prob, cfg):
     return safe, leads
 
 
-def combos(cands, safe, leads, cfg):
+ALT = {"player_points": "player_points_alternate", "player_rebounds": "player_rebounds_alternate",
+       "player_assists": "player_assists_alternate", "player_threes": "player_threes_alternate"}
+
+
+class Pricer:
+    """Real FanDuel prices for player legs, from The Odds API event odds (1 credit per market per game).
+    Spends at most `budget` credits a day and never goes under the reserve. Returns the leg repriced,
+    None if FanDuel doesn't offer it at a line worth taking, or the leg unchanged (estimated) when out
+    of budget or the feed fails."""
+
+    def __init__(self, cfg, budget):
+        self.cfg, self.budget, self.spent, self.cache, self.events = cfg, budget, 0, {}, {}
+
+    def _event_id(self, p):
+        from .model import same_name
+        if p["sport"] not in self.events:
+            try:
+                self.events[p["sport"]] = feeds.odds_events(p["sport"])  # free
+            except Exception:
+                self.events[p["sport"]] = []
+        t = dt.datetime.fromisoformat(p["commence"].replace("Z", "+00:00"))
+        for e in self.events[p["sport"]]:
+            et = dt.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00"))
+            if same_name(e["home_team"], p["home"]) and abs((et - t).total_seconds()) < 12 * 3600:
+                return e["id"]
+        return None
+
+    def _outcomes(self, p, market):
+        from .model import sim
+        eid = self._event_id(p)
+        if not eid:
+            return None
+        key = (eid, market)
+        if key not in self.cache:
+            left = feeds.credits_left if feeds.credits_left is not None else 0
+            if self.spent >= self.budget or left - 1 < self.cfg["min_api_credits"]:
+                return None
+            try:
+                ev = feeds.event_odds(p["sport"], eid, [market], self.cfg["my_books"])
+                self.spent += 1
+            except Exception:
+                return None
+            self.cache[key] = [o for b in ev.get("bookmakers", []) if b["key"] in self.cfg["my_books"]
+                               for m in b["markets"] if m["key"] == market for o in m["outcomes"]]
+        return [o for o in self.cache[key] if sim(o.get("description", ""), p["player"]) >= 0.6]
+
+    def price(self, p, kind, min_hit):
+        from .model import american
+        if p["market"] == "player_goal_scorer_anytime":
+            outs = self._outcomes(p, p["market"])
+            if outs is None:
+                return p
+            yes = [o for o in outs if o["name"] in ("Yes", "Over")]
+            return {**p, "odds": yes[0]["price"], "american": american(yes[0]["price"])} if yes else None
+        # NBA: alternate lines, so a lead can be bought at its take-it line and a milestone at its number.
+        market = ALT.get(p["market"], p["market"]) if p["sport"] == "basketball_nba" else p["market"]
+        outs = self._outcomes(p, market)
+        if outs is None:
+            return p  # no budget or no feed: keep the estimate
+        overs = sorted((o for o in outs if o["name"] == "Over" and "point" in o), key=lambda o: o["point"])
+        if not overs:
+            return None  # FanDuel doesn't offer it
+        vals = p.get("vals") or []
+        if kind == "safe":
+            # The highest FanDuel milestone he still reaches in min_hit of games and 9 of his last 10:
+            # the lowest milestones pay -2000 and add nothing to a parlay.
+            ok = [o for o in overs if o["point"] >= p["point"] and _rate(vals, o["point"]) >= min_hit
+                  and _rate(vals[:10], o["point"]) >= 0.9]
+            o = ok[-1] if ok else None
+        else:
+            # A lead: of FanDuel's lines he clears in min_hit of games and 6 of his last 10, the one that
+            # pays most for how often he clears it (hit rate capped at 80%, the past overstates it).
+            ok = [o for o in overs if _rate(vals, o["point"]) >= min_hit and _rate(vals[:10], o["point"]) >= 0.6]
+            o = max(ok, key=lambda o: min(_rate(vals, o["point"]), 0.8) * o["price"]) if ok else None
+        if not o:
+            return None
+        hit = _rate(vals, o["point"]) if vals else p["hit"]
+        if hit < min_hit:
+            return None
+        sel = (f'{p["player"]} {o["point"] + 0.5:g}+ {p["label"]}' if kind == "safe"
+               else f'{p["player"]} over {o["point"]:g} {p["label"]}')
+        note = "" if o["point"] == p["point"] else f" FanDuel's line is {o['point']:g}: {sum(v > o['point'] for v in vals)} of {len(vals)} games cleared it."
+        return {**p, "point": o["point"], "selection": sel, "hit": hit, "odds": o["price"],
+                "american": american(o["price"]), "reason": p["reason"] + note}
+
+
+def combos(cands, safe, leads, cfg, pricer=None):
     """Two mixed parlays of moneylines and player picks, at most one leg per game.
-    Safe combo: the surest moneylines plus the surest milestones.
-    Value combo: decent odds (about +300) from likely moneylines and player leads.
-    Player legs have no book price, so they're counted at the tier's assumed price; their chance is
-    the historical hit rate, capped because the past overstates it."""
+    Safe combo: the surest moneylines plus the surest milestones, until about +70.
+    Value combo: about +300 from likely moneylines and player leads.
+    Player legs are priced at FanDuel when the pricer can (else at the tier's assumed price, marked
+    est.); their chance is the historical hit rate, capped because the past overstates it.
+    Returns (safe combo, value combo, repriced player legs by id)."""
     import math
     from .model import american, efficiency, same_name
 
@@ -172,48 +261,60 @@ def combos(cands, safe, leads, cfg):
               "player_lead": dec(t["player_lead"]["assumed_american"])}
     mls = sorted((c for c in cands if c["market"] == "h2h" and c["team"] != "Draw"),
                  key=lambda c: c["fair_p"] - c.get("risk", 0), reverse=True)
+    repriced = {}
 
-    def build(name, ml_pool, n_ml, pl_pool, kind, cap, n_pl, target=None, max_legs=6):
+    def build(name, ml_pool, n_ml, pl_pool, kind, cap, n_pl, min_hit, target=None, max_legs=6):
         legs, homes = [], []
         def free(home):
             return not any(same_name(home, h) for h in homes)
         def add(leg, home, odds, p):
             legs.append((leg, odds, p))
             homes.append(home)
+        def odds_now():
+            return math.prod(l[1] for l in legs)
+        def done():
+            return len(legs) >= max_legs or (len(legs) >= 3 and target and odds_now() >= target)
         for c in ml_pool:
             if sum(1 for l in legs if l[0]["market"] == "h2h") >= n_ml:
                 break
             if free(c["home"]):
                 add(c, c["home"], c["odds"], c["fair_p"])
+        n = 0
         for p in pl_pool:
-            if sum(1 for l in legs if l[0]["market"] != "h2h") >= n_pl:
+            if n >= n_pl or done():
                 break
-            if free(p["home"]):
-                add(p, p["home"], p_odds[kind], min(p["hit"], cap))
-        # Not enough of one kind: fill from the other, then keep adding moneylines until the target odds.
-        rest = [c for c in ml_pool if c not in [l[0] for l in legs]]
-        for c in rest:
-            odds = math.prod(l[1] for l in legs)
-            if len(legs) >= max_legs or (len(legs) >= 3 and (target is None or odds >= target)):
+            if not free(p["home"]):
+                continue
+            q = pricer.price(p, "safe" if kind == "player_safe" else "lead", min_hit) if pricer else p
+            if q is None:
+                continue  # FanDuel doesn't offer it at a line worth taking: next one
+            repriced[q["id"]] = q
+            add(q, q["home"], q["odds"] or p_odds[kind], min(q["hit"], cap))
+            n += 1
+        for c in ml_pool:
+            if done() or (len(legs) >= 3 and not target):
                 break
-            if free(c["home"]):
+            if c not in [l[0] for l in legs] and free(c["home"]):
                 add(c, c["home"], c["odds"], c["fair_p"])
         if len(legs) < 3:
             return None
-        odds = math.prod(l[1] for l in legs)
+        odds = odds_now()
         p = math.prod(l[2] for l in legs)
+        est = any(not l[0]["odds"] for l in legs)
         return {"name": name, "legs": [l[0]["id"] for l in legs], "odds": round(odds, 3),
-                "american": american(odds), "fair_p": round(p, 4), "ev": None, "est": True,
-                "reached_target": target is None or odds >= target}
+                "american": american(odds), "fair_p": round(p, 4), "ev": None if est else round(p * odds - 1, 4),
+                "est": est, "reached_target": not target or odds >= target}
 
-    sure_ml = [c for c in mls if c["fair_p"] >= t["combo_safe"]["ml_min_prob"]]
+    cs, cv = t["combo_safe"], t["combo_value"]
+    sure_ml = [c for c in mls if c["fair_p"] >= cs["ml_min_prob"]]
     # Value combo: moneylines that add payout (not the -900 locks), best payout for the risk first.
-    good_ml = sorted((c for c in mls if t["combo_value"]["ml_min_prob"] <= c["fair_p"] < t["combo_safe"]["ml_min_prob"]),
+    good_ml = sorted((c for c in mls if cv["ml_min_prob"] <= c["fair_p"] < cs["ml_min_prob"]),
                      key=efficiency, reverse=True)
-    safe_combo = build(t["combo_safe"]["name"], sure_ml, 2, safe, "player_safe", 0.95, 2)
-    value_combo = build(t["combo_value"]["name"], good_ml, 1, leads, "player_lead", 0.8, 2,
-                        target=t["combo_value"]["target_odds"], max_legs=5)
-    return safe_combo, value_combo
+    safe_combo = build(cs["name"], sure_ml, 2, safe, "player_safe", 0.95, cs.get("max_players", 4), 0.88,
+                       target=cs.get("target_odds"), max_legs=cs.get("max_legs", 5))
+    value_combo = build(cv["name"], good_ml, 1, leads, "player_lead", 0.8, 3, 0.6,
+                        target=cv["target_odds"], max_legs=5)
+    return safe_combo, value_combo, repriced
 
 
 SOCCER_STATS = {  # gamelog key, market, label, milestones
@@ -303,6 +404,7 @@ def build_soccer(start, end, cfg):
                         hits = sum(v >= m for v in vals)
                         safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                      "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
+                                 "vals": vals, "label": label,
                                      "american": f"{round(100 * season)}%",
                                      "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}."})
                         break
@@ -315,7 +417,7 @@ def build_soccer(start, end, cfg):
                     desc = "Scored" if stat == "goals" else f"Over {line:g} {label}"
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": f"{name} to score" if stat == "goals" else f"{name} over {line:g} {label}",
-                                  "hit": (season + recent) / 2, "avg": avg, "boost": False,
+                                  "hit": (season + recent) / 2, "avg": avg, "boost": False, "vals": vals, "label": label,
                                   "american": "any time" if stat == "goals" else f"≤ {line:g}",
                                   "reason": f"{desc} in {sum(v > line for v in vals)} of {len(vals)} games, "
                                             f"{sum(v > line for v in v6)} of his last 6. Averages {avg:.1f}."

@@ -36,13 +36,7 @@
         "spreads",
         "totals"
       ],
-      "injuries": true,
-      "props": {
-        "markets": [
-          "player_points"
-        ],
-        "games": 3
-      }
+      "injuries": true
     },
     "mma_mixed_martial_arts": {
       "label": "UFC",
@@ -167,12 +161,16 @@
     },
     "combo_safe": {
       "name": "Safe combo parlay",
-      "ml_min_prob": 0.8
+      "ml_min_prob": 0.8,
+      "target_odds": 1.7,
+      "max_legs": 5,
+      "max_players": 4
     },
     "combo_value": {
       "name": "Value combo parlay",
       "ml_min_prob": 0.62,
       "target_odds": 4.0
     }
-  }
+  },
+  "combo_price_credits": 6
 }

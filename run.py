@@ -133,7 +133,14 @@ def build_card():
         by_id[p["id"]] = p
     tiers["player_safe"] = [p["id"] for p in ps]
     tiers["player_lead"] = [p["id"] for p in pl]
-    tiers["combo_safe"], tiers["combo_value"] = players.combos(cands, ps, pl, CFG)
+    # Combo parlays: player legs priced at FanDuel (a few credits a day, capped, never past the reserve).
+    pricer = players.Pricer(CFG, CFG.get("combo_price_credits", 8))
+    tiers["combo_safe"], tiers["combo_value"], repriced = players.combos(cands, ps, pl, CFG, pricer)
+    for q in repriced.values():
+        by_id[q["id"]] = q  # the standalone list shows the FanDuel line and price too
+    if pricer.spent:
+        log.append(f"Combo parlays: {pricer.spent} credits to price player legs at FanDuel")
+    credits = feeds.credits_left if feeds.credits_left is not None else credits
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
     for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
