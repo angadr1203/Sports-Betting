@@ -155,11 +155,13 @@
     },
     "player_safe": {
       "name": "Safe player picks",
-      "max_picks": 8
+      "max_picks": 8,
+      "assumed_american": -300
     },
     "player_lead": {
       "name": "Player leads",
-      "max_picks": 8
+      "max_picks": 8,
+      "assumed_american": -115
     }
   }
 }

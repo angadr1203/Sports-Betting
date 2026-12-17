@@ -41,4 +41,4 @@ The daily session adds 3–5 judgment picks after researching news, injuries and
 - **Safe player picks** (up to 8): "X+" milestones reached in 92%+ of games this season and all of the last 10. Short prices, for adding to parlays.
 - **Player leads** (up to 8): overs near the player's average that he cleared in 65%+ of games and 7+ of his last 10. Take one only if FanDuel's line is at or below the number shown.
 
-Questionable players are skipped, non-rebound overs are skipped when a side is 85%+ to win (blowouts), and assists overs are skipped on teams missing two key scorers. Both lists have no book price, so the dashboard tracks them by record only.
+Questionable players are skipped, non-rebound overs are skipped when a side is 85%+ to win (blowouts), and assists overs are skipped on teams missing two key scorers. Both lists have no book price, so their units are estimated at an assumed price (`assumed_american` in config.json: safe player picks -300, player leads -115) and shown in a separate "Player picks: units won" section, kept out of the main units total.

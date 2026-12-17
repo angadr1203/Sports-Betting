@@ -17,23 +17,32 @@ def _summary(all_bets):
             "roi": round(100 * units / staked, 1) if staked else 0, "pending": len(all_bets) - len(done)}
 
 
+def _curve(rows):
+    out, run = [], 0.0
+    for b in sorted((b for b in rows if b["result"] and b["profit"] is not None), key=lambda b: b["date"]):
+        run += b["profit"]
+        out.append([b["date"], round(run, 2)])
+    return out
+
+
 def build(days, cfg, out_path):
-    all_bets = [b for d in days for b in bets(d)]
+    all_bets = [b for d in days for b in bets(d, cfg)]
     stats = {"all": _summary([b for b in all_bets if b["tier"] not in UNPRICED])}
     for t in TIER_ORDER:
         stats[t] = _summary([b for b in all_bets if b["tier"] == t])
     priced = [b for b in all_bets if b["tier"] not in UNPRICED]
     sports = sorted({b["sport"] for b in priced if b["sport"] != "Mixed"})
     by_sport = {s: _summary([b for b in priced if b["sport"] == s]) for s in sports}
-    curve, run = [], 0.0
-    for b in sorted((b for b in priced if b["result"]), key=lambda b: b["date"]):
-        run += b["profit"]
-        curve.append([b["date"], round(run, 2)])
+    curve = _curve(priced)
     data = {
         "today": days[-1] if days else None,
         "stats": stats, "by_sport": by_sport, "curve": curve,
         "recent": sorted(all_bets, key=lambda b: b["date"], reverse=True)[:60],
         "tier_names": {k: v["name"] for k, v in cfg["tiers"].items()},
+        "players": {"all": _summary([b for b in all_bets if b["tier"] in UNPRICED]),
+                    **{t: _summary([b for b in all_bets if b["tier"] == t]) for t in UNPRICED},
+                    "assumed": {t: cfg["tiers"][t].get("assumed_american") for t in UNPRICED},
+                    "curve": _curve([b for b in all_bets if b["tier"] in UNPRICED])},
     }
     blob = json.dumps(data).replace("</", "<\\/")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -127,6 +136,10 @@ ul{padding-left:20px}
   <div><h3>By slip type</h3><div class="scroll"><table id="bytier"></table></div></div>
   <div><h3>By sport</h3><div id="bysport"></div></div>
  </div>
+ <h3 style="margin-top:32px">Player picks: units won</h3>
+ <p class="mut" style="margin-top:-4px" id="pnote"></p>
+ <div class="kpis" id="pkpis" style="margin-top:8px"></div>
+ <svg id="pcurve" role="img" aria-label="Cumulative estimated units won on player picks"></svg>
  <h3 style="margin-top:32px">Recent bets</h3>
  <div class="scroll"><table class="stack" id="recent"></table></div>
 </div></section>
@@ -202,14 +215,16 @@ if(T){
 }
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
 const tiers=['safe','banker','hailmary','straight','value','props','claude','player_safe','player_lead'];
-$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td>${t.startsWith('player_')?'<td class="r mut">record only</td><td></td>':`<td class="r ${s.units<0?'red':''}">${u(s.units)}</td><td class="r">${s.roi}%</td>`}</tr>`}).join('');
+$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${t.startsWith('player_')?' est.':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
-$('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds)):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
+$('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds))+(b.est?' est.':''):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
 $('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
-const svg=$('curve');
-function draw(){
- const w=svg.clientWidth,h=220,pts=D.curve;
+const P=D.players;
+$('pnote').textContent=`A flat 1-unit bet on every safe player pick and player lead, tracked separately from the card above. The feed has no FanDuel price for these, so units are estimated: safe player picks at ${P.assumed.player_safe}, player leads at ${P.assumed.player_lead}. Your real price can be shorter or longer.`;
+$('pkpis').innerHTML=[['all','All player picks'],['player_safe',D.tier_names.player_safe],['player_lead',D.tier_names.player_lead]].map(([t,l])=>{const s=P[t];return `<div class="kpi"><div class="num ${s.units<0?'red':''}">${u(s.units)}</div><div>${esc(l)} · ${s.w}–${s.l}${s.pending?` · ${s.pending} open`:''}</div></div>`}).join('');
+function drawCurve(svg,pts){
+ const w=svg.clientWidth,h=220;
  if(!pts.length){svg.innerHTML=`<text x="0" y="110" fill="currentColor" font-size="15">The units line starts once the first bets settle.</text>`;return}
  const ys=pts.map(p=>p[1]).concat(0),lo=Math.min(...ys),hi=Math.max(...ys),r=(hi-lo)||1;
  const X=i=>pts.length<2?w/2:40+i*(w-56)/(pts.length-1),Y=v=>12+(h-36)*(hi-v)/r;
@@ -218,6 +233,8 @@ function draw(){
  <circle cx="${X(pts.length-1)}" cy="${Y(pts.at(-1)[1])}" r="5" fill="var(--red)"/>
  <text x="${Math.max(40,X(pts.length-1)-80)}" y="${Math.max(14,Y(pts.at(-1)[1])-10)}" font-size="14" font-weight="800" fill="currentColor">${u(pts.at(-1)[1])}</text>`;
 }
+const svg=$('curve'),psvg=$('pcurve');
+const draw=()=>{drawCurve(svg,D.curve);drawCurve(psvg,P.curve)};
 const ro=new ResizeObserver(draw);ro.observe(svg);
 }
 </script>
