@@ -122,10 +122,11 @@ def build_card():
             by_id[p["id"]] = p
         tiers["player_safe"] = [p["id"] for p in ps]
         tiers["player_lead"] = [p["id"] for p in pl]
+        tiers["combo_safe"], tiers["combo_value"] = players.combos(cands, ps, pl, CFG)
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
-    for k in ("safe", "banker", "hailmary"):
-        if tiers[k]:
+    for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
+        if tiers.get(k):
             used |= set(tiers[k]["legs"])
     board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]
     return {

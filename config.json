@@ -162,6 +162,15 @@
       "name": "Player leads",
       "max_picks": 8,
       "assumed_american": -115
+    },
+    "combo_safe": {
+      "name": "Safe combo parlay",
+      "ml_min_prob": 0.8
+    },
+    "combo_value": {
+      "name": "Value combo parlay",
+      "ml_min_prob": 0.62,
+      "target_odds": 4.0
     }
   }
 }
