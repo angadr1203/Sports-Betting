@@ -3,6 +3,7 @@
 API keys are never read from code: the cloud environment's network proxy injects them into
 requests to their hosts. Locally, set ODDS_API_KEY / APIFOOTBALL_KEY instead.
 """
+import functools
 import os
 import requests
 
@@ -110,6 +111,7 @@ def player_impact(path, athlete_id):
     return _impact[(path, athlete_id)]
 
 
+@functools.lru_cache(maxsize=8)
 def soccer_injuries(date_iso):
     """{team name: [(player, reason)]} for fixtures on a date (free plan: today +/- 1 day)."""
     h = {"x-apisports-key": os.environ.get("APIFOOTBALL_KEY", "proxy-injected")}

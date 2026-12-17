@@ -60,6 +60,8 @@ def grade_pick(p, cfg, cache):
         return _grade_goalscorer(p, path, comp["id"])
     if p["market"] in ("fight_distance", "win_inside_distance", "win_by_decision"):
         return _grade_fight(p, comp, sides)
+    if p["market"].startswith("player_") and p["sport"].startswith("soccer"):
+        return _grade_soccer_stat(p, path, comp["id"])
     if p["market"].startswith("player_"):
         return _grade_prop(p, path, comp["id"])
     if p["team"] == "Draw":
@@ -113,6 +115,32 @@ def _grade_prop(p, path, event_id):
         val = 0.0
     diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
     return "W" if diff > 0 else "L" if diff < 0 else "P"
+
+
+SOCCER_KEYS = {"player_shots": "totalShots", "player_shots_on_target": "shotsOnTarget"}
+
+
+def _grade_soccer_stat(p, path, event_id):
+    """Soccer shots and shots on target from the match rosters. A player who didn't get on the pitch
+    is a push (the bet is void)."""
+    key = SOCCER_KEYS.get(p["market"])
+    if not key:
+        return None
+    try:
+        rosters = feeds.espn_summary(path, event_id).get("rosters", [])
+    except Exception:
+        return None
+    for team in rosters:
+        for r in team.get("roster", []):
+            if sim(r.get("athlete", {}).get("displayName", ""), p["player"]) < 0.6:
+                continue
+            if not (r.get("starter") or r.get("subbedIn")):
+                return "P"
+            stats = {x["name"]: x.get("value") for x in r.get("stats", [])}
+            val = float(stats.get(key) or 0)
+            diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
+            return "W" if diff > 0 else "L" if diff < 0 else "P"
+    return "P"
 
 
 def _grade_goalscorer(p, path, event_id):
