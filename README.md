@@ -70,6 +70,18 @@ Parlay and straight legs are dropped when FanDuel's price is more than 6% below 
 
 The top of the card has the safe, banker and Hail Mary parlays across all sports. Below it, each sport with games (NBA, Soccer, NFL, UFC) gets its own section with every slip type built from that sport alone: safe, banker and Hail Mary parlays, safe and value combo parlays, safest straight bets, value bets, Claude's picks, safe player picks and player leads. Single-sport parlays are tracked as their own rows in the results; combo player legs without a FanDuel price are left out rather than estimated.
 
+### Which soccer games
+
+A game is tracked when either side is a chosen team (so picks can be on that team or its opponent), set per league in `config.json` (`teams` or `top`):
+
+- Bundesliga: Bayern Munich games only
+- Ligue 1: PSG games only
+- La Liga: Real Madrid and Barcelona games only
+- Serie A: games with a current top-7 team (ESPN table, read each run)
+- Premier League and Champions League: every game
+
+Cup games stay excluded. Fewer leagues on a given day means fewer odds credits.
+
 ### Corners
 
 `players.corner_picks` adds total-corners picks for tracked soccer league games from each team's last 8 league matches (ESPN match stats, free): safe = highest line from 6.5 to 12.5 cleared in 85%+ of their matches, lead = highest at 62%+. Up to `corner_max_picks` (3) of each a day, alongside the goals picks. In the combo parlays they're priced from FanDuel's alternate corner totals. Graded from ESPN's match corners.
