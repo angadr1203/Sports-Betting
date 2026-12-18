@@ -206,10 +206,16 @@ class Pricer:
                 return None
             self.cache[key] = [o for b in ev.get("bookmakers", []) if b["key"] in self.cfg["my_books"]
                                for m in b["markets"] if m["key"] == market for o in m["outcomes"]]
+        if not p.get("player"):
+            return self.cache[key]
         return [o for o in self.cache[key] if sim(o.get("description", ""), p["player"]) >= 0.6]
 
     def price(self, p, kind, min_hit):
         from .model import american
+        if p.get("market") == "totals_corners":
+            outs = self._outcomes(p, "alternate_totals_corners")
+            o = next((o for o in outs or [] if o["name"] == "Over" and o.get("point") == p["point"]), None)
+            return {**p, "odds": o["price"], "american": american(o["price"])} if o else None
         if not p.get("player"):
             return p if p["odds"] else None  # goals picks: only with FanDuel's price already on the card
         if p["market"] not in PRICEABLE:
@@ -483,7 +489,7 @@ def build_soccer_games(start, end, cfg, cands):
     both teams to score: how often each scores, against how often the other concedes). Totals carry
     FanDuel's price when the card already has that line; the rest are unpriced."""
     from .model import american, same_name
-    safe, leads = [], []
+    safe, leads, corners_safe, corners_lead = [], [], [], []
     for key, s in cfg["sports"].items():
         if not key.startswith("soccer"):
             continue
@@ -549,6 +555,70 @@ def build_soccer_games(start, end, cfg, cands):
                     safe.append(max(sp, key=lambda q: q["hit"]))
                 if lp:
                     leads.append(max(lp, key=lambda q: q["hit"]))
+                cs_, cl_ = corner_picks(ev, key, s, cfg)
+                corners_safe += [cs_] if cs_ else []
+                corners_lead += [cl_] if cl_ else []
     t = cfg["tiers"]
     n = t["player_safe"].get("soccer_max_picks", 5)
-    return (sorted(safe, key=lambda q: -q["hit"])[:n], sorted(leads, key=lambda q: -q["hit"])[:n])
+    nc = cfg.get("corner_max_picks", 3)
+    return (sorted(safe, key=lambda q: -q["hit"])[:n] + sorted(corners_safe, key=lambda q: -q["hit"])[:nc],
+            sorted(leads, key=lambda q: -q["hit"])[:n] + sorted(corners_lead, key=lambda q: -q["hit"])[:nc])
+
+
+_summary_cache = {}
+
+
+def _match_corners(path, event_id):
+    """Total corners in a finished match, from ESPN's match stats (None if missing)."""
+    key = (path, event_id)
+    if key not in _summary_cache:
+        try:
+            teams = feeds.espn_summary(path, event_id)["boxscore"]["teams"]
+            vals = [next((float(x.get("displayValue") or 0) for x in t.get("statistics", []) if x["name"] == "wonCorners"), None)
+                    for t in teams]
+            _summary_cache[key] = sum(vals) if len(vals) == 2 and None not in vals else None
+        except Exception:
+            _summary_cache[key] = None
+    return _summary_cache[key]
+
+
+def _team_corners(path, team_id, n=8):
+    """Total corners in a team's last n league matches, most recent first."""
+    try:
+        d = feeds._get(f"{feeds.ESPN}/{path}/teams/{team_id}/schedule").json()
+    except Exception:
+        return []
+    done = sorted(((e["date"], e["id"]) for e in d.get("events", [])
+                   if e["competitions"][0]["status"]["type"].get("completed")), reverse=True)[:n]
+    with ThreadPoolExecutor(8) as ex:
+        vals = list(ex.map(lambda x: _match_corners(path, x[1]), done))
+    return [v for v in vals if v is not None]
+
+
+def corner_picks(ev, key, s, cfg):
+    """(safe pick or None, lead pick or None) on total match corners for one game: each team's last
+    8 league matches. Safe: the highest line both teams' matches cleared 85%+ of the time; lead: the
+    highest at 62%+. Lines 6.5-12.5."""
+    comp = ev["competitions"][0]
+    h = next(x for x in comp["competitors"] if x["homeAway"] == "home")
+    a = next(x for x in comp["competitors"] if x["homeAway"] == "away")
+    hc, ac = _team_corners(s["espn"], h["team"]["id"]), _team_corners(s["espn"], a["team"]["id"])
+    if len(hc) < 5 or len(ac) < 5:
+        return None, None
+    home, away = h["team"]["displayName"], a["team"]["displayName"]
+    avg = (sum(hc) / len(hc) + sum(ac) / len(ac)) / 2
+    def pick(line, prob, tag):
+        return {"id": f"sc:{ev['id']}:{tag}:{line}", "sport": key, "league": s["label"], "event": f"{away} at {home}",
+                "home": home, "away": away, "commence": ev["date"], "player": None, "book": "fanduel",
+                "odds": None, "american": f"{round(100 * prob)}%", "fair_p": None, "flags": [], "notes": [],
+                "market": "totals_corners", "team": "Over", "point": line, "hit": prob, "avg": avg,
+                "selection": f"Over {line:g} corners ({away} at {home})",
+                "reason": f"About {round(100 * prob)}% from both teams' last {len(hc)} and {len(ac)} league matches. "
+                          f"Their matches average {avg:.1f} corners."}
+    rates = {}
+    for line in [x + 0.5 for x in range(6, 13)]:
+        rates[line] = (sum(v > line for v in hc) / len(hc) + sum(v > line for v in ac) / len(ac)) / 2
+    safe_l = [l for l, r in rates.items() if r >= 0.85]
+    lead_l = [l for l, r in rates.items() if 0.62 <= r < 0.85]
+    return (pick(max(safe_l), rates[max(safe_l)], "safe") if safe_l else None,
+            pick(max(lead_l), rates[max(lead_l)], "lead") if lead_l else None)
