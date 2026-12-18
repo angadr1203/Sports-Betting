@@ -198,10 +198,20 @@ def efficiency(c):
     return math.log(p) / math.log(c["odds"]) if c["odds"] > 1 else -99
 
 
+# Most a leg's FanDuel price may sit below fair before it's dropped from parlays and straights.
+# Soccer moneylines carry a bigger margin (three outcomes), so they get more room.
+MAX_PRICE_GAP = {"soccer": 0.08}
+DEFAULT_PRICE_GAP = 0.06
+
+
+def _price_gap(c):
+    return next((v for k, v in MAX_PRICE_GAP.items() if c["sport"].startswith(k)), DEFAULT_PRICE_GAP)
+
+
 def _best_per_event(cands, min_prob, markets=("h2h",)):
     best = {}
     for c in cands:
-        if c["market"] not in markets or c["fair_p"] - c.get("risk", 0) < min_prob or c["ev"] < -0.06:
+        if c["market"] not in markets or c["fair_p"] - c.get("risk", 0) < min_prob or c["ev"] < -_price_gap(c):
             continue
         if c["event_id"] not in best or efficiency(c) > efficiency(best[c["event_id"]]):
             best[c["event_id"]] = c
