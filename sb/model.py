@@ -199,21 +199,50 @@ def efficiency(c):
 
 
 # Most a leg's FanDuel price may sit below fair before it's dropped from parlays and straights.
-# Backing Barcelona, Real Madrid or Bayern in their own league games gets more room (their prices
-# always run short); everything else, including the Champions League, keeps 6%.
 DEFAULT_PRICE_GAP = 0.06
-ELITE_GAP = 0.08
-ELITE = {"soccer_spain_la_liga": ("Barcelona", "Real Madrid"), "soccer_germany_bundesliga": ("Bayern Munich",)}
+# Soccer: a moneyline 6-10% below fair is swapped for "win or draw" (double chance); for Barcelona,
+# Real Madrid and Bayern the band runs to 12%. The win-or-draw leg itself may sit up to the band's top.
+WIN_OR_DRAW_BAND = 0.10
+ELITE_BAND = 0.12
+ELITE = ("Barcelona", "Real Madrid", "Bayern Munich")
+
+
+def _band(c):
+    return ELITE_BAND if any(same_name(c.get("team") or "", t) for t in ELITE) else WIN_OR_DRAW_BAND
 
 
 def _price_gap(c):
-    teams = ELITE.get(c["sport"], ())
-    if c.get("market") == "h2h" and any(same_name(c.get("team") or "", t) for t in teams):
-        return ELITE_GAP
-    return DEFAULT_PRICE_GAP
+    return _band(c) if c.get("market") == "double_chance" else DEFAULT_PRICE_GAP
 
 
-def _best_per_event(cands, min_prob, markets=("h2h",)):
+def win_or_draw_needed(cands, min_prob=0.66):
+    """Soccer moneylines priced 6-10% (elite 6-12%) below fair, where win-or-draw would be likely
+    enough for a parlay: [(moneyline candidate, fair chance of a draw)]."""
+    out = []
+    for c in cands:
+        if not (c["sport"].startswith("soccer") and c["market"] == "h2h" and c["team"] != "Draw"):
+            continue
+        if not (-_band(c) <= c["ev"] < -DEFAULT_PRICE_GAP):
+            continue
+        draw = next((d for d in cands if d["event_id"] == c["event_id"] and d["market"] == "h2h"
+                     and d["team"] == "Draw"), None)
+        if draw and c["fair_p"] + draw["fair_p"] >= min_prob:
+            out.append((c, draw["fair_p"]))
+    return out
+
+
+def win_or_draw_cand(c, draw_p, price):
+    """A double-chance candidate built from the moneyline it replaces, at FanDuel's price."""
+    p = round(c["fair_p"] + draw_p, 4)
+    gap = round(-c["ev"] * 100, 1)
+    return {**c, "id": f'{c["event_id"]}:double_chance::{c["team"]}:', "market": "double_chance",
+            "selection": f'{c["team"]} or draw', "odds": price, "american": american(price),
+            "fair_p": p, "fair_american": american(1 / p) if p < 1 else "", "ev": round(p * price - 1, 4),
+            "notes": [f'Win or draw instead of the moneyline: FanDuel\'s {c["team"]} moneyline ({c["american"]}) '
+                      f'was {gap}% below the fair price.'] + list(c.get("notes", []))}
+
+
+def _best_per_event(cands, min_prob, markets=("h2h", "double_chance")):
     best = {}
     for c in cands:
         if c["market"] not in markets or c["fair_p"] - c.get("risk", 0) < min_prob or c["ev"] < -_price_gap(c):
@@ -255,7 +284,7 @@ def _parlay(cands, t, min_prob):
 
 
 def straights(cands, t):
-    picks = [c for c in _best_per_event(cands, t["min_prob"], ("h2h", "spreads")) if c["ev"] >= t["min_ev"]]
+    picks = [c for c in _best_per_event(cands, t["min_prob"], ("h2h", "spreads", "double_chance")) if c["ev"] >= t["min_ev"]]
     return [c["id"] for c in sorted(picks, key=lambda c: c["fair_p"] - c.get("risk", 0), reverse=True)[:t["max_picks"]]]
 
 
