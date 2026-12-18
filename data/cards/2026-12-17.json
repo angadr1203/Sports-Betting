@@ -65,7 +65,7 @@
    ],
    "label": "rebounds",
    "reason": "Reached 6+ in 25 of 26 games and all of his last 10. Averages 11.1. FanDuel's line is 7.5: 23 of 26 games cleared it.",
-   "result": null
+   "result": "W"
   },
   "bbac99a30df5c40cf51a325fe9bc2847:h2h::Philadelphia 76ers:": {
    "id": "bbac99a30df5c40cf51a325fe9bc2847:h2h::Philadelphia 76ers:",
@@ -97,7 +97,8 @@
     "If Jaylen Brown (21.4 pts, 33.2 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Kyrie Irving (Dallas Mavericks, 19.4 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "pl:401910130:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -153,7 +154,7 @@
    "avg": 4.269230769230769,
    "boost": true,
    "reason": "Cleared 3.5 in 19 of 26 games, 10 of his last 10. Averages 4.3. Take it at 3.5 or lower.",
-   "result": null
+   "result": "W"
   },
   "ps:401910131:LeBron James:points": {
    "sport": "basketball_nba",
@@ -203,7 +204,7 @@
    ],
    "label": "points",
    "reason": "Reached 10+ in 20 of 21 games and all of his last 10. Averages 17.5. FanDuel's line is 11.5: 19 of 21 games cleared it.",
-   "result": null
+   "result": "W"
   },
   "790af233087803c297861901ffa271d7:h2h::San Francisco 49ers:": {
    "id": "790af233087803c297861901ffa271d7:h2h::San Francisco 49ers:",
@@ -236,7 +237,8 @@
     "If Mike Evans (640 scrimmage yards) is ruled out, don't take this: find a replacement leg.",
     "If Tre' Harris (Los Angeles Chargers, 442 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "pl:401910130:Deni Avdija:points": {
    "sport": "basketball_nba",
@@ -262,7 +264,8 @@
    "hit": 0.7541666666666667,
    "avg": 24.083333333333332,
    "boost": true,
-   "reason": "Cleared 22.5 in 17 of 24 games, 8 of his last 10. Averages 24.1. Take it at 22.5 or lower."
+   "reason": "Cleared 22.5 in 17 of 24 games, 8 of his last 10. Averages 24.1. Take it at 22.5 or lower.",
+   "result": "L"
   },
   "pl:401910131:Cooper Flagg:rebounds": {
    "sport": "basketball_nba",
@@ -288,7 +291,8 @@
    "hit": 0.7833333333333333,
    "avg": 6.583333333333333,
    "boost": true,
-   "reason": "Cleared 5.5 in 16 of 24 games, 9 of his last 10. Averages 6.6. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 16 of 24 games, 9 of his last 10. Averages 6.6. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "ps:401910131:Joel Embiid:points": {
    "sport": "basketball_nba",
@@ -313,7 +317,8 @@
    "selection": "Joel Embiid 10+ points",
    "hit": 0.95,
    "avg": 19.6,
-   "reason": "Reached 10+ in 19 of 20 games and all of his last 10. Averages 19.6."
+   "reason": "Reached 10+ in 19 of 20 games and all of his last 10. Averages 19.6.",
+   "result": "W"
   },
   "pl:401910132:Dyson Daniels:rebounds": {
    "sport": "basketball_nba",
@@ -339,7 +344,8 @@
    "hit": 0.74,
    "avg": 8.24,
    "boost": true,
-   "reason": "Cleared 6.5 in 17 of 25 games, 8 of his last 10. Averages 8.2. Take it at 6.5 or lower."
+   "reason": "Cleared 6.5 in 17 of 25 games, 8 of his last 10. Averages 8.2. Take it at 6.5 or lower.",
+   "result": "W"
   },
   "pl:401910131:VJ Edgecombe:assists": {
    "sport": "basketball_nba",
@@ -365,7 +371,8 @@
    "hit": 0.7769230769230769,
    "avg": 4.576923076923077,
    "boost": true,
-   "reason": "Cleared 3.5 in 17 of 26 games, 9 of his last 10. Averages 4.6. Take it at 3.5 or lower."
+   "reason": "Cleared 3.5 in 17 of 26 games, 9 of his last 10. Averages 4.6. Take it at 3.5 or lower.",
+   "result": "W"
   },
   "pl:401910132:Nickeil Alexander-Walker:points": {
    "sport": "basketball_nba",
@@ -420,7 +427,7 @@
    "avg": 20.28,
    "boost": true,
    "reason": "Cleared 16.5 in 19 of 25 games, 8 of his last 10. Averages 20.3. Take it at 16.5 or lower.",
-   "result": null
+   "result": "W"
   },
   "ps:401910132:Nikola Jokic:points": {
    "sport": "basketball_nba",
@@ -471,7 +478,7 @@
    ],
    "label": "points",
    "reason": "Reached 15+ in 23 of 24 games and all of his last 10. Averages 24.1. FanDuel's line is 17.5: 22 of 24 games cleared it.",
-   "result": null
+   "result": "W"
   },
   "ps:401910132:Dyson Daniels:assists": {
    "sport": "basketball_nba",
@@ -496,7 +503,8 @@
    "selection": "Dyson Daniels 3+ assists",
    "hit": 1.0,
    "avg": 5.72,
-   "reason": "Reached 3+ in 25 of 25 games and all of his last 10. Averages 5.7."
+   "reason": "Reached 3+ in 25 of 25 games and all of his last 10. Averages 5.7.",
+   "result": "W"
   }
  },
  "board": [
