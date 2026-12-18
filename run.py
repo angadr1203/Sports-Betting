@@ -46,6 +46,9 @@ def ufc_names(start, end):
     return names
 
 
+SPORT_GROUPS = [("NBA", "basketball_nba"), ("Soccer", "soccer"), ("NFL", "americanfootball"), ("UFC", "mma")]
+
+
 def build_card():
     start, end = window()
     log = []
@@ -139,21 +142,41 @@ def build_card():
         ps, pl = ps + s_, pl + l_
     for p in ps + pl:
         by_id[p["id"]] = p
-    tiers["player_safe"] = [p["id"] for p in ps]
-    tiers["player_lead"] = [p["id"] for p in pl]
-    # Combo parlays: player legs priced at FanDuel (a few credits a day, capped, never past the reserve).
-    pricer = players.Pricer(CFG, CFG.get("combo_price_credits", 8))
-    tiers["combo_safe"], tiers["combo_value"], repriced = players.combos(cands, ps, pl, CFG, pricer)
-    for q in repriced.values():
-        by_id[q["id"]] = q  # the standalone list shows the FanDuel line and price too
+    # One section per sport with every slip type; the top keeps the mixed-sport safe, banker and Hail Mary.
+    # Combo player legs are priced at FanDuel (a few credits a day, capped, never past the reserve).
+    pricer = players.Pricer(CFG, CFG.get("combo_price_credits", 6))
+    sports = {}
+    for label, prefix in SPORT_GROUPS:
+        gc = [c for c in cands if c["sport"].startswith(prefix)]
+        gps = [p for p in ps if p["sport"].startswith(prefix)]
+        gpl = [p for p in pl if p["sport"].startswith(prefix)]
+        if not (gc or gps or gpl):
+            continue
+        st = {
+            "safe": model.parlay(gc, t["safe"]),
+            "banker": model.parlay(gc, t["banker"]),
+            "hailmary": model.parlay(gc, t["hailmary"]),
+            "straight": model.straights(gc, t["straight"]),
+            "value": model.value(gc, t["value"]),
+            "player_safe": [p["id"] for p in gps],
+            "player_lead": [p["id"] for p in gpl],
+        }
+        st["combo_safe"], st["combo_value"], repriced = players.combos(gc, gps, gpl, CFG, pricer)
+        for q in repriced.values():
+            by_id[q["id"]] = q  # the standalone lists show the FanDuel line and price too
+        sports[label] = st
+    # Singles are tracked once each, from the sport sections.
+    for k in ("straight", "value", "player_safe", "player_lead"):
+        tiers[k] = [i for st in sports.values() for i in st[k]]
     if pricer.spent:
         log.append(f"Combo parlays: {pricer.spent} credits to price player legs at FanDuel")
     credits = feeds.credits_left if feeds.credits_left is not None else credits
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
-    for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
-        if tiers.get(k):
-            used |= set(tiers[k]["legs"])
+    for st in [tiers] + list(sports.values()):
+        for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
+            if st.get(k):
+                used |= set(st[k]["legs"])
     board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]
     return {
         "date": start.date().isoformat(),
@@ -163,6 +186,7 @@ def build_card():
         "picks": {i: by_id[i] for i in used},
         "board": [{k: c[k] for k in ("league", "event", "selection", "american", "fair_p", "ev", "commence")} for c in board],
         "tiers": tiers,
+        "sports": sports,
     }
 
 
@@ -201,7 +225,9 @@ def main():
         card = build_card()
         if old:  # re-run on the same day: keep earlier picks and their results, add new ones
             card["picks"] = {**card["picks"], **old["picks"]}
-            card["tiers"] = old["tiers"] if any(old["tiers"].values()) else card["tiers"]
+            if any(old["tiers"].values()):
+                card["tiers"] = old["tiers"]
+                card["sports"] = old.get("sports", card["sports"])
         save_day(card)
         days = load_days()
         print("\n".join(card["log"]))
