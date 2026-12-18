@@ -95,6 +95,27 @@ def build_card():
                 got += len(c)
             log.append(f"{s['label']} player props: {got} lines priced at FanDuel in {min(pr['games'], len(data))} games")
 
+    # Soccer moneylines 6-10% below fair (12% for Barcelona, Real Madrid, Bayern): try win or draw instead.
+    swaps = model.win_or_draw_needed(cands)
+    added, spent = 0, 0
+    for c, draw_p in swaps:
+        if spent >= CFG.get("win_or_draw_credits", 4) or credits - 1 < CFG["min_api_credits"]:
+            log.append("Win or draw: credit cap reached, the rest skipped")
+            break
+        try:
+            ev = feeds.event_odds(c["sport"], c["event_id"], ["double_chance"], CFG["my_books"])
+        except Exception:
+            continue
+        spent += 1
+        credits = feeds.credits_left
+        price = next((o["price"] for b in ev.get("bookmakers", []) if b["key"] in CFG["my_books"]
+                      for m in b["markets"] if m["key"] == "double_chance" for o in m["outcomes"]
+                      if model.sim(o["name"], f'{c["team"]} or Draw') > 0.6), None)
+        if price:
+            cands.append(model.win_or_draw_cand(c, draw_p, price))
+            added += 1
+    if swaps:
+        log.append(f"Win or draw: {len(swaps)} soccer moneylines 6-10% below fair, {added} priced at FanDuel ({spent} credits)")
     sports_in = {c["sport"] for c in cands}
     espn_inj = {k: feeds.espn_injuries(s["espn"]) for k, s in CFG["sports"].items() if s.get("injuries") and k in sports_in}
     soc_inj = feeds.soccer_injuries(start.date().isoformat()) if any(c["sport"].startswith("soccer") for c in cands) else {}

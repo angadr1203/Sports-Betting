@@ -74,6 +74,8 @@ def grade_pick(p, cfg, cache):
         return "W" if sides[0][1] is not None and sides[0][1] == sides[1][1] else "L"
     mine = max(sides, key=lambda x: sim(x[0], p["team"]))
     other = sides[1] if mine is sides[0] else sides[0]
+    if p["market"] == "double_chance":
+        return "W" if mine[1] >= other[1] else "L"
     if p["market"] == "spreads":
         diff = mine[1] + p["point"] - other[1]
         return "W" if diff > 0 else "L" if diff < 0 else "P"

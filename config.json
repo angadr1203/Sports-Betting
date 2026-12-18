@@ -181,5 +181,6 @@
       "name": "Hail Mary (one sport)"
     }
   },
-  "combo_price_credits": 6
+  "combo_price_credits": 6,
+  "win_or_draw_credits": 4
 }
