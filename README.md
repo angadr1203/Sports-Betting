@@ -64,7 +64,7 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 
 `players.build_soccer_games` adds total goals, both-teams-to-score and team goals (to score 1+ safe, 2+ lead) picks for tracked league games from both teams' ESPN league results (free): safe over 1.5 / under 4.5 at 85%+, leads over/under 2.5 or both teams to score at 62%+. They join the safe and lead lists.
 
-Parlay and straight legs are dropped when FanDuel's price is more than 6% below fair. A soccer moneyline 6-10% below fair (6-12% for Barcelona, Real Madrid and Bayern, `model.ELITE`) is swapped for win or draw (double chance) at FanDuel's price, with a note on the leg; up to `win_or_draw_credits` (4) a day. If FanDuel doesn't price win or draw for that game, there's no swap.
+Parlay and straight legs are dropped when FanDuel's price is more than 6% below fair. A soccer moneyline 6-10% below fair (6-12% for Barcelona, Real Madrid and Bayern, `model.ELITE`; 6-8% in Serie A, `model.LEAGUE_BAND`) is swapped for win or draw (double chance) at FanDuel's price, with a note on the leg; up to `win_or_draw_credits` (4) a day. If FanDuel doesn't price win or draw for that game, there's no swap.
 
 ## Card layout
 
@@ -77,7 +77,7 @@ A game is tracked when either side is a chosen team (so picks can be on that tea
 - Bundesliga: Bayern Munich games only
 - Ligue 1: PSG games only
 - La Liga: Real Madrid and Barcelona games only
-- Serie A: games with a current top-7 team (ESPN table, read each run)
+- Serie A: Lazio, Inter, AC Milan, Roma and Como games only
 - Premier League and Champions League: every game
 
 Cup games stay excluded. Fewer leagues on a given day means fewer odds credits.

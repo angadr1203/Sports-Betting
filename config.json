@@ -75,7 +75,13 @@
         "totals"
       ],
       "apifootball": 135,
-      "top": 7
+      "teams": [
+        "Lazio",
+        "Internazionale",
+        "AC Milan",
+        "AS Roma",
+        "Como"
+      ]
     },
     "soccer_germany_bundesliga": {
       "label": "Bundesliga",

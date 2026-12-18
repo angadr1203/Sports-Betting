@@ -205,10 +205,13 @@ DEFAULT_PRICE_GAP = 0.06
 WIN_OR_DRAW_BAND = 0.10
 ELITE_BAND = 0.12
 ELITE = ("Barcelona", "Real Madrid", "Bayern Munich")
+LEAGUE_BAND = {"soccer_italy_serie_a": 0.08}  # Serie A: win or draw only at 6-8% below fair
 
 
 def _band(c):
-    return ELITE_BAND if any(same_name(c.get("team") or "", t) for t in ELITE) else WIN_OR_DRAW_BAND
+    if any(same_name(c.get("team") or "", t) for t in ELITE):
+        return ELITE_BAND
+    return LEAGUE_BAND.get(c.get("sport"), WIN_OR_DRAW_BAND)
 
 
 def _price_gap(c):
@@ -216,7 +219,7 @@ def _price_gap(c):
 
 
 def win_or_draw_needed(cands, min_prob=0.66):
-    """Soccer moneylines priced 6-10% (elite 6-12%) below fair, where win-or-draw would be likely
+    """Soccer moneylines priced 6-10% (elite 6-12%, Serie A 6-8%) below fair, where win-or-draw would be likely
     enough for a parlay: [(moneyline candidate, fair chance of a draw)]."""
     out = []
     for c in cands:
