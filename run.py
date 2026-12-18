@@ -9,7 +9,7 @@ import pathlib
 import sys
 from zoneinfo import ZoneInfo
 
-from sb import feeds, grade, model, dashboard, players
+from sb import feeds, grade, model, dashboard, players, leagues
 
 ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "data" / "cards"
@@ -63,6 +63,8 @@ def build_card():
         if key.startswith("mma"):
             ufc = ufc if ufc is not None else ufc_names(start, end)
             events = [e for e in events if any(model.same_name(e["home_team"], n) for n in ufc)]
+        if key.startswith("soccer"):  # only the chosen teams' games in leagues that set "teams" or "top"
+            events = [e for e in events if leagues.game_ok(key, e["home_team"], e["away_team"], CFG)]
         if not events:
             continue
         if credits - len(s["markets"]) < CFG["min_api_credits"]:

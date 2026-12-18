@@ -11,7 +11,7 @@ No book prices are read, so both lists are tracked by record only, not units.
 import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 
-from . import feeds
+from . import feeds, leagues
 
 WEB = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes"
 STATS = {  # gamelog key, box-score market, label, milestones
@@ -369,6 +369,9 @@ def build_soccer(start, end, cfg):
         for day in (d, d + dt.timedelta(days=1)):
             for ev in feeds.espn_scoreboard(s["espn"], day.strftime("%Y%m%d")):
                 t = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+                names = [c["team"]["displayName"] for c in ev["competitions"][0]["competitors"]]
+                if not leagues.game_ok(key, names[0], names[-1], cfg):
+                    continue
                 if start <= t <= end and ev["id"] not in {g[1]["id"] for g in games}:
                     games.append((key, ev))
     if not games:
@@ -498,7 +501,8 @@ def build_soccer_games(start, end, cfg, cands):
         for day in (d, d + dt.timedelta(days=1)):
             for ev in feeds.espn_scoreboard(s["espn"], day.strftime("%Y%m%d")):
                 t = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
-                if not (start <= t <= end) or ev["id"] in seen:
+                names = [c["team"]["displayName"] for c in ev["competitions"][0]["competitors"]]
+                if not (start <= t <= end) or ev["id"] in seen or not leagues.game_ok(key, names[0], names[-1], cfg):
                     continue
                 seen.add(ev["id"])
                 comp = ev["competitions"][0]

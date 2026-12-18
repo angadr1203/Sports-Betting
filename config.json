@@ -61,7 +61,11 @@
         "h2h",
         "totals"
       ],
-      "apifootball": 140
+      "apifootball": 140,
+      "teams": [
+        "Real Madrid",
+        "Barcelona"
+      ]
     },
     "soccer_italy_serie_a": {
       "label": "Serie A",
@@ -70,7 +74,8 @@
         "h2h",
         "totals"
       ],
-      "apifootball": 135
+      "apifootball": 135,
+      "top": 7
     },
     "soccer_germany_bundesliga": {
       "label": "Bundesliga",
@@ -79,7 +84,10 @@
         "h2h",
         "totals"
       ],
-      "apifootball": 78
+      "apifootball": 78,
+      "teams": [
+        "Bayern Munich"
+      ]
     },
     "soccer_france_ligue_one": {
       "label": "Ligue 1",
@@ -88,7 +96,10 @@
         "h2h",
         "totals"
       ],
-      "apifootball": 61
+      "apifootball": 61,
+      "teams": [
+        "Paris Saint-Germain"
+      ]
     },
     "soccer_uefa_champs_league": {
       "label": "Champions League",
