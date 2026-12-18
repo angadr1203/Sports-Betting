@@ -54,7 +54,7 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 
 ### Soccer player picks
 
-`players.build_soccer` does the same for the tracked soccer leagues (no cups), using attacking players' ESPN league game logs: shots, shots on target and anytime goal. Safe picks need 85%+ of games and all of the last 6; leads 62%+. Injured players (API-Football) are skipped, and each pick says to bet only once the player is in the starting lineup. Up to 5 of each a day (`soccer_max_picks`). Shots and shots-on-target bets are graded from the ESPN match rosters; a player who doesn't come on is void. Combo parlays take moneylines from any sport on the card, never draws.
+`players.build_soccer` does the same for the tracked soccer leagues (no cups), using attacking players' ESPN league game logs: shots, shots on target, anytime goal and goal or assist. Safe picks need 85%+ of games and all of the last 6; leads 62%+. Injured players (API-Football) are skipped, and each pick says to bet only once the player is in the starting lineup. Up to 5 of each a day (`soccer_max_picks`). Shots and shots-on-target bets are graded from the ESPN match rosters; a player who doesn't come on is void. Combo parlays take moneylines from any sport on the card, never draws.
 
 ### Real prices for combo legs
 
@@ -62,6 +62,6 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 
 ### Soccer goals picks and price cutoff
 
-`players.build_soccer_games` adds total goals and both-teams-to-score picks for tracked league games from both teams' ESPN league results (free): safe over 1.5 / under 4.5 at 85%+, leads over/under 2.5 or both teams to score at 62%+. They join the safe and lead lists.
+`players.build_soccer_games` adds total goals, both-teams-to-score and team goals (to score 1+ safe, 2+ lead) picks for tracked league games from both teams' ESPN league results (free): safe over 1.5 / under 4.5 at 85%+, leads over/under 2.5 or both teams to score at 62%+. They join the safe and lead lists.
 
 Parlay and straight legs are dropped when FanDuel's price is more than 6% below fair, except backing Barcelona or Real Madrid in La Liga and Bayern Munich in the Bundesliga, which get 8% (`model.ELITE`).
