@@ -56,6 +56,15 @@ def grade_pick(p, cfg, cache):
         tot = sides[0][1] + sides[1][1]
         diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
         return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["market"] == "totals_corners":
+        try:
+            teams = feeds.espn_summary(path, comp["id"])["boxscore"]["teams"]
+            tot = sum(float(next(x.get("displayValue") or 0 for x in t["statistics"] if x["name"] == "wonCorners"))
+                      for t in teams)
+        except Exception:
+            return None
+        diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
+        return "W" if diff > 0 else "L" if diff < 0 else "P"
     if p["market"] == "team_totals":
         mine = max(sides, key=lambda x: sim(x[0], p["team"]))
         return "W" if mine[1] > p["point"] else "L"
