@@ -56,6 +56,9 @@ def grade_pick(p, cfg, cache):
         tot = sides[0][1] + sides[1][1]
         diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
         return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["market"] == "team_totals":
+        mine = max(sides, key=lambda x: sim(x[0], p["team"]))
+        return "W" if mine[1] > p["point"] else "L"
     if p["market"] == "btts":
         both = sides[0][1] > 0 and sides[1][1] > 0
         return "W" if both == (p["team"] == "Yes") else "L"
@@ -120,7 +123,8 @@ def _grade_prop(p, path, event_id):
     return "W" if diff > 0 else "L" if diff < 0 else "P"
 
 
-SOCCER_KEYS = {"player_shots": "totalShots", "player_shots_on_target": "shotsOnTarget"}
+SOCCER_KEYS = {"player_shots": "totalShots", "player_shots_on_target": "shotsOnTarget",
+               "player_goal_or_assist": ("totalGoals", "goalAssists")}
 
 
 def _grade_soccer_stat(p, path, event_id):
@@ -140,7 +144,8 @@ def _grade_soccer_stat(p, path, event_id):
             if not (r.get("starter") or r.get("subbedIn")):
                 return "P"
             stats = {x["name"]: x.get("value") for x in r.get("stats", [])}
-            val = float(stats.get(key) or 0)
+            keys = key if isinstance(key, tuple) else (key,)
+            val = sum(float(stats.get(k) or 0) for k in keys)
             diff = val - p["point"] if p["team"] == "Over" else p["point"] - val
             return "W" if diff > 0 else "L" if diff < 0 else "P"
     return "P"

@@ -163,6 +163,9 @@ ALT = {"player_points": "player_points_alternate", "player_rebounds": "player_re
        "player_assists": "player_assists_alternate", "player_threes": "player_threes_alternate"}
 
 
+PRICEABLE = set(ALT) | {"player_shots", "player_shots_on_target", "player_goal_scorer_anytime"}
+
+
 class Pricer:
     """Real FanDuel prices for player legs, from The Odds API event odds (1 credit per market per game).
     Spends at most `budget` credits a day and never goes under the reserve. Returns the leg repriced,
@@ -209,6 +212,8 @@ class Pricer:
         from .model import american
         if not p.get("player"):
             return p if p["odds"] else None  # goals picks: only with FanDuel's price already on the card
+        if p["market"] not in PRICEABLE:
+            return None  # the odds feed has no such market: keep it out of the real-priced combos
         if p["market"] == "player_goal_scorer_anytime":
             outs = self._outcomes(p, p["market"])
             if outs is None:
@@ -323,7 +328,9 @@ SOCCER_STATS = {  # gamelog key, market, label, milestones
     "shots_on_target": ("shotsOnTarget", "player_shots_on_target", "shots on target", [1, 2, 3]),
     "shots": ("totalShots", "player_shots", "shots", [1, 2, 3, 4, 5]),
     "goals": ("totalGoals", "player_goal_scorer_anytime", "goal", [1]),
+    "goal_or_assist": ("_ga", "player_goal_or_assist", "goal or assist", [1]),
 }
+ONE_LINE = ("goals", "goal_or_assist")  # yes/no markets: one 0.5 line, scored in half his games or more
 ATTACK = ("forward", "midfielder", "attack", "striker", "wing")
 
 
@@ -394,10 +401,13 @@ def build_soccer(start, end, cfg):
                 "odds": None, "american": "", "fair_p": None, "flags": [],
                 "notes": [f"Only bet this once {name} is in the starting lineup (out about an hour before kickoff)."]}
         for stat, (k, market, label, marks) in SOCCER_STATS.items():
-            vals = [_num(g.get(k, 0)) for g in gl]
+            if k == "_ga":
+                vals = [_num(g.get("totalGoals", 0)) + _num(g.get("goalAssists", 0)) for g in gl]
+            else:
+                vals = [_num(g.get(k, 0)) for g in gl]
             v6 = vals[:6]
             avg = sum(vals) / len(vals)
-            if stat != "goals":
+            if stat not in ONE_LINE:
                 for m in sorted(marks, reverse=True):
                     if m > avg + 0.5:
                         continue
@@ -411,19 +421,19 @@ def build_soccer(start, end, cfg):
                                      "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}."})
                         break
             # Lead: about an even-money line he usually clears.
-            lines = [0.5] if stat == "goals" else [l + 0.5 for l in range(int(avg), -1, -1) if l + 0.5 >= 0.6 * avg]
+            lines = [0.5] if stat in ONE_LINE else [l + 0.5 for l in range(int(avg), -1, -1) if l + 0.5 >= 0.6 * avg]
             for line in lines:
                 season, recent = _rate(vals, line), _rate(v6, line)
-                need = 0.5 if stat == "goals" else 0.62
-                if season >= need and recent >= need + 0.05 and not (stat != "goals" and line < 1):
-                    desc = "Scored" if stat == "goals" else f"Over {line:g} {label}"
+                need = {"goals": 0.5, "goal_or_assist": 0.6}.get(stat, 0.62)
+                if season >= need and recent >= need + 0.05 and not (stat not in ONE_LINE and line < 1):
+                    desc = {"goals": "Scored", "goal_or_assist": "Scored or assisted"}.get(stat, f"Over {line:g} {label}")
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
-                                  "selection": f"{name} to score" if stat == "goals" else f"{name} over {line:g} {label}",
+                                  "selection": {"goals": f"{name} to score", "goal_or_assist": f"{name} to score or assist"}.get(stat, f"{name} over {line:g} {label}"),
                                   "hit": (season + recent) / 2, "avg": avg, "boost": False, "vals": vals, "label": label,
-                                  "american": "any time" if stat == "goals" else f"≤ {line:g}",
+                                  "american": "any time" if stat in ONE_LINE else f"≤ {line:g}",
                                   "reason": f"{desc} in {sum(v > line for v in vals)} of {len(vals)} games, "
                                             f"{sum(v > line for v in v6)} of his last 6. Averages {avg:.1f}."
-                                            + ("" if stat == "goals" else f" Take it at {line:g} or lower.")})
+                                            + ("" if stat in ONE_LINE else f" Take it at {line:g} or lower.")})
                     break
 
     def pick(rows, n, rank):
@@ -510,10 +520,16 @@ def build_soccer_games(start, end, cfg, cands):
                     ("btts", "Yes", None, btts, "Both teams to score"),
                     ("btts", "No", None, 1 - btts, "Both teams to score: No"),
                 ]
+                # One team's goals: how often it scores k+, against how often the other side concedes k+.
+                for side, mine, theirs in ((home, hr, ar), (away, ar, hr)):
+                    for k in (1, 2):
+                        pk = (rate(mine, lambda f, g: f >= k) + rate(theirs, lambda f, g: g >= k)) / 2
+                        opts.append(("team_totals", side, k - 0.5, pk, f"{side} to score {k}+"))
                 picks = []
                 for market, side, point, p, label in opts:
                     q = {**base, "id": f"sg:{ev['id']}:{market}:{side}:{point}", "market": market, "team": side,
-                         "point": point, "selection": f"{label} ({away} at {home})", "hit": p,
+                         "point": point, "hit": p,
+                         "selection": label if market == "team_totals" else f"{label} ({away} at {home})",
                          "reason": f"About {round(100 * p)}% from both teams' records this season. {ctx}"}
                     fd = next((c for c in cands if c["market"] == market and c.get("point") == point
                                and c["team"] == side and same_name(c["home"], home)), None)
@@ -524,8 +540,11 @@ def build_soccer_games(start, end, cfg, cands):
                     picks.append(q)
                 # Safe: Over 1.5 / Under 4.5 at 85%+. Lead: the likeliest of over/under 2.5 and both
                 # teams to score, at 62%+.
-                sp = [q for q in picks if q["point"] in (1.5, 4.5) and q["hit"] >= 0.85]
-                lp = [q for q in picks if q["point"] not in (1.5, 4.5) and q["hit"] >= 0.62]
+                sp = [q for q in picks if q["hit"] >= 0.85 and (
+                    (q["market"] == "totals" and q["point"] in (1.5, 4.5)) or (q["market"] == "team_totals" and q["point"] == 0.5))]
+                lp = [q for q in picks if q["hit"] >= 0.62 and (
+                    (q["market"] == "totals" and q["point"] == 2.5) or q["market"] == "btts"
+                    or (q["market"] == "team_totals" and q["point"] == 1.5))]
                 if sp:
                     safe.append(max(sp, key=lambda q: q["hit"]))
                 if lp:
