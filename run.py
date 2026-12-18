@@ -129,6 +129,14 @@ def build_card():
         else:
             log.append(f"Soccer player picks from game logs: {len(s_)} safe, {len(l_)} leads")
         ps, pl = ps + s_, pl + l_
+        try:
+            s_, l_ = players.build_soccer_games(start, end, CFG, cands)
+        except Exception as e:
+            s_, l_ = [], []
+            log.append(f"Soccer goals picks skipped: {e}")
+        else:
+            log.append(f"Soccer goals picks from team results: {len(s_)} safe, {len(l_)} leads")
+        ps, pl = ps + s_, pl + l_
     for p in ps + pl:
         by_id[p["id"]] = p
     tiers["player_safe"] = [p["id"] for p in ps]

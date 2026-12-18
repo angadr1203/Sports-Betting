@@ -56,6 +56,9 @@ def grade_pick(p, cfg, cache):
         tot = sides[0][1] + sides[1][1]
         diff = tot - p["point"] if p["team"] == "Over" else p["point"] - tot
         return "W" if diff > 0 else "L" if diff < 0 else "P"
+    if p["market"] == "btts":
+        both = sides[0][1] > 0 and sides[1][1] > 0
+        return "W" if both == (p["team"] == "Yes") else "L"
     if p["market"] == "player_goal_scorer_anytime":
         return _grade_goalscorer(p, path, comp["id"])
     if p["market"] in ("fight_distance", "win_inside_distance", "win_by_decision"):
