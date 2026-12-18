@@ -59,3 +59,9 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 ### Real prices for combo legs
 
 `players.Pricer` prices each combo player leg at FanDuel through The Odds API event odds (NBA alternate lines; soccer shots and goalscorer markets), at most `combo_price_credits` (6) a day and never below the reserve. A milestone FanDuel doesn't offer at a safe enough number is swapped for the next pick. The old "NBA player points" pull (3 credits a day) is off to make room.
+
+### Soccer goals picks and price cutoff
+
+`players.build_soccer_games` adds total goals and both-teams-to-score picks for tracked league games from both teams' ESPN league results (free): safe over 1.5 / under 4.5 at 85%+, leads over/under 2.5 or both teams to score at 62%+. They join the safe and lead lists.
+
+Parlay and straight legs are dropped when FanDuel's price is more than 6% below fair, except backing Barcelona or Real Madrid in La Liga and Bayern Munich in the Bundesliga, which get 8% (`model.ELITE`).

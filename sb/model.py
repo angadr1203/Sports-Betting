@@ -199,13 +199,18 @@ def efficiency(c):
 
 
 # Most a leg's FanDuel price may sit below fair before it's dropped from parlays and straights.
-# Soccer moneylines carry a bigger margin (three outcomes), so they get more room.
-MAX_PRICE_GAP = {"soccer": 0.08}
+# Backing Barcelona, Real Madrid or Bayern in their own league games gets more room (their prices
+# always run short); everything else, including the Champions League, keeps 6%.
 DEFAULT_PRICE_GAP = 0.06
+ELITE_GAP = 0.08
+ELITE = {"soccer_spain_la_liga": ("Barcelona", "Real Madrid"), "soccer_germany_bundesliga": ("Bayern Munich",)}
 
 
 def _price_gap(c):
-    return next((v for k, v in MAX_PRICE_GAP.items() if c["sport"].startswith(k)), DEFAULT_PRICE_GAP)
+    teams = ELITE.get(c["sport"], ())
+    if c.get("market") == "h2h" and any(same_name(c.get("team") or "", t) for t in teams):
+        return ELITE_GAP
+    return DEFAULT_PRICE_GAP
 
 
 def _best_per_event(cands, min_prob, markets=("h2h",)):

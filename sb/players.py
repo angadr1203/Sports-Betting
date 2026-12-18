@@ -207,6 +207,8 @@ class Pricer:
 
     def price(self, p, kind, min_hit):
         from .model import american
+        if not p.get("player"):
+            return p if p["odds"] else None  # goals picks: only with FanDuel's price already on the card
         if p["market"] == "player_goal_scorer_anytime":
             outs = self._outcomes(p, p["market"])
             if outs is None:
@@ -442,3 +444,92 @@ def build_soccer(start, end, cfg):
     n_lead = t["player_lead"].get("soccer_max_picks", 5)
     return (pick(safe, n_safe, lambda r: (r["hit"], r["point"] / max(r["avg"], 0.1))),
             pick(leads, n_lead, lambda r: (r["hit"], r["point"])))
+
+
+def _team_results(path, team_id):
+    """[(goals for, goals against)] for a team's completed league games this season, most recent first."""
+    try:
+        d = feeds._get(f"{feeds.ESPN}/{path}/teams/{team_id}/schedule").json()
+    except Exception:
+        return []
+    rows = []
+    for e in d.get("events", []):
+        c = e["competitions"][0]
+        if not c["status"]["type"].get("completed"):
+            continue
+        me = next((x for x in c["competitors"] if x["team"]["id"] == str(team_id)), None)
+        other = next((x for x in c["competitors"] if x is not me), None)
+        if not me or not other:
+            continue
+        gf, ga = (me.get("score") or {}).get("value"), (other.get("score") or {}).get("value")
+        if gf is not None and ga is not None:
+            rows.append((e["date"], gf, ga))
+    return [(gf, ga) for _d, gf, ga in sorted(rows, reverse=True)]
+
+
+def build_soccer_games(start, end, cfg, cands):
+    """Goals picks for tracked soccer league games: total goals and both teams to score, from each
+    team's league results this season. Free. Each pick's chance blends the two teams' records (for
+    both teams to score: how often each scores, against how often the other concedes). Totals carry
+    FanDuel's price when the card already has that line; the rest are unpriced."""
+    from .model import american, same_name
+    safe, leads = [], []
+    for key, s in cfg["sports"].items():
+        if not key.startswith("soccer"):
+            continue
+        d = start.date()
+        seen = set()
+        for day in (d, d + dt.timedelta(days=1)):
+            for ev in feeds.espn_scoreboard(s["espn"], day.strftime("%Y%m%d")):
+                t = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+                if not (start <= t <= end) or ev["id"] in seen:
+                    continue
+                seen.add(ev["id"])
+                comp = ev["competitions"][0]
+                h = next(x for x in comp["competitors"] if x["homeAway"] == "home")
+                a = next(x for x in comp["competitors"] if x["homeAway"] == "away")
+                hr, ar = _team_results(s["espn"], h["team"]["id"]), _team_results(s["espn"], a["team"]["id"])
+                if len(hr) < 6 or len(ar) < 6:
+                    continue
+                home, away = h["team"]["displayName"], a["team"]["displayName"]
+                rate = lambda rows, f: sum(f(gf, ga) for gf, ga in rows) / len(rows)
+                tot = lambda line: (rate(hr, lambda f, g: f + g > line) + rate(ar, lambda f, g: f + g > line)) / 2
+                h_sc = (rate(hr, lambda f, g: f > 0) + rate(ar, lambda f, g: g > 0)) / 2
+                a_sc = (rate(ar, lambda f, g: f > 0) + rate(hr, lambda f, g: g > 0)) / 2
+                btts = h_sc * a_sc
+                gpg = (sum(f + g for f, g in hr) / len(hr) + sum(f + g for f, g in ar) / len(ar)) / 2
+                base = {"sport": key, "league": s["label"], "event": f"{away} at {home}", "home": home, "away": away,
+                        "commence": ev["date"], "player": None, "book": "fanduel", "odds": None, "american": "",
+                        "fair_p": None, "flags": [], "notes": [], "avg": gpg}
+                ctx = f"{home} and {away} games average {gpg:.1f} goals ({len(hr)} and {len(ar)} league games)."
+                opts = [
+                    ("totals", "Over", 1.5, tot(1.5), "Over 1.5 goals"),
+                    ("totals", "Under", 4.5, 1 - tot(4.5), "Under 4.5 goals"),
+                    ("totals", "Over", 2.5, tot(2.5), "Over 2.5 goals"),
+                    ("totals", "Under", 2.5, 1 - tot(2.5), "Under 2.5 goals"),
+                    ("btts", "Yes", None, btts, "Both teams to score"),
+                    ("btts", "No", None, 1 - btts, "Both teams to score: No"),
+                ]
+                picks = []
+                for market, side, point, p, label in opts:
+                    q = {**base, "id": f"sg:{ev['id']}:{market}:{side}:{point}", "market": market, "team": side,
+                         "point": point, "selection": f"{label} ({away} at {home})", "hit": p,
+                         "reason": f"About {round(100 * p)}% from both teams' records this season. {ctx}"}
+                    fd = next((c for c in cands if c["market"] == market and c.get("point") == point
+                               and c["team"] == side and same_name(c["home"], home)), None)
+                    if fd:
+                        q.update(odds=fd["odds"], american=fd["american"])
+                    else:
+                        q["american"] = f"{round(100 * p)}%"
+                    picks.append(q)
+                # Safe: Over 1.5 / Under 4.5 at 85%+. Lead: the likeliest of over/under 2.5 and both
+                # teams to score, at 62%+.
+                sp = [q for q in picks if q["point"] in (1.5, 4.5) and q["hit"] >= 0.85]
+                lp = [q for q in picks if q["point"] not in (1.5, 4.5) and q["hit"] >= 0.62]
+                if sp:
+                    safe.append(max(sp, key=lambda q: q["hit"]))
+                if lp:
+                    leads.append(max(lp, key=lambda q: q["hit"]))
+    t = cfg["tiers"]
+    n = t["player_safe"].get("soccer_max_picks", 5)
+    return (sorted(safe, key=lambda q: -q["hit"])[:n], sorted(leads, key=lambda q: -q["hit"])[:n])
