@@ -170,6 +170,15 @@
       "name": "Value combo parlay",
       "ml_min_prob": 0.62,
       "target_odds": 4.0
+    },
+    "sport_safe": {
+      "name": "Safe parlay (one sport)"
+    },
+    "sport_banker": {
+      "name": "Banker parlay (one sport)"
+    },
+    "sport_hailmary": {
+      "name": "Hail Mary (one sport)"
     }
   },
   "combo_price_credits": 6

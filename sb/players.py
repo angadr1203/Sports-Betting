@@ -217,14 +217,14 @@ class Pricer:
         if p["market"] == "player_goal_scorer_anytime":
             outs = self._outcomes(p, p["market"])
             if outs is None:
-                return p
+                return None
             yes = [o for o in outs if o["name"] in ("Yes", "Over")]
             return {**p, "odds": yes[0]["price"], "american": american(yes[0]["price"])} if yes else None
         # NBA: alternate lines, so a lead can be bought at its take-it line and a milestone at its number.
         market = ALT.get(p["market"], p["market"]) if p["sport"] == "basketball_nba" else p["market"]
         outs = self._outcomes(p, market)
         if outs is None:
-            return p  # no budget or no feed: keep the estimate
+            return None  # no budget or no feed: leave it out rather than guess a price
         overs = sorted((o for o in outs if o["name"] == "Over" and "point" in o), key=lambda o: o["point"])
         if not overs:
             return None  # FanDuel doesn't offer it

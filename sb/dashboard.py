@@ -3,8 +3,8 @@ import json
 
 from .grade import bets
 
-TIER_ORDER = ["safe", "banker", "hailmary", "straight", "value", "props", "claude", "player_safe", "player_lead",
-              "combo_safe", "combo_value"]
+TIER_ORDER = ["safe", "banker", "hailmary", "sport_safe", "sport_banker", "sport_hailmary", "straight", "value",
+              "props", "claude", "player_safe", "player_lead", "combo_safe", "combo_value"]
 UNPRICED = ("player_safe", "player_lead", "combo_safe", "combo_value")  # from game logs, no book price: record only
 
 
@@ -127,7 +127,9 @@ ul{padding-left:20px}
 <section class="band" id="card"><div class="in">
  <h2>Today's card</h2>
  <p class="mut" style="margin-top:-8px">Prices are FanDuel's at the time of the run. bet365 isn't in the free odds feed, so each leg shows the lowest bet365 price worth taking.</p>
+ <h3>All sports</h3>
  <div class="slips" id="slips"></div>
+ <div id="bysport-card"></div>
 </div></section>
 <section class="band" id="results"><div class="in">
  <h2>Results</h2>
@@ -197,30 +199,50 @@ const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.re
  ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
  ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')}</div>`;
-const slips=[];
-if(T){
- for(const t of ['safe','banker','hailmary','combo_safe','combo_value']){
-  const par=T.tiers[t];
-  if(t.startsWith('combo')&&!(t in T.tiers))continue;
-  if(!par){slips.push(`<div class="slip"><header><b>${esc(D.tier_names[t])}</b></header><div class="empty">Not enough games clear this slip's bar today.</div></div>`);continue}
-  slips.push(`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
+const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Near even-money lines that usually land'};
+const parSlip=(t,par,name)=>!par?null:`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(name)}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
-  ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} game-time decision${n>1?'s':''} before betting: see the notes on each leg.</footer>`:''})()}
-  <footer><span>$10 pays about $${(10*par.odds).toFixed(2)}</span>${par.ev==null?'<span>Player legs priced at the assumed odds: check FanDuel\'s real price</span>':`<span>Edge ${(par.ev*100).toFixed(1)}%</span>`}${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`);
- }
- for(const t of ['straight','value','props','claude','player_safe','player_lead']){
-  const ids=T.tiers[t]||[];
-  if(t.startsWith('player_')&&!(t in T.tiers))continue;
-  if(t==='props'&&!ids.length)continue;
-  const all=t==='player_safe'&&ids.length?ids.slice(0,4).reduce((a,i)=>a*T.picks[i].hit,1):null;
-  slips.push(`<div class="slip"><header><div><b>${esc(D.tier_names[t])}</b><div style="font-size:14px">${({straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'NBA and soccer milestones and soccer goals lines that almost always hit: add to parlays',player_lead:'Near even-money player lines, totals and both teams to score that usually land'})[t]}</div></div><div class="num">${ids.length}</div></header>
-  ${ids.length?ids.map(i=>leg(T.picks[i])).join(''):'<div class="empty">Nothing clears the bar today.</div>'}
+  ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} note${n>1?'s':''} before betting: see each leg.</footer>`:''})()}
+  <footer><span>$10 pays about $${(10*par.odds).toFixed(2)}</span>${par.ev==null?'<span>Some legs at estimated prices: check FanDuel</span>':`<span>Edge ${(par.ev*100).toFixed(1)}%</span>`}${par.reached_target?'':'<span class="red">Short of target payout</span>'}</footer></div>`;
+const listSlip=(t,ids,name)=>{
+  if(!ids||!ids.length)return null;
+  const all=t==='player_safe'?ids.slice(0,4).reduce((a,i)=>a*T.picks[i].hit,1):null;
+  return `<div class="slip"><header><div><b>${esc(name)}</b><div style="font-size:14px">${SUB[t]||''}</div></div><div class="num">${ids.length}</div></header>
+  ${ids.map(i=>leg(T.picks[i])).join('')}
   ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
-  ${t.startsWith('player_')&&ids.length?`<footer class="mut"><span>From ESPN game logs, no odds credits. Check FanDuel's price yourself; tracked by record only.</span></footer>`:''}</div>`);
+  ${t.startsWith('player_')?`<footer class="mut"><span>From ESPN game logs and team results, no odds credits. Lines without a FanDuel price show the hit rate.</span></footer>`:''}</div>`};
+const grp=k=>k.startsWith('basketball_nba')?'NBA':k.startsWith('soccer')?'Soccer':k.startsWith('americanfootball')?'NFL':k.startsWith('mma')?'UFC':'Other';
+const ORDER=[['safe','Safe parlay'],['banker','Banker parlay'],['hailmary','Hail Mary'],['combo_safe','Safe combo parlay'],['combo_value','Value combo parlay'],['straight','Safest straight bets'],['value','Value bets'],['claude',"Claude's picks"],['player_safe','Safe player picks'],['player_lead','Player leads']];
+const PARS=['safe','banker','hailmary','combo_safe','combo_value'];
+const slips=[];let bySport='';
+const emptySlip=(name,msg)=>`<div class="slip"><header><b>${esc(name)}</b></header><div class="empty">${msg}</div></div>`;
+if(T){
+ if(T.sports){
+  for(const t of ['safe','banker','hailmary'])slips.push(parSlip(t,T.tiers[t],D.tier_names[t]+': all sports')||emptySlip(D.tier_names[t]+': all sports',"Not enough games clear this slip's bar today."));
+  for(const [label,st] of Object.entries(T.sports)){
+   const out=[],none=[];
+   for(const [t,name] of ORDER){
+    const ids=t==='claude'?(T.tiers.claude||[]).filter(i=>grp(T.picks[i].sport)===label):st[t];
+    const html=PARS.includes(t)?parSlip(t,st[t],label+' · '+name):listSlip(t,ids,label+' · '+name);
+    if(html)out.push(html);else none.push(name);
+   }
+   bySport+=`<section id="sport-${esc(label)}"><h2 style="margin-top:40px">${esc(label)}</h2>${none.length?`<p class="mut" style="margin-top:-8px">Nothing clears the bar today: ${none.map(esc).join(', ')}.</p>`:''}<div class="slips">${out.join('')}</div></section>`;
+  }
+ } else {
+  for(const t of PARS){
+   if(t.startsWith('combo')&&!(t in T.tiers))continue;
+   slips.push(parSlip(t,T.tiers[t],D.tier_names[t])||emptySlip(D.tier_names[t],"Not enough games clear this slip's bar today."));
+  }
+  for(const t of ['straight','value','props','claude','player_safe','player_lead']){
+   if(t.startsWith('player_')&&!(t in T.tiers))continue;
+   if(t==='props'&&!(T.tiers[t]||[]).length)continue;
+   slips.push(listSlip(t,T.tiers[t],D.tier_names[t])||emptySlip(D.tier_names[t],'Nothing clears the bar today.'));
+  }
  }
 }
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
-const tiers=['safe','banker','hailmary','straight','value','props','claude','player_safe','player_lead','combo_safe','combo_value'];
+$('bysport-card').innerHTML=bySport;
+const tiers=['safe','banker','hailmary','sport_safe','sport_banker','sport_hailmary','straight','value','props','claude','player_safe','player_lead','combo_safe','combo_value'];
 $('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${/^(player|combo)_/.test(t)?' est.':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';

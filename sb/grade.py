@@ -229,8 +229,11 @@ def bets(day, cfg=None):
         kind = "player_safe" if p["id"].startswith("ps:") else "player_lead"
         return _decimal(tiers_cfg.get(kind, {}).get("assumed_american", -110))
 
-    for tier in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
-        par = day["tiers"].get(tier)
+    slips = [(tier, day["tiers"].get(tier), "") for tier in ("safe", "banker", "hailmary", "combo_safe", "combo_value")]
+    for label, st in (day.get("sports") or {}).items():
+        slips += [(f"sport_{tier}", st.get(tier), label + " ") for tier in ("safe", "banker", "hailmary")]
+        slips += [(tier, st.get(tier), label + " ") for tier in ("combo_safe", "combo_value")]
+    for tier, par, prefix in slips:
         if not par:
             continue
         legs = [picks[i] for i in par["legs"]]
@@ -244,7 +247,7 @@ def bets(day, cfg=None):
             for l in legs:
                 odds *= leg_odds(l) if l["result"] == "W" else 1
             r, profit = ("W", odds - 1) if odds > 1 else ("P", 0)
-        out.append({"date": day["date"], "tier": tier, "label": f'{len(legs)}-leg parlay',
+        out.append({"date": day["date"], "tier": tier, "label": f'{prefix}{len(legs)}-leg parlay',
                     "sport": "Mixed", "odds": par["odds"], "est": bool(par.get("est")), "result": r,
                     "profit": profit, "clv": None})
     return out

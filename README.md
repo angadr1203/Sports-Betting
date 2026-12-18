@@ -65,3 +65,7 @@ Player legs are priced at the assumed odds, so the payout is an estimate. Both a
 `players.build_soccer_games` adds total goals, both-teams-to-score and team goals (to score 1+ safe, 2+ lead) picks for tracked league games from both teams' ESPN league results (free): safe over 1.5 / under 4.5 at 85%+, leads over/under 2.5 or both teams to score at 62%+. They join the safe and lead lists.
 
 Parlay and straight legs are dropped when FanDuel's price is more than 6% below fair, except backing Barcelona or Real Madrid in La Liga and Bayern Munich in the Bundesliga, which get 8% (`model.ELITE`).
+
+## Card layout
+
+The top of the card has the safe, banker and Hail Mary parlays across all sports. Below it, each sport with games (NBA, Soccer, NFL, UFC) gets its own section with every slip type built from that sport alone: safe, banker and Hail Mary parlays, safe and value combo parlays, safest straight bets, value bets, Claude's picks, safe player picks and player leads. Single-sport parlays are tracked as their own rows in the results; combo player legs without a FanDuel price are left out rather than estimated.
