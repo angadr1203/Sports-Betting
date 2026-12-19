@@ -1,7 +1,9 @@
-"""Daily run: grade yesterday's card, pull today's odds and injuries, build today's card and the dashboard.
+"""Daily run: grade earlier cards, pull odds and injuries, build the card and the dashboard.
 
-    python3 run.py            # full run
-    python3 run.py --no-odds  # grade and rebuild the dashboard only (spends no API credits)
+    python3 run.py                 # full run: every sport, today's card
+    python3 run.py --group main    # 10am run: NBA, NFL and UFC for today, plus the all-sports slips
+    python3 run.py --group soccer  # 10pm run: tomorrow's soccer section, the night before
+    python3 run.py --no-odds       # grade and rebuild the dashboard only (spends no API credits)
 """
 import datetime as dt
 import json
@@ -27,11 +29,21 @@ def save_day(day):
     (DATA / f'{day["date"]}.json').write_text(json.dumps(day, indent=1))
 
 
-def window():
-    """Games starting from now until 6am tomorrow, local time."""
+def window(group="all"):
+    """The card's date and its games: from now until 6am tomorrow, local time. The soccer run at
+    10pm builds tomorrow's card instead: tomorrow's games, midnight to midnight."""
     now = dt.datetime.now(TZ)
-    end = dt.datetime.combine(now.date() + dt.timedelta(days=1), dt.time(6), TZ)
-    return now, end
+    if group == "soccer":
+        day = now.date() + dt.timedelta(days=1)
+        return day, dt.datetime.combine(day, dt.time(0), TZ), dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0), TZ)
+    return now.date(), now, dt.datetime.combine(now.date() + dt.timedelta(days=1), dt.time(6), TZ)
+
+
+def in_group(key, group):
+    return group == "all" or (group == "soccer") == key.startswith("soccer")
+
+
+POOL_MARKETS = ("h2h", "double_chance", "spreads", "totals")
 
 
 def ufc_names(start, end):
@@ -49,8 +61,10 @@ def ufc_names(start, end):
 SPORT_GROUPS = [("NBA", "basketball_nba"), ("Soccer", "soccer"), ("NFL", "americanfootball"), ("UFC", "mma")]
 
 
-def build_card():
-    start, end = window()
+def build_card(group="all", old=None):
+    """group: "all", "main" (every sport but soccer) or "soccer". old: the card already saved for that
+    date, whose soccer legs (from the night before) can join the all-sports slips if not started yet."""
+    day, start, end = window(group)
     log = []
     credits = feeds.odds_credits()
     log.append(f"Odds API credits left this month: {credits}")
@@ -58,6 +72,8 @@ def build_card():
     cands = []
     ufc = None
     for key, s in CFG["sports"].items():
+        if not in_group(key, group):
+            continue
         events = [e for e in feeds.odds_events(key)
                   if start <= dt.datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= end]
         if key.startswith("mma"):
@@ -125,18 +141,33 @@ def build_card():
                          {k: s["espn"] for k, s in CFG["sports"].items()})
 
     t = CFG["tiers"]
+    by_id = {c["id"]: c for c in cands}
+    # Soccer legs priced at last night's 10pm run that haven't kicked off: they can join today's
+    # all-sports slips, with a note to check FanDuel's current price.
+    soon = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15)
+    pool = [] if group == "soccer" or not old else [
+        {**c, "notes": ["Price from last night's 10pm soccer run: check FanDuel's current price."] + list(c.get("notes", []))}
+        for c in old.get("pool", [])
+        if dt.datetime.fromisoformat(c["commence"].replace("Z", "+00:00")) > soon]
+    top = cands + [c for c in pool if not c["id"].startswith(("ps:", "pl:"))]
+    top_ps = [c for c in pool if c["id"].startswith("ps:")]
+    top_pl = [c for c in pool if c["id"].startswith("pl:")]
+    for c in pool:
+        by_id[c["id"]] = c
+    if pool:
+        log.append(f"All-sports slips: {len(pool)} soccer legs from last night's run still to kick off")
+    top_slips = group != "soccer"
     tiers = {
-        "safe": model.parlay(cands, t["safe"]),
-        "banker": model.parlay(cands, t["banker"]),
-        "hailmary": model.parlay(cands, t["hailmary"]),
+        "safe": model.parlay(top, t["safe"]) if top_slips else None,
+        "banker": model.parlay(top, t["banker"]) if top_slips else None,
+        "hailmary": model.parlay(top, t["hailmary"]) if top_slips else None,
         "straight": model.straights(cands, t["straight"]),
         "value": model.value(cands, t["value"]),
         "props": model.props(cands, t["props"]),
     }
-    by_id = {c["id"]: c for c in cands}
     # Player picks from ESPN game logs (NBA and soccer): free, so they run even when odds credits are low.
     ps, pl = [], []
-    if "basketball_nba" in CFG["sports"]:
+    if "basketball_nba" in CFG["sports"] and in_group("basketball_nba", group):
         win = {c["team"]: c["fair_p"] for c in cands if c["market"] == "h2h" and c["sport"] == "basketball_nba"}
         try:
             s_, l_ = players.build(start, end, win, CFG)
@@ -146,7 +177,7 @@ def build_card():
         else:
             log.append(f"NBA player picks from game logs: {len(s_)} safe, {len(l_)} leads")
         ps, pl = ps + s_, pl + l_
-    if any(k.startswith("soccer") for k in CFG["sports"]):
+    if group != "main" and any(k.startswith("soccer") for k in CFG["sports"]):
         try:
             s_, l_ = players.build_soccer(start, end, CFG)
         except Exception as e:
@@ -167,7 +198,11 @@ def build_card():
         by_id[p["id"]] = p
     # One section per sport with every slip type; the top keeps the mixed-sport safe, banker and Hail Mary.
     # Combo player legs are priced at FanDuel (a few credits a day, capped, never past the reserve).
-    pricer = players.Pricer(CFG, CFG.get("combo_price_credits", 6))
+    # Each run gets its own share: the night soccer run and the 10am run together spend what one run did.
+    budget = CFG.get("combo_price_credits", 6)
+    if group != "all":
+        budget = CFG.get("combo_price_credits_by_run", {}).get(group, budget)
+    pricer = players.Pricer(CFG, budget)
     sports, all_repriced = {}, {}
     for label, prefix in SPORT_GROUPS:
         gc = [c for c in cands if c["sport"].startswith(prefix)]
@@ -191,12 +226,18 @@ def build_card():
         sports[label] = st
     # Profit parlay: only legs FanDuel prices above their chance, across all sports. Reuses the combo
     # prices and may price a few more player legs (profit_price_credits a day, never past the reserve).
-    pricer.budget += CFG.get("profit_price_credits", 2)
-    tiers["profit"] = players.profit_parlay(cands, ps, pl, CFG, pricer, all_repriced)
+    # The soccer run builds no all-sports slips: they come with the 10am run.
+    if top_slips:
+        pricer.budget += CFG.get("profit_price_credits", 2)
+        rep = {**{c["id"]: c for c in top_ps + top_pl if c.get("odds")}, **all_repriced}
+        tiers["profit"] = players.profit_parlay(top, ps + top_ps, pl + top_pl, CFG, pricer, rep)
+        all_repriced.update(rep)
+        if not tiers["profit"]:
+            log.append("Profit parlay: fewer than 2 legs priced above their chance today")
+    else:
+        tiers["profit"] = None
     for q in all_repriced.values():
         by_id[q["id"]] = q
-    if not tiers["profit"]:
-        log.append("Profit parlay: fewer than 2 legs priced above their chance today")
     # Singles are tracked once each, from the sport sections.
     for k in ("straight", "value", "player_safe", "player_lead"):
         tiers[k] = [i for st in sports.values() for i in st[k]]
@@ -210,8 +251,15 @@ def build_card():
             if st.get(k):
                 used |= set(st[k]["legs"])
     board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]
+    # Soccer legs the 10am run can still use in the all-sports slips: game prices and FanDuel-priced picks.
+    new_pool = [] if group != "soccer" else (
+        [c for c in cands if c["market"] in POOL_MARKETS and c.get("odds")]
+        + [q for q in all_repriced.values() if q.get("odds")]
+        + [p for p in ps + pl if p.get("odds") and p["id"] not in all_repriced])
     return {
-        "date": start.date().isoformat(),
+        "date": day.isoformat(),
+        "pool": new_pool,
+        "built": [group],
         "generated_at": dt.datetime.now(TZ).isoformat(timespec="minutes"),
         "credits_left": credits,
         "log": log,
@@ -220,6 +268,31 @@ def build_card():
         "tiers": tiers,
         "sports": sports,
     }
+
+
+def merge_cards(old, new):
+    """Join a run's card into the one already saved for that date. A sport section or slip already
+    on the card stays as it was (picks never change once published); new ones are added."""
+    if not old:
+        return new
+    card = {**new, "picks": {**new["picks"], **old["picks"]}}
+    for pid, p in new["picks"].items():  # a soccer leg reused at 10am keeps its "check the price" note
+        extra = [n for n in p.get("notes", []) if n not in card["picks"][pid].get("notes", [])]
+        if extra:
+            card["picks"][pid] = {**card["picks"][pid], "notes": extra + list(card["picks"][pid].get("notes", []))}
+    card["sports"] = {**new.get("sports", {}), **(old.get("sports") or {})}
+    tiers = {**new["tiers"]}
+    for k, v in (old.get("tiers") or {}).items():
+        if v:
+            tiers[k] = v
+    for k in ("straight", "value", "player_safe", "player_lead"):
+        tiers[k] = list(dict.fromkeys((old["tiers"].get(k) or []) + (new["tiers"].get(k) or [])))
+    card["tiers"] = tiers
+    card["pool"] = list({c["id"]: c for c in (old.get("pool") or []) + new.get("pool", [])}.values())
+    card["built"] = list(dict.fromkeys((old.get("built") or ["all"]) + new["built"]))
+    card["board"] = list({b["selection"] + b["event"]: b for b in (old.get("board") or []) + new["board"]}.values())
+    card["log"] = (old.get("log") or []) + new["log"]
+    return card
 
 
 def american_to_decimal(a):
@@ -252,14 +325,11 @@ def main():
         if grade.grade_day(day, CFG, cache):
             save_day(day)
     if "--no-odds" not in sys.argv:
-        today = dt.datetime.now(TZ).date().isoformat()
-        old = next((d for d in days if d["date"] == today), None)
-        card = build_card()
-        if old:  # re-run on the same day: keep earlier picks and their results, add new ones
-            card["picks"] = {**card["picks"], **old["picks"]}
-            if any(old["tiers"].values()):
-                card["tiers"] = old["tiers"]
-                card["sports"] = old.get("sports", card["sports"])
+        group = sys.argv[sys.argv.index("--group") + 1] if "--group" in sys.argv else "all"
+        assert group in ("all", "main", "soccer"), "--group is all, main or soccer"
+        day = window(group)[0].isoformat()
+        old = next((d for d in days if d["date"] == day), None)
+        card = merge_cards(old, build_card(group, old))
         save_day(card)
         days = load_days()
         print("\n".join(card["log"]))

@@ -209,5 +209,9 @@
   },
   "combo_price_credits": 6,
   "win_or_draw_credits": 4,
-  "profit_price_credits": 2
+  "profit_price_credits": 2,
+  "combo_price_credits_by_run": {
+    "main": 4,
+    "soccer": 2
+  }
 }

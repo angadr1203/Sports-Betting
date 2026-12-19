@@ -221,7 +221,8 @@ const slips=[];let bySport='';
 const emptySlip=(name,msg)=>`<div class="slip"><header><b>${esc(name)}</b></header><div class="empty">${msg}</div></div>`;
 if(T){
  if(T.sports){
-  for(const t of ['safe','banker','hailmary','profit']){if(t==='profit'&&!('profit' in T.tiers))continue;slips.push(parSlip(t,T.tiers[t],D.tier_names[t]+': all sports')||emptySlip(D.tier_names[t]+': all sports',t==='profit'?'Fewer than 2 legs are priced above their chance today: no bet beats skipping it.':"Not enough games clear this slip's bar today."))}
+  const later=T.built&&!T.built.some(b=>b==='main'||b==='all');
+  for(const t of ['safe','banker','hailmary','profit']){if(t==='profit'&&!('profit' in T.tiers))continue;slips.push(parSlip(t,T.tiers[t],D.tier_names[t]+': all sports')||emptySlip(D.tier_names[t]+': all sports',later?'Comes with the 10am run (NBA, NFL, UFC, plus soccer games not yet started).':t==='profit'?'Fewer than 2 legs are priced above their chance today: no bet beats skipping it.':"Not enough games clear this slip's bar today."))}
   for(const [label,st] of Object.entries(T.sports)){
    const out=[],none=[];
    for(const [t,name] of ORDER){
