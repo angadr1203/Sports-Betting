@@ -79,6 +79,10 @@ Two runs a day, Calgary time:
 
 Both runs write to the same date's card; a section or slip already on it never changes. Combo pricing is split between the runs (`combo_price_credits_by_run`: 4 at 10am, 2 at 10pm), so the two together spend no more credits than one run did. `python3 run.py` with no `--group` still does everything at once.
 
+### Picks you didn't bet
+
+A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (marked "not bet"), but left out of the units. Ask Claude to mark one.
+
 ### Profit parlay
 
 `players.profit_parlay`, in the top section: a parlay built to make money over time rather than to hit most often. Every leg is priced by FanDuel above its chance: game legs (moneyline, win or draw, spread, total) at or above the no-vig fair price from the sharp books, at a 45%+ fair chance; player and goals legs at a real FanDuel price at least 5% above their hit rate (capped at 95% for milestones, 80% for leads). One leg per game, likeliest first, 2 to 4 legs, until about +200. It reuses the combo prices and may spend up to `profit_price_credits` (2) more a day. On days with fewer than 2 such legs there's no profit parlay.

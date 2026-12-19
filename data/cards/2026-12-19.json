@@ -808,7 +808,8 @@
     2.0
    ],
    "label": "goal or assist",
-   "reason": "Scored or assisted in 9 of 12 games, 5 of his last 6. Averages 1.0."
+   "reason": "Scored or assisted in 9 of 12 games, 5 of his last 6. Averages 1.0.",
+   "not_bet": "Not bet."
   },
   "sg:401882762:totals:Over:2.5": {
    "sport": "soccer_spain_la_liga",
@@ -1241,7 +1242,8 @@
     4.0
    ],
    "label": "shots",
-   "reason": "Over 1.5 shots in 13 of 15 games, 5 of his last 6. Averages 2.5. Take it at 1.5 or lower."
+   "reason": "Over 1.5 shots in 13 of 15 games, 5 of his last 6. Averages 2.5. Take it at 1.5 or lower.",
+   "not_bet": "Not bet."
   },
   "pl:401874813:Donyell Malen:shots": {
    "sport": "soccer_italy_serie_a",
@@ -1460,7 +1462,8 @@
     0.0
    ],
    "label": "goal or assist",
-   "reason": "Scored or assisted in 12 of 15 games, 5 of his last 6. Averages 1.5."
+   "reason": "Scored or assisted in 12 of 15 games, 5 of his last 6. Averages 1.5.",
+   "not_bet": "Not bet: injured."
   },
   "sc:401879203:lead:8.5": {
    "id": "sc:401879203:lead:8.5",

@@ -194,6 +194,8 @@ def build_card(group="all", old=None):
         else:
             log.append(f"Soccer goals picks from team results: {len(s_)} safe, {len(l_)} leads")
         ps, pl = ps + s_, pl + l_
+    if feeds.soccer_injury_error:
+        log.append(f"Soccer injury feed unavailable ({feeds.soccer_injury_error}): injured players are not filtered out, check team news")
     for p in ps + pl:
         by_id[p["id"]] = p
     # One section per sport with every slip type; the top keeps the mixed-sport safe, banker and Hail Mary.

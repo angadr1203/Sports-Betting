@@ -111,6 +111,9 @@ def player_impact(path, athlete_id):
     return _impact[(path, athlete_id)]
 
 
+soccer_injury_error = None  # set when API-Football answers with an error (e.g. account suspended)
+
+
 @functools.lru_cache(maxsize=8)
 def soccer_injuries(date_iso):
     """{team name: [(player, reason)]} for fixtures on a date (free plan: today +/- 1 day)."""
@@ -120,6 +123,9 @@ def soccer_injuries(date_iso):
         data = _get(f"{APIF}/injuries", h, {"date": date_iso}).json()
     except requests.RequestException:
         return out
+    global soccer_injury_error
+    if data.get("errors"):
+        soccer_injury_error = str(data["errors"])[:200]
     for row in data.get("response", []):
         team = row["team"]["name"]
         out.setdefault(team, []).append((row["player"]["name"], row["player"].get("reason") or row["player"].get("type", "")))

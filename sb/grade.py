@@ -227,6 +227,8 @@ def bets(day, cfg=None):
     for tier in ("straight", "value", "props", "claude", "player_safe", "player_lead"):
         for pid in day["tiers"].get(tier) or []:
             p = picks[pid]
+            if p.get("not_bet"):
+                continue  # you skipped it: graded and shown, but kept out of the units
             r = p.get("result")
             odds, est = p["odds"], False
             if not odds and "assumed_american" in tiers_cfg.get(tier, {}):
