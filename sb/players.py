@@ -330,6 +330,49 @@ def combos(cands, safe, leads, cfg, pricer=None):
     return safe_combo, value_combo, repriced
 
 
+
+def profit_parlay(cands, safe, leads, cfg, pricer, repriced):
+    """A parlay built to make money: every leg pays more than its chance is worth, so the slip does too.
+    Game legs (moneyline, win or draw, spread, total): FanDuel's price at or above the no-vig fair
+    price from the sharp books, at a fair chance of min_prob or more. Player and goals legs: a real
+    FanDuel price that beats the capped hit rate by min_ev_player (the past overstates the future).
+    One leg per game, likeliest first, until about target_odds. None when fewer than min_legs qualify."""
+    import math
+    from .model import american, same_name
+
+    t = cfg["tiers"]["profit"]
+    pool = []  # (leg, chance)
+    for c in cands:
+        if c["market"] not in ("h2h", "double_chance", "spreads", "totals") or not c.get("odds"):
+            continue
+        p = c["fair_p"] - c.get("risk", 0)
+        if (c.get("sharp") or c.get("n_books", 0) >= 3) and c["ev"] >= t["min_ev_game"] and p >= t["min_prob"]:
+            pool.append((c, c["fair_p"]))
+    for kind, cap, lst, min_hit in (("safe", 0.95, safe, 0.88), ("lead", 0.8, leads, 0.6)):
+        for p in lst:
+            q = repriced.get(p["id"]) or (pricer.price(p, kind, min_hit) if pricer else None)
+            if not q or not q.get("odds"):
+                continue
+            prob = min(q["hit"], cap if q.get("player") else 0.85)
+            if prob >= t["min_prob"] and prob * q["odds"] - 1 >= t["min_ev_player"]:
+                repriced[q["id"]] = q
+                pool.append((q, prob))
+    legs, homes, odds = [], [], 1.0
+    for leg, p in sorted(pool, key=lambda x: (-x[1], -(x[1] * x[0]["odds"]))):
+        if len(legs) >= t["max_legs"] or (len(legs) >= t["min_legs"] and odds >= t["target_odds"]):
+            break
+        if any(same_name(leg["home"], h) for h in homes):
+            continue
+        legs.append((leg, p))
+        homes.append(leg["home"])
+        odds *= leg["odds"]
+    if len(legs) < t["min_legs"]:
+        return None
+    p = math.prod(x[1] for x in legs)
+    return {"name": t["name"], "legs": [x[0]["id"] for x in legs], "odds": round(odds, 3),
+            "american": american(odds), "fair_p": round(p, 4), "ev": round(p * odds - 1, 4),
+            "est": False, "reached_target": odds >= t["target_odds"]}
+
 SOCCER_STATS = {  # gamelog key, market, label, milestones
     "shots_on_target": ("shotsOnTarget", "player_shots_on_target", "shots on target", [1, 2, 3]),
     "shots": ("totalShots", "player_shots", "shots", [1, 2, 3, 4, 5]),

@@ -168,7 +168,7 @@ def build_card():
     # One section per sport with every slip type; the top keeps the mixed-sport safe, banker and Hail Mary.
     # Combo player legs are priced at FanDuel (a few credits a day, capped, never past the reserve).
     pricer = players.Pricer(CFG, CFG.get("combo_price_credits", 6))
-    sports = {}
+    sports, all_repriced = {}, {}
     for label, prefix in SPORT_GROUPS:
         gc = [c for c in cands if c["sport"].startswith(prefix)]
         gps = [p for p in ps if p["sport"].startswith(prefix)]
@@ -185,19 +185,28 @@ def build_card():
             "player_lead": [p["id"] for p in gpl],
         }
         st["combo_safe"], st["combo_value"], repriced = players.combos(gc, gps, gpl, CFG, pricer)
+        all_repriced.update(repriced)
         for q in repriced.values():
             by_id[q["id"]] = q  # the standalone lists show the FanDuel line and price too
         sports[label] = st
+    # Profit parlay: only legs FanDuel prices above their chance, across all sports. Reuses the combo
+    # prices and may price a few more player legs (profit_price_credits a day, never past the reserve).
+    pricer.budget += CFG.get("profit_price_credits", 2)
+    tiers["profit"] = players.profit_parlay(cands, ps, pl, CFG, pricer, all_repriced)
+    for q in all_repriced.values():
+        by_id[q["id"]] = q
+    if not tiers["profit"]:
+        log.append("Profit parlay: fewer than 2 legs priced above their chance today")
     # Singles are tracked once each, from the sport sections.
     for k in ("straight", "value", "player_safe", "player_lead"):
         tiers[k] = [i for st in sports.values() for i in st[k]]
     if pricer.spent:
-        log.append(f"Combo parlays: {pricer.spent} credits to price player legs at FanDuel")
+        log.append(f"Combo and profit parlays: {pricer.spent} credits to price player legs at FanDuel")
     credits = feeds.credits_left if feeds.credits_left is not None else credits
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
     for st in [tiers] + list(sports.values()):
-        for k in ("safe", "banker", "hailmary", "combo_safe", "combo_value"):
+        for k in ("safe", "banker", "hailmary", "profit", "combo_safe", "combo_value"):
             if st.get(k):
                 used |= set(st[k]["legs"])
     board = sorted((c for c in cands if c["market"] == "h2h"), key=lambda c: -c["fair_p"])[:40]

@@ -142,6 +142,15 @@
       "target_odds": 15.0,
       "floor_prob": 0.52
     },
+    "profit": {
+      "name": "Profit parlay",
+      "min_prob": 0.45,
+      "min_ev_game": 0.0,
+      "min_ev_player": 0.05,
+      "min_legs": 2,
+      "max_legs": 4,
+      "target_odds": 3.0
+    },
     "straight": {
       "name": "Safest straight bets",
       "min_prob": 0.68,
@@ -199,5 +208,6 @@
     }
   },
   "combo_price_credits": 6,
-  "win_or_draw_credits": 4
+  "win_or_draw_credits": 4,
+  "profit_price_credits": 2
 }
