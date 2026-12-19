@@ -1753,7 +1753,8 @@
    ],
    "label": "goal or assist",
    "reason": "Scored or assisted in 9 of 12 games, 5 of his last 6. Averages 1.0.",
-   "not_bet": "Not bet."
+   "not_bet": "Not bet.",
+   "result": "P"
   },
   "sg:401882762:totals:Over:2.5": {
    "sport": "soccer_spain_la_liga",
@@ -1802,7 +1803,8 @@
    "n_books": 2,
    "flags": [],
    "notes": [],
-   "risk": 0
+   "risk": 0,
+   "result": "W"
   },
   "sg:401874813:totals:Over:1.5": {
    "sport": "soccer_italy_serie_a",
@@ -1848,7 +1850,8 @@
    "point": 4.5,
    "hit": 0.8666666666666667,
    "selection": "Under 4.5 goals (Fulham at Leeds United)",
-   "reason": "About 87% from both teams' records this season. Leeds United and Fulham games average 2.2 goals (15 and 15 league games)."
+   "reason": "About 87% from both teams' records this season. Leeds United and Fulham games average 2.2 goals (15 and 15 league games).",
+   "result": "W"
   },
   "ps:401879199:Erling Haaland:shots_on_target": {
    "sport": "soccer_epl",
@@ -1891,7 +1894,8 @@
     2.0
    ],
    "label": "shots on target",
-   "reason": "1+ shots on target in 15 of 15 games and all of his last 6. Averages 1.7."
+   "reason": "1+ shots on target in 15 of 15 games and all of his last 6. Averages 1.7.",
+   "result": "W"
   },
   "sg:401879200:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2092,7 +2096,8 @@
    "hit": 0.9375,
    "avg": 11.5,
    "selection": "Over 8.5 corners (Hull City at Manchester City)",
-   "reason": "About 94% from both teams' last 8 and 8 league matches. Their matches average 11.5 corners."
+   "reason": "About 94% from both teams' last 8 and 8 league matches. Their matches average 11.5 corners.",
+   "result": "W"
   },
   "f5e520d67f4c776f3b24ba967e835d4c:h2h::Bournemouth:": {
    "id": "f5e520d67f4c776f3b24ba967e835d4c:h2h::Bournemouth:",
@@ -2118,7 +2123,8 @@
    "n_books": 2,
    "flags": [],
    "notes": [],
-   "risk": 0
+   "risk": 0,
+   "result": "L"
   },
   "pl:401875044:Tasos Douvikas:shots": {
    "sport": "soccer_italy_serie_a",
@@ -2163,7 +2169,8 @@
    ],
    "label": "shots",
    "reason": "Over 1.5 shots in 13 of 15 games, 5 of his last 6. Averages 2.5. Take it at 1.5 or lower.",
-   "not_bet": "Not bet."
+   "not_bet": "Not bet.",
+   "result": "W"
   },
   "pl:401874813:Donyell Malen:shots": {
    "sport": "soccer_italy_serie_a",
@@ -2339,7 +2346,8 @@
    "point": 2.5,
    "hit": 0.6666666666666667,
    "selection": "Under 2.5 goals (Fulham at Leeds United)",
-   "reason": "About 67% from both teams' records this season. Leeds United and Fulham games average 2.2 goals (15 and 15 league games)."
+   "reason": "About 67% from both teams' records this season. Leeds United and Fulham games average 2.2 goals (15 and 15 league games).",
+   "result": "L"
   },
   "pl:401882762:Lamine Yamal:goal_or_assist": {
    "sport": "soccer_spain_la_liga",
@@ -2496,7 +2504,8 @@
    "hit": 0.8125,
    "avg": 11.5,
    "selection": "Over 9.5 corners (Hull City at Manchester City)",
-   "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 11.5 corners."
+   "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 11.5 corners.",
+   "result": "L"
   },
   "sc:401879203:safe:6.5": {
    "id": "sc:401879203:safe:6.5",

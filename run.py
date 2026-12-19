@@ -46,6 +46,18 @@ def in_group(key, group):
 POOL_MARKETS = ("h2h", "double_chance", "spreads", "totals")
 
 
+def three_parlays(cands, t):
+    """Safe, banker and Hail Mary, with no game in all three: one upset can sink two slips, not three."""
+    safe, banker = model.parlay(cands, t["safe"]), model.parlay(cands, t["banker"])
+    used = {}
+    for par in (safe, banker):
+        for leg in (par or {}).get("legs", []):
+            ev = leg.split(":")[0]
+            used[ev] = used.get(ev, 0) + 1
+    rest = [c for c in cands if used.get(c["event_id"], 0) < 2]
+    return safe, banker, model.parlay(rest, t["hailmary"])
+
+
 def ufc_names(start, end):
     """Fighters on ESPN's UFC cards in the window, to keep UFC fights and drop other MMA promotions."""
     names = []
@@ -157,10 +169,11 @@ def build_card(group="all", old=None):
     if pool:
         log.append(f"All-sports slips: {len(pool)} soccer legs from last night's run still to kick off")
     top_slips = group != "soccer"
+    safe, banker, hail = three_parlays(top, t) if top_slips else (None, None, None)
     tiers = {
-        "safe": model.parlay(top, t["safe"]) if top_slips else None,
-        "banker": model.parlay(top, t["banker"]) if top_slips else None,
-        "hailmary": model.parlay(top, t["hailmary"]) if top_slips else None,
+        "safe": safe,
+        "banker": banker,
+        "hailmary": hail,
         "straight": model.straights(cands, t["straight"]),
         "value": model.value(cands, t["value"]),
         "props": model.props(cands, t["props"]),
@@ -212,10 +225,11 @@ def build_card(group="all", old=None):
         gpl = [p for p in pl if p["sport"].startswith(prefix)]
         if not (gc or gps or gpl):
             continue
+        g_safe, g_banker, g_hail = three_parlays(gc, t)
         st = {
-            "safe": model.parlay(gc, t["safe"]),
-            "banker": model.parlay(gc, t["banker"]),
-            "hailmary": model.parlay(gc, t["hailmary"]),
+            "safe": g_safe,
+            "banker": g_banker,
+            "hailmary": g_hail,
             "straight": model.straights(gc, t["straight"]),
             "value": model.value(gc, t["value"]),
             "player_safe": [p["id"] for p in gps],
