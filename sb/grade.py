@@ -240,7 +240,7 @@ def bets(day, cfg=None):
         kind = "player_safe" if p["id"].startswith("ps:") else "player_lead"
         return _decimal(tiers_cfg.get(kind, {}).get("assumed_american", -110))
 
-    slips = [(tier, day["tiers"].get(tier), "") for tier in ("safe", "banker", "hailmary", "combo_safe", "combo_value")]
+    slips = [(tier, day["tiers"].get(tier), "") for tier in ("safe", "banker", "hailmary", "profit", "combo_safe", "combo_value")]
     for label, st in (day.get("sports") or {}).items():
         slips += [(f"sport_{tier}", st.get(tier), label + " ") for tier in ("safe", "banker", "hailmary")]
         slips += [(tier, st.get(tier), label + " ") for tier in ("combo_safe", "combo_value")]

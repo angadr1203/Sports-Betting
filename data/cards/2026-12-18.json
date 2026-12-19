@@ -51,7 +51,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 13 of 13 games and all of his last 6. Averages 3.5."
+   "reason": "1+ shots in 13 of 13 games and all of his last 6. Averages 3.5.",
+   "result": "W"
   },
   "pl:401910143:Zion Williamson:points": {
    "sport": "basketball_nba",
@@ -103,7 +104,8 @@
    "label": "points",
    "avg": 23.36,
    "boost": false,
-   "reason": "Cleared 21.5 in 20 of 25 games, 9 of his last 10. Averages 23.4. Take it at 21.5 or lower."
+   "reason": "Cleared 21.5 in 20 of 25 games, 9 of his last 10. Averages 23.4. Take it at 21.5 or lower.",
+   "result": "L"
   },
   "ps:401910135:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -154,7 +156,8 @@
     12.0
    ],
    "label": "rebounds",
-   "reason": "Reached 10+ in 25 of 25 games and all of his last 10. Averages 13.1."
+   "reason": "Reached 10+ in 25 of 25 games and all of his last 10. Averages 13.1.",
+   "result": "W"
   },
   "29e4766ce10a58ce47c86c23243d6916:h2h::San Antonio Spurs:": {
    "id": "29e4766ce10a58ce47c86c23243d6916:h2h::San Antonio Spurs:",
@@ -182,7 +185,8 @@
     "Out: Jayden Quaintance, De'Aaron Fox, Keldon Johnson"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "ps:401910136:Jayson Tatum:rebounds": {
    "sport": "basketball_nba",
@@ -235,7 +239,8 @@
     4.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 25 of 25 games and all of his last 10. Averages 7.6."
+   "reason": "Reached 4+ in 25 of 25 games and all of his last 10. Averages 7.6.",
+   "result": "W"
   },
   "pl:401910136:Derrick White:points": {
    "sport": "basketball_nba",
@@ -290,7 +295,8 @@
    "label": "points",
    "avg": 13.807692307692308,
    "boost": true,
-   "reason": "Cleared 11.5 in 19 of 26 games, 9 of his last 10. Averages 13.8. Take it at 11.5 or lower."
+   "reason": "Cleared 11.5 in 19 of 26 games, 9 of his last 10. Averages 13.8. Take it at 11.5 or lower.",
+   "result": "L"
   },
   "pl:401884700:Michael Olise:shots": {
    "sport": "soccer_germany_bundesliga",
@@ -330,7 +336,8 @@
     6.0
    ],
    "label": "shots",
-   "reason": "Over 2.5 shots in 9 of 11 games, 5 of his last 6. Averages 4.1. Take it at 2.5 or lower."
+   "reason": "Over 2.5 shots in 9 of 11 games, 5 of his last 6. Averages 4.1. Take it at 2.5 or lower.",
+   "result": "L"
   },
   "ps:401884700:Niclas F\u00fcllkrug:shots_on_target": {
    "sport": "soccer_germany_bundesliga",
@@ -371,7 +378,8 @@
     1.0
    ],
    "label": "shots on target",
-   "reason": "1+ shots on target in 13 of 13 games and all of his last 6. Averages 2.0."
+   "reason": "1+ shots on target in 13 of 13 games and all of his last 6. Averages 2.0.",
+   "result": "W"
   },
   "337a082604acb078e9485c194fca3c0f:h2h::Miami Heat:": {
    "id": "337a082604acb078e9485c194fca3c0f:h2h::Miami Heat:",
@@ -397,7 +405,8 @@
    "n_books": 2,
    "flags": [],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401874996:Nicol\u00f2 Barella:shots": {
    "sport": "soccer_italy_serie_a",
@@ -440,7 +449,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 13 of 15 games and all of his last 6. Averages 1.9."
+   "reason": "1+ shots in 13 of 15 games and all of his last 6. Averages 1.9.",
+   "result": "W"
   },
   "a62f407f6e1208dcff81d624346911e9:h2h::Oklahoma City Thunder:": {
    "id": "a62f407f6e1208dcff81d624346911e9:h2h::Oklahoma City Thunder:",
@@ -468,7 +478,8 @@
     "Out: Alex Caruso, Jalen Williams, Thomas Sorber, Cason Wallace"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "pl:401910144:Stephon Castle:points": {
    "sport": "basketball_nba",
@@ -525,7 +536,8 @@
    "label": "points",
    "avg": 17.785714285714285,
    "boost": true,
-   "reason": "Cleared 14.5 in 21 of 28 games, 9 of his last 10. Averages 17.8. Take it at 14.5 or lower."
+   "reason": "Cleared 14.5 in 21 of 28 games, 9 of his last 10. Averages 17.8. Take it at 14.5 or lower.",
+   "result": "W"
   },
   "ps:401910137:Wendell Carter Jr.:rebounds": {
    "sport": "basketball_nba",
@@ -578,7 +590,8 @@
     7.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 24 of 25 games and all of his last 10. Averages 8.8."
+   "reason": "Reached 6+ in 24 of 25 games and all of his last 10. Averages 8.8.",
+   "result": "P"
   },
   "pl:401875016:Far\u00e8s Ghedjemis:shots": {
    "sport": "soccer_italy_serie_a",
@@ -620,7 +633,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "Over 2.5 shots in 9 of 13 games, 5 of his last 6. Averages 3.5. Take it at 2.5 or lower."
+   "reason": "Over 2.5 shots in 9 of 13 games, 5 of his last 6. Averages 3.5. Take it at 2.5 or lower.",
+   "result": "W"
   },
   "ce2e98943ea5c6540da03670737b9fd1:h2h::New York Knicks:": {
    "id": "ce2e98943ea5c6540da03670737b9fd1:h2h::New York Knicks:",
@@ -649,7 +663,8 @@
     "Out: Jordan Clarkson"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "L"
   },
   "ps:401910142:Walker Kessler:rebounds": {
    "sport": "basketball_nba",
@@ -700,7 +715,8 @@
     9.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 25 of 25 games and all of his last 10. Averages 11.2."
+   "reason": "Reached 6+ in 25 of 25 games and all of his last 10. Averages 11.2.",
+   "result": "W"
   },
   "ps:401875016:Mattia Zaccagni:shots": {
    "sport": "soccer_italy_serie_a",
@@ -741,7 +757,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 12 of 13 games and all of his last 6. Averages 2.5."
+   "reason": "1+ shots in 12 of 13 games and all of his last 6. Averages 2.5.",
+   "result": "W"
   },
   "ps:401910142:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -787,7 +804,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 20 of 20 games and all of his last 10. Averages 25.4."
+   "reason": "Reached 15+ in 20 of 20 games and all of his last 10. Averages 25.4.",
+   "result": "W"
   },
   "pl:401910133:Aday Mara:points": {
    "sport": "basketball_nba",
@@ -837,7 +855,8 @@
    "label": "points",
    "avg": 11.142857142857142,
    "boost": true,
-   "reason": "Cleared 9.5 in 14 of 21 games, 10 of his last 10. Averages 11.1. Take it at 9.5 or lower."
+   "reason": "Cleared 9.5 in 14 of 21 games, 10 of his last 10. Averages 11.1. Take it at 9.5 or lower.",
+   "result": "L"
   },
   "f8d1f260b9ff6b176b16106428da0105:h2h::Boston Celtics:": {
    "id": "f8d1f260b9ff6b176b16106428da0105:h2h::Boston Celtics:",
@@ -867,7 +886,8 @@
    "notes": [
     "If Payton Pritchard (13.7 pts, 28.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "result": "W"
   },
   "d635602acc416b9ef25bd0c0fa032440:h2h::Milwaukee Bucks:": {
    "id": "d635602acc416b9ef25bd0c0fa032440:h2h::Milwaukee Bucks:",
@@ -899,7 +919,8 @@
     "If Tyler Herro (20.9 pts, 31.6 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "kelly_pct": 0.42
+   "kelly_pct": 0.42,
+   "result": "L"
   },
   "pl:401910133:Moussa Diabate:rebounds": {
    "sport": "basketball_nba",
@@ -950,7 +971,8 @@
    "label": "rebounds",
    "avg": 10.636363636363637,
    "boost": true,
-   "reason": "Cleared 8.5 in 16 of 22 games, 9 of his last 10. Averages 10.6. Take it at 8.5 or lower."
+   "reason": "Cleared 8.5 in 16 of 22 games, 9 of his last 10. Averages 10.6. Take it at 8.5 or lower.",
+   "result": "L"
   },
   "pl:401910134:Darius Garland:assists": {
    "sport": "basketball_nba",
@@ -1004,7 +1026,8 @@
    "label": "assists",
    "avg": 6.72,
    "boost": true,
-   "reason": "Cleared 5.5 in 19 of 25 games, 9 of his last 10. Averages 6.7. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 19 of 25 games, 9 of his last 10. Averages 6.7. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "ec59d150632cfc9bad431464a3499e16:h2h::New Orleans Pelicans:": {
    "id": "ec59d150632cfc9bad431464a3499e16:h2h::New Orleans Pelicans:",
@@ -1033,7 +1056,8 @@
     "Out: Bennedict Mathurin, Karlo Matkovic"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "L"
   },
   "ps:401910138:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -1085,7 +1109,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 26 of 26 games and all of his last 10. Averages 5.3."
+   "reason": "Reached 3+ in 26 of 26 games and all of his last 10. Averages 5.3.",
+   "result": "W"
   },
   "pl:401910139:Yaxel Lendeborg:rebounds": {
    "sport": "basketball_nba",
@@ -1140,7 +1165,8 @@
    "label": "rebounds",
    "avg": 7.461538461538462,
    "boost": true,
-   "reason": "Cleared 6.5 in 20 of 26 games, 9 of his last 10. Averages 7.5. Take it at 6.5 or lower. FanDuel's line is 7.5: 16 of 26 games cleared it."
+   "reason": "Cleared 6.5 in 20 of 26 games, 9 of his last 10. Averages 7.5. Take it at 6.5 or lower. FanDuel's line is 7.5: 16 of 26 games cleared it.",
+   "result": "L"
   },
   "43cc55052c7a57745a18e19876ab6a5c:h2h::Orlando Magic:": {
    "id": "43cc55052c7a57745a18e19876ab6a5c:h2h::Orlando Magic:",
@@ -1168,7 +1194,8 @@
     "Out: Noah Penda, Jonathan Isaac, Paolo Banchero, Franz Wagner"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "289f751f39fdc169b7f561f73c13c116:h2h::Houston Rockets:": {
    "id": "289f751f39fdc169b7f561f73c13c116:h2h::Houston Rockets:",
@@ -1196,7 +1223,8 @@
     "Questionable: Steven Adams (GTD)"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "ps:401910133:Shai Gilgeous-Alexander:points": {
    "sport": "basketball_nba",
@@ -1249,7 +1277,8 @@
     32.0
    ],
    "label": "points",
-   "reason": "Reached 20+ in 24 of 25 games and all of his last 10. Averages 31.2."
+   "reason": "Reached 20+ in 24 of 25 games and all of his last 10. Averages 31.2.",
+   "result": "W"
   },
   "pl:401910144:Julian Champagnie:rebounds": {
    "sport": "basketball_nba",
@@ -1307,7 +1336,8 @@
    "label": "rebounds",
    "avg": 4.620689655172414,
    "boost": true,
-   "reason": "Cleared 3.5 in 21 of 29 games, 9 of his last 10. Averages 4.6. Take it at 3.5 or lower."
+   "reason": "Cleared 3.5 in 21 of 29 games, 9 of his last 10. Averages 4.6. Take it at 3.5 or lower.",
+   "result": "W"
   },
   "ps:401910143:Zach LaVine:points": {
    "sport": "basketball_nba",
@@ -1353,7 +1383,8 @@
     28.0
    ],
    "label": "points",
-   "reason": "Reached 10+ in 18 of 18 games and all of his last 10. Averages 19.9."
+   "reason": "Reached 10+ in 18 of 18 games and all of his last 10. Averages 19.9.",
+   "result": "W"
   },
   "ps:401884700:Marco Gr\u00fcll:shots": {
    "sport": "soccer_germany_bundesliga",
@@ -1392,7 +1423,8 @@
     1.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 11 of 11 games and all of his last 6. Averages 2.1."
+   "reason": "1+ shots in 11 of 11 games and all of his last 6. Averages 2.1.",
+   "result": "W"
   }
  },
  "board": [

@@ -70,6 +70,19 @@ Parlay and straight legs are dropped when FanDuel's price is more than 6% below 
 
 The top of the card has the safe, banker and Hail Mary parlays across all sports. Below it, each sport with games (NBA, Soccer, NFL, UFC) gets its own section with every slip type built from that sport alone: safe, banker and Hail Mary parlays, safe and value combo parlays, safest straight bets, value bets, Claude's picks, safe player picks and player leads. Single-sport parlays are tracked as their own rows in the results; combo player legs without a FanDuel price are left out rather than estimated.
 
+### Schedule
+
+Two runs a day, Calgary time:
+
+- **10pm, the night before:** `python3 run.py --group soccer` builds tomorrow's Soccer section.
+- **10am:** `python3 run.py --group main` builds NBA, NFL and UFC, and the all-sports slips (safe, banker, Hail Mary, profit parlay). Soccer legs from the night before that haven't kicked off yet can join those slips, with a note to check FanDuel's current price.
+
+Both runs write to the same date's card; a section or slip already on it never changes. Combo pricing is split between the runs (`combo_price_credits_by_run`: 4 at 10am, 2 at 10pm), so the two together spend no more credits than one run did. `python3 run.py` with no `--group` still does everything at once.
+
+### Profit parlay
+
+`players.profit_parlay`, in the top section: a parlay built to make money over time rather than to hit most often. Every leg is priced by FanDuel above its chance: game legs (moneyline, win or draw, spread, total) at or above the no-vig fair price from the sharp books, at a 45%+ fair chance; player and goals legs at a real FanDuel price at least 5% above their hit rate (capped at 95% for milestones, 80% for leads). One leg per game, likeliest first, 2 to 4 legs, until about +200. It reuses the combo prices and may spend up to `profit_price_credits` (2) more a day. On days with fewer than 2 such legs there's no profit parlay.
+
 ### Which soccer games
 
 A game is tracked when either side is a chosen team (so picks can be on that team or its opponent), set per league in `config.json` (`teams` or `top`):
