@@ -197,7 +197,7 @@ $('kpis').innerHTML=[
  [(k.roi>0?'+':'')+k.roi+'%','Return on stakes'],
  [k.pending,'Bets still open'],
 ].map(([n,l],i)=>`<div class="kpi"><div class="num ${i===1&&k.units<0?'red':''}">${esc(n)}</div><div>${l}</div></div>`).join('');
-const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}</div><div class="px">${esc(p.american)}</div>
+const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}${p.not_bet?' <span class="mut" style="font-size:13px">· not bet, not in units</span>':''}</div><div class="px">${esc(p.american)}</div>
  <div class="meta">${esc(p.league)} · ${esc(p.event)} · ${time(p.commence)}</div>
  ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
