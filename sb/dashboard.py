@@ -203,7 +203,7 @@ const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.re
  ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
  ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')}</div>`;
-const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Near even-money lines that usually land'};
+const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Ranked safest to weakest by hit rate'};
 const parSlip=(t,par,name)=>!par?null:`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(name)}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
   ${(()=>{const n=par.legs.flatMap(i=>T.picks[i].notes||[]).length;return n?`<footer class="check">Check ${n} note${n>1?'s':''} before betting: see each leg.</footer>`:''})()}
@@ -212,7 +212,7 @@ const listSlip=(t,ids,name)=>{
   if(!ids||!ids.length)return null;
   const all=t==='player_safe'?ids.slice(0,4).reduce((a,i)=>a*T.picks[i].hit,1):null;
   return `<div class="slip"><header><div><b>${esc(name)}</b><div style="font-size:14px">${SUB[t]||''}</div></div><div class="num">${ids.length}</div></header>
-  ${ids.map(i=>leg(T.picks[i])).join('')}
+  ${(t==='player_lead'?[...ids].sort((a,b)=>(T.picks[b].hit||0)-(T.picks[a].hit||0)):ids).map((i,n)=>(t==='player_lead'?`<div class="mut" style="font-size:13px;margin-top:10px">#${n+1} · ${pct(T.picks[i].hit)} hit rate</div>`:'')+leg(T.picks[i])).join('')}
   ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
   ${t.startsWith('player_')?`<footer class="mut"><span>From ESPN game logs and team results, no odds credits. Lines without a FanDuel price show the hit rate.</span></footer>`:''}</div>`};
 const grp=k=>k.startsWith('basketball_nba')?'NBA':k.startsWith('soccer')?'Soccer':k.startsWith('americanfootball')?'NFL':k.startsWith('mma')?'UFC':'Other';
