@@ -120,11 +120,12 @@
   "tiers": {
     "banker": {
       "name": "Banker parlay",
-      "min_prob": 0.72,
+      "min_prob": 0.75,
       "min_legs": 2,
       "max_legs": 4,
       "target_odds": 2.0,
-      "floor_prob": 0.66
+      "floor_prob": 0.75,
+      "fun": true
     },
     "safe": {
       "name": "Safe parlay",
@@ -132,15 +133,17 @@
       "min_legs": 2,
       "max_legs": 4,
       "target_odds": 1.5,
-      "floor_prob": 0.7
+      "floor_prob": 0.75,
+      "fun": true
     },
     "hailmary": {
       "name": "Hail Mary",
-      "min_prob": 0.55,
+      "min_prob": 0.75,
       "min_legs": 5,
       "max_legs": 12,
       "target_odds": 15.0,
-      "floor_prob": 0.52
+      "floor_prob": 0.75,
+      "fun": true
     },
     "profit": {
       "name": "Profit parlay",
@@ -194,7 +197,7 @@
     },
     "combo_value": {
       "name": "Value combo parlay",
-      "ml_min_prob": 0.62,
+      "ml_min_prob": 0.75,
       "target_odds": 4.0
     },
     "sport_safe": {

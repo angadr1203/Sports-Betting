@@ -83,6 +83,10 @@ Both runs write to the same date's card; a section or slip already on it never c
 
 A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (marked "not bet"), but left out of the units. Ask Claude to mark one.
 
+### What to bet
+
+The main card is the safe player and goals picks and the profit parlay. The safe, banker and Hail Mary parlays are marked "for fun, small stakes": every leg carries FanDuel's margin, so they lose a little over time. Their moneyline legs need a 75%+ fair chance, and no game appears in all three. Leads need 70%+ this season and 8 of the last 10 (NBA), or 70%+ and 5 of the last 6 (soccer stats); anytime goalscorer 55%+. There's no cap on how many leads qualify beyond the tier's daily maximum. Keep 1 unit at about 2–3% of your bankroll.
+
 ### Profit parlay
 
 `players.profit_parlay`, in the top section: a parlay built to make money over time rather than to hit most often. Every leg is priced by FanDuel above its chance: game legs (moneyline, win or draw, spread, total) at or above the no-vig fair price from the sharp books, at a 45%+ fair chance; player and goals legs at a real FanDuel price at least 5% above their hit rate (capped at 95% for milestones, 80% for leads). One leg per game, likeliest first, 2 to 4 legs, until about +200. It reuses the combo prices and may spend up to `profit_price_credits` (2) more a day. On days with fewer than 2 such legs there's no profit parlay.

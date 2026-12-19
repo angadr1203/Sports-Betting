@@ -128,7 +128,7 @@ def build(start, end, win_prob, cfg):
             line = int(avg) + 0.5
             while line >= 0.75 * avg:
                 season, recent, r5 = _rate(vals, line), _rate(v10, line), _rate(vals[:5], line)
-                if season >= 0.65 and recent >= 0.7 and r5 >= 0.6:
+                if season >= 0.70 and recent >= 0.8 and r5 >= 0.8:  # likely only: 70%+ this season, 8 of last 10
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": f"{name} over {line:g} {label}", "hit": (season + recent) / 2,
                                   "vals": vals, "label": label,
@@ -244,7 +244,7 @@ class Pricer:
         else:
             # A lead: of FanDuel's lines he clears in min_hit of games and 6 of his last 10, the one that
             # pays most for how often he clears it (hit rate capped at 80%, the past overstates it).
-            ok = [o for o in overs if _rate(vals, o["point"]) >= min_hit and _rate(vals[:10], o["point"]) >= 0.6]
+            ok = [o for o in overs if _rate(vals, o["point"]) >= min_hit and _rate(vals[:10], o["point"]) >= 0.8]
             o = max(ok, key=lambda o: min(_rate(vals, o["point"]), 0.8) * o["price"]) if ok else None
         if not o:
             return None
@@ -321,11 +321,11 @@ def combos(cands, safe, leads, cfg, pricer=None):
     cs, cv = t["combo_safe"], t["combo_value"]
     sure_ml = [c for c in mls if c["fair_p"] >= cs["ml_min_prob"]]
     # Value combo: moneylines that add payout (not the -900 locks), best payout for the risk first.
-    good_ml = sorted((c for c in mls if cv["ml_min_prob"] <= c["fair_p"] < cs["ml_min_prob"]),
+    good_ml = sorted((c for c in mls if c["fair_p"] >= cv["ml_min_prob"]),
                      key=efficiency, reverse=True)
     safe_combo = build(cs["name"], sure_ml, 2, safe, "player_safe", 0.95, cs.get("max_players", 4), 0.88,
                        target=cs.get("target_odds"), max_legs=cs.get("max_legs", 5))
-    value_combo = build(cv["name"], good_ml, 1, leads, "player_lead", 0.8, 3, 0.6,
+    value_combo = build(cv["name"], good_ml, 1, leads, "player_lead", 0.8, 3, 0.7,
                         target=cv["target_odds"], max_legs=5)
     return safe_combo, value_combo, repriced
 
@@ -348,7 +348,7 @@ def profit_parlay(cands, safe, leads, cfg, pricer, repriced):
         p = c["fair_p"] - c.get("risk", 0)
         if (c.get("sharp") or c.get("n_books", 0) >= 3) and c["ev"] >= t["min_ev_game"] and p >= t["min_prob"]:
             pool.append((c, c["fair_p"]))
-    for kind, cap, lst, min_hit in (("safe", 0.95, safe, 0.88), ("lead", 0.8, leads, 0.6)):
+    for kind, cap, lst, min_hit in (("safe", 0.95, safe, 0.88), ("lead", 0.8, leads, 0.7)):
         for p in lst:
             q = repriced.get(p["id"]) or (pricer.price(p, kind, min_hit) if pricer else None)
             if not q or not q.get("odds"):
@@ -476,8 +476,8 @@ def build_soccer(start, end, cfg):
             lines = [0.5] if stat in ONE_LINE else [l + 0.5 for l in range(int(avg), -1, -1) if l + 0.5 >= 0.6 * avg]
             for line in lines:
                 season, recent = _rate(vals, line), _rate(v6, line)
-                need = {"goals": 0.5, "goal_or_assist": 0.6}.get(stat, 0.62)
-                if season >= need and recent >= need + 0.05 and not (stat not in ONE_LINE and line < 1):
+                need = {"goals": 0.55, "goal_or_assist": 0.70}.get(stat, 0.70)
+                if season >= need and recent >= need + 0.1 and not (stat not in ONE_LINE and line < 1):
                     desc = {"goals": "Scored", "goal_or_assist": "Scored or assisted"}.get(stat, f"Over {line:g} {label}")
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": {"goals": f"{name} to score", "goal_or_assist": f"{name} to score or assist"}.get(stat, f"{name} over {line:g} {label}"),
@@ -595,7 +595,7 @@ def build_soccer_games(start, end, cfg, cands):
                 # teams to score, at 62%+.
                 sp = [q for q in picks if q["hit"] >= 0.85 and (
                     (q["market"] == "totals" and q["point"] in (1.5, 4.5)) or (q["market"] == "team_totals" and q["point"] == 0.5))]
-                lp = [q for q in picks if q["hit"] >= 0.62 and (
+                lp = [q for q in picks if q["hit"] >= 0.70 and (
                     (q["market"] == "totals" and q["point"] == 2.5) or q["market"] == "btts"
                     or (q["market"] == "team_totals" and q["point"] == 1.5))]
                 if sp:
@@ -666,6 +666,6 @@ def corner_picks(ev, key, s, cfg):
     for line in [x + 0.5 for x in range(6, 13)]:
         rates[line] = (sum(v > line for v in hc) / len(hc) + sum(v > line for v in ac) / len(ac)) / 2
     safe_l = [l for l, r in rates.items() if r >= 0.85]
-    lead_l = [l for l, r in rates.items() if 0.62 <= r < 0.85]
+    lead_l = [l for l, r in rates.items() if 0.70 <= r < 0.85]
     return (pick(max(safe_l), rates[max(safe_l)], "safe") if safe_l else None,
             pick(max(lead_l), rates[max(lead_l)], "lead") if lead_l else None)
