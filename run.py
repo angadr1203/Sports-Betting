@@ -200,6 +200,9 @@ def build_card(group="all", old=None):
     if group != "main" and any(k.startswith("soccer") for k in CFG["sports"]):
         try:
             s_, l_ = players.build_soccer(start, end, CFG)
+            gp = players.Pricer(CFG, CFG.get("goal_price_credits", 4))
+            l_ = [p for p in l_ if not p.get("value_check")] + players.scorer_value(
+                [p for p in l_ if p.get("value_check")], CFG, gp, log)
         except Exception as e:
             s_, l_ = [], []
             log.append(f"Soccer player picks skipped: {e}")

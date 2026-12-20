@@ -787,7 +787,8 @@
     "If Malik Willis (Miami Dolphins, 1,396 passing yards) is ruled out, this gets stronger: still take it.",
     "If Ollie Gordon II (Miami Dolphins, 817 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "W"
   },
   "pl:401910154:Aday Mara:points": {
    "sport": "basketball_nba",
