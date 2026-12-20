@@ -216,5 +216,7 @@
   "combo_price_credits_by_run": {
     "main": 4,
     "soccer": 2
-  }
+  },
+  "daily_base_credits": 22,
+  "max_extra_pricing": 10
 }

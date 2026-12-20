@@ -4,6 +4,7 @@
     python3 run.py --group main    # 10am run: NBA, NFL and UFC for today, plus the all-sports slips
     python3 run.py --group soccer  # 10pm run: tomorrow's soccer section, the night before
     python3 run.py --group main --date 2026-12-20  # a set day's card, e.g. tomorrow's the night before
+    python3 run.py --list 2026-12-20  # every pick with its id, for the news check (no credits)
     python3 run.py --no-odds       # grade and rebuild the dashboard only (spends no API credits)
 """
 import datetime as dt
@@ -223,7 +224,10 @@ def build_card(group="all", old=None):
     budget = CFG.get("combo_price_credits", 6)
     if group != "all":
         budget = CFG.get("combo_price_credits_by_run", {}).get(group, budget)
-    pricer = players.Pricer(CFG, budget)
+    extra = spare_credits(credits, group)
+    if extra:
+        log.append(f"Spare credits this month: up to {extra} more today to price player legs at FanDuel")
+    pricer = players.Pricer(CFG, budget + extra)
     sports, all_repriced = {}, {}
     for label, prefix in SPORT_GROUPS:
         gc = [c for c in cands if c["sport"].startswith(prefix)]
@@ -292,6 +296,60 @@ def build_card(group="all", old=None):
     }
 
 
+def spare_credits(credits, group):
+    """Extra pricing credits for this run: what's left this month after the reserve and a normal day's
+    spend for every remaining day, spread evenly over those days. Never more than max_extra_pricing a
+    day, and the Pricer still stops at the reserve. Assumes the quota resets on the 1st; if it resets
+    later, the reserve guard still keeps the plan from going over."""
+    today = dt.datetime.now(TZ).date()
+    nxt = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    days_left = (nxt - today).days
+    spare = credits - CFG["min_api_credits"] - CFG.get("daily_base_credits", 22) * days_left
+    if spare <= 0:
+        return 0
+    share = {"main": 2 / 3, "soccer": 1 / 3}.get(group, 1)
+    return min(int(spare / days_left * share), CFG.get("max_extra_pricing", 10))
+
+
+def apply_review(day):
+    """News check from the daily session (data/review/<date>.json): drop picks the news turned against.
+    A dropped pick stays on the card, marked, and out of the units; a parlay with a dropped leg too."""
+    f = ROOT / "data" / "review" / f'{day["date"]}.json'
+    if not f.exists():
+        return False
+    changed = False
+    for r in json.loads(f.read_text()):
+        p = day["picks"].get(r.get("id", ""))
+        if not p or r.get("action") != "drop" or p.get("dropped"):
+            continue
+        p["dropped"] = True
+        p["not_bet"] = f'Dropped after news check: {r.get("reason", "")}'.strip()
+        changed = True
+    if changed:
+        dropped = {i for i, p in day["picks"].items() if p.get("dropped")}
+        slips = [day["tiers"]] + list((day.get("sports") or {}).values())
+        for st in slips:
+            for k in ("safe", "banker", "hailmary", "profit", "combo_safe", "combo_value"):
+                par = st.get(k)
+                if par and dropped & set(par["legs"]):
+                    par["dropped"] = "A leg was dropped after the news check: skip this slip or swap that leg."
+    return changed
+
+
+def list_picks(date):
+    """Every pick on a day's card with its id, for the daily news check."""
+    f = DATA / f"{date}.json"
+    day = json.loads(f.read_text())
+    seen = set()
+    for i, p in sorted(day["picks"].items(), key=lambda x: x[1]["commence"]):
+        if i in seen:
+            continue
+        seen.add(i)
+        bits = [i, p["league"], p["event"], p["commence"], p["selection"], str(p.get("american"))]
+        bits += [f"flag: {x}" for x in p.get("flags", [])] + [f"note: {x}" for x in p.get("notes", [])]
+        print(" | ".join(bits))
+
+
 def merge_cards(old, new):
     """Join a run's card into the one already saved for that date. A sport section or slip already
     on the card stays as it was (picks never change once published); new ones are added."""
@@ -341,6 +399,9 @@ def merge_claude(day):
 
 
 def main():
+    if "--list" in sys.argv:
+        list_picks(sys.argv[sys.argv.index("--list") + 1])
+        return
     cache = {}
     days = load_days()
     for day in days:
@@ -356,7 +417,7 @@ def main():
         days = load_days()
         print("\n".join(card["log"]))
     for day in days:
-        if merge_claude(day):
+        if merge_claude(day) | apply_review(day):
             save_day(day)
     dashboard.build(days, CFG, ROOT / "docs" / "index.html")
     print("Dashboard written to docs/index.html")

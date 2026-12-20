@@ -83,6 +83,20 @@ Both runs write to the same date's card; a section or slip already on it never c
 
 A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (marked "not bet"), but left out of the units. Ask Claude to mark one.
 
+### News check
+
+Each scheduled run, after `run.py` builds the card, the Claude session lists every pick (`python3 run.py --list <date>`), searches the news for each one, and writes `data/review/<date>.json`:
+
+```json
+[{"id": "<pick id>", "action": "drop", "reason": "Ruled out (ankle), per the team's injury report"}]
+```
+
+`run.py --no-odds` applies it: a dropped pick is marked "Dropped after news check" and kept out of the units, and so is any parlay with a dropped leg. Picks that pass are left as they are.
+
+### Credits
+
+Combo and profit pricing get extra credits when the month has room: what's left after the 25-credit reserve and a normal day's spend (`daily_base_credits`, 22) for each remaining day, spread evenly, at most `max_extra_pricing` (10) a day.
+
 ### What to bet
 
 The main card is the safe player and goals picks and the profit parlay. The safe, banker and Hail Mary parlays are marked "for fun, small stakes": every leg carries FanDuel's margin, so they lose a little over time. Their moneyline legs need a 75%+ fair chance, and no game appears in all three. Leads need 70%+ this season and 8 of the last 10 (NBA), or 70%+ and 5 of the last 6 (soccer stats); anytime goalscorer 55%+. There's no cap on how many leads qualify beyond the tier's daily maximum. Keep 1 unit at about 2–3% of your bankroll.
