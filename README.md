@@ -83,6 +83,10 @@ Both runs write to the same date's card; a section or slip already on it never c
 
 A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (marked "not bet"), but left out of the units. Ask Claude to mark one.
 
+### Moneyline predictions
+
+The NBA section lists every game's predicted winner: the side with the higher fair chance (no-vig, from the sharp books), labelled strong (75%+), lean (60-75%) or toss-up (under 60%). It's graded and its record shown, but it isn't a bet and isn't in the units. Use the parlays and straights for bets; they have stricter bars.
+
 ### News check
 
 Each scheduled run, after `run.py` builds the card, the Claude session lists every pick (`python3 run.py --list <date>`), searches the news for each one, and writes `data/review/<date>.json`:

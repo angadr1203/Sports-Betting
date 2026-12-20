@@ -286,6 +286,18 @@ def _parlay(cands, t, min_prob):
             "reached_target": odds >= t["target_odds"]}
 
 
+def predictions(cands):
+    """Every game's moneyline prediction: the side with the higher fair chance, by start time.
+    Strong at 75%+, lean at 60-75%, toss-up under 60%. A record only, not a bet: not in the units."""
+    best = {}
+    for c in cands:
+        if c["market"] != "h2h" or c["team"] == "Draw":
+            continue
+        if c["event_id"] not in best or c["fair_p"] > best[c["event_id"]]["fair_p"]:
+            best[c["event_id"]] = c
+    return [c["id"] for c in sorted(best.values(), key=lambda c: c["commence"])]
+
+
 def straights(cands, t):
     picks = [c for c in _best_per_event(cands, t["min_prob"], ("h2h", "spreads", "double_chance")) if c["ev"] >= t["min_ev"]]
     return [c["id"] for c in sorted(picks, key=lambda c: c["fair_p"] - c.get("risk", 0), reverse=True)[:t["max_picks"]]]
