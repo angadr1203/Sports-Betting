@@ -1,0 +1,14 @@
+[
+  {"sport": "basketball_nba", "event": "San Antonio Spurs at New Orleans Pelicans", "home": "New Orleans Pelicans", "away": "San Antonio Spurs", "commence": "2026-12-21T00:00:00Z",
+   "market": "player_points", "player": "Stephon Castle", "team": "Over", "point": 14.5,
+   "selection": "Stephon Castle over 14.5 points", "american": "-213",
+   "reason": "With De'Aaron Fox, Tobias Harris and Keldon Johnson all ruled out (Athlon's Dec 20 Spurs-Pelicans report), Castle runs more of the offense, and he has cleared 14.5 in 9 of his last 10."},
+  {"sport": "basketball_nba", "event": "Oklahoma City Thunder at Atlanta Hawks", "home": "Atlanta Hawks", "away": "Oklahoma City Thunder", "commence": "2026-12-21T00:00:00Z",
+   "market": "player_points", "player": "Shai Gilgeous-Alexander", "team": "Over", "point": 19.5,
+   "selection": "Shai Gilgeous-Alexander over 19.5 points", "american": "-1667",
+   "reason": "Beyond the flagged Holmgren, J. Williams and A. Mitchell, OKC is also without Alex Caruso and Cason Wallace (iHeart's Dec 20 Thunder-Hawks report), so SGA's usage climbs further against a Hawks team missing Jalen Johnson and CJ McCollum; he has 20+ in 25 of 26."},
+  {"sport": "basketball_nba", "event": "San Antonio Spurs at New Orleans Pelicans", "home": "New Orleans Pelicans", "away": "San Antonio Spurs", "commence": "2026-12-21T00:00:00Z",
+   "market": "player_points", "player": "Zion Williamson", "team": "Over", "point": 14.5,
+   "selection": "Zion Williamson over 14.5 points", "american": "-526",
+   "reason": "Bennedict Mathurin is ruled out for New Orleans (Athlon's Dec 20 report), leaving more shots for Zion, who is not on the injury report and has 15+ in 25 of 26 games."}
+]
