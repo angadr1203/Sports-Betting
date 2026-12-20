@@ -219,7 +219,7 @@ const listSlip=(t,ids,name)=>{
   return `<div class="slip"><header><div><b>${esc(name)}</b><div style="font-size:14px">${SUB[t]||''}</div></div><div class="num">${ids.length}</div></header>
   ${t==='predictions'?`<footer class="mut"><span>Prediction record so far: ${D.pred.w}–${D.pred.l}</span></footer>`:''}
   ${t==='predictions'?ids.map(i=>{const p=T.picks[i],c=p.fair_p>=0.75?'Strong':p.fair_p>=0.6?'Lean':'Toss-up';return `<div class="mut" style="font-size:13px;margin-top:10px">${c} · ${pct(p.fair_p)} to win</div>`+leg(p)}).join(''):''}
-  ${t==='predictions'?'':(t==='player_lead'?[...ids].sort((a,b)=>(T.picks[b].hit||0)-(T.picks[a].hit||0)):ids).map((i,n)=>(t==='player_lead'?`<div class="mut" style="font-size:13px;margin-top:10px">#${n+1} · ${pct(T.picks[i].hit)} hit rate</div>`:'')+leg(T.picks[i])).join(''))}
+  ${t==='predictions'?'':((t==='player_lead'?[...ids].sort((a,b)=>(T.picks[b].hit||0)-(T.picks[a].hit||0)):ids).map((i,n)=>(t==='player_lead'?`<div class="mut" style="font-size:13px;margin-top:10px">#${n+1} · ${pct(T.picks[i].hit)} hit rate</div>`:'')+leg(T.picks[i])).join(''))}
   ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
   ${t.startsWith('player_')?`<footer class="mut"><span>From ESPN game logs and team results, no odds credits. Lines without a FanDuel price show the hit rate.</span></footer>`:''}</div>`};
 const grp=k=>k.startsWith('basketball_nba')?'NBA':k.startsWith('soccer')?'Soccer':k.startsWith('americanfootball')?'NFL':k.startsWith('mma')?'UFC':'Other';
