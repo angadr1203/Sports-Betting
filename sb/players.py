@@ -534,6 +534,12 @@ def scorer_value(cands, cfg, pricer, log):
                             f"{1 / q['odds']:.0%}; he scores about {p_hit:.0%} of the time."})
         elif p["season"] >= 0.55 and p["recent"] >= 0.65:
             out.append(p)
+    for q in out:  # how risky: goalscorer bets lose often, even good ones
+        h = min(q["hit"], 0.75)
+        risk = (f"Lower risk for a goalscorer: he scores in about {h:.0%} of games." if h >= 0.6 else
+                f"Medium risk: close to a coin flip, he scores in about {h:.0%} of games." if h >= 0.5 else
+                f"Risky: he scores in under half his games (about {h:.0%}). Small stake only.")
+        q["notes"] = [risk] + [n for n in q.get("notes", []) if not n.startswith(("Lower risk", "Medium risk", "Risky"))]
     out.sort(key=lambda q: -q.get("edge", 0))
     log.append(f"Goalscorers: {len(cands)} checked against FanDuel's price, {len(out[:t.get('soccer_scorer_max', 3)])} kept")
     return out[:t.get("soccer_scorer_max", 3)]
