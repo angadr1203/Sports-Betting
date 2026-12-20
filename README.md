@@ -85,7 +85,7 @@ A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (
 
 ### Goalscorers
 
-Anytime-goalscorer picks are judged on price, not a flat hit rate: a player who scored in 45%+ of his games this season and 3 of his last 6 is priced at FanDuel (up to `goal_price_credits`, 4, a day), and makes the card when his scoring rate (capped at 75%) beats FanDuel's price by 5% or more. Up to 3 a day, best edge first. If he can't be priced, the old bar applies (55%+ and 4 of his last 6). Goal-or-assist has no feed price, so it stays on hit rate: 70%+ this season, 3 of his last 6.
+Anytime-goalscorer picks are judged on price, not a flat hit rate: a player who scored in 45%+ of his games this season and 3 of his last 6 is priced at FanDuel (up to `goal_price_credits`, 4, a day), and makes the card when his scoring rate (capped at 75%) beats FanDuel's price by 5% or more. Up to 3 a day, best edge first. Each carries a risk note: lower risk (scores in 60%+ of games), medium (50-60%) or risky (under 50%, small stake only). If he can't be priced, the old bar applies (55%+ and 4 of his last 6). Goal-or-assist has no feed price, so it stays on hit rate: 70%+ this season, 3 of his last 6.
 
 ### Moneyline predictions
 
