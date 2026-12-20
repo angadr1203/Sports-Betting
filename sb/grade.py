@@ -247,7 +247,7 @@ def bets(day, cfg=None):
         slips += [(f"sport_{tier}", st.get(tier), label + " ") for tier in ("safe", "banker", "hailmary")]
         slips += [(tier, st.get(tier), label + " ") for tier in ("combo_safe", "combo_value")]
     for tier, par, prefix in slips:
-        if not par:
+        if not par or par.get("dropped"):
             continue
         legs = [picks[i] for i in par["legs"]]
         res = [l.get("result") for l in legs]
