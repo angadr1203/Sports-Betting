@@ -245,6 +245,8 @@ def build_card(group="all", old=None):
             "player_safe": [p["id"] for p in gps],
             "player_lead": [p["id"] for p in gpl],
         }
+        if prefix == "basketball_nba":
+            st["predictions"] = model.predictions(gc)
         st["combo_safe"], st["combo_value"], repriced = players.combos(gc, gps, gpl, CFG, pricer)
         all_repriced.update(repriced)
         for q in repriced.values():
@@ -272,6 +274,8 @@ def build_card(group="all", old=None):
     credits = feeds.credits_left if feeds.credits_left is not None else credits
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
     used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
+    for st in sports.values():
+        used |= set(st.get("predictions", []))
     for st in [tiers] + list(sports.values()):
         for k in ("safe", "banker", "hailmary", "profit", "combo_safe", "combo_value"):
             if st.get(k):
