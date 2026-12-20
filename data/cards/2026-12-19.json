@@ -837,7 +837,8 @@
     7.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 26 of 27 games and all of his last 10. Averages 11.0. FanDuel's line is 7.5: 24 of 27 games cleared it."
+   "reason": "Reached 6+ in 26 of 27 games and all of his last 10. Averages 11.0. FanDuel's line is 7.5: 24 of 27 games cleared it.",
+   "result": "W"
   },
   "pl:401910148:Walker Kessler:rebounds": {
    "sport": "basketball_nba",
@@ -890,7 +891,8 @@
    "label": "rebounds",
    "avg": 11.038461538461538,
    "boost": false,
-   "reason": "Cleared 8.5 in 20 of 26 games, 9 of his last 10. Averages 11.0. Take it at 8.5 or lower."
+   "reason": "Cleared 8.5 in 20 of 26 games, 9 of his last 10. Averages 11.0. Take it at 8.5 or lower.",
+   "result": "W"
   },
   "c12d606772a0fb6a8391f1fb99b89f91:h2h::Barcelona:": {
    "id": "c12d606772a0fb6a8391f1fb99b89f91:h2h::Barcelona:",
@@ -918,7 +920,8 @@
    "notes": [
     "Price from last night's 10pm soccer run: check FanDuel's current price."
    ],
-   "risk": 0
+   "risk": 0,
+   "result": "W"
   },
   "pl:401910145:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -974,7 +977,8 @@
    "label": "rebounds",
    "avg": 4.333333333333333,
    "boost": true,
-   "reason": "Cleared 3.5 in 20 of 27 games, 10 of his last 10. Averages 4.3. Take it at 3.5 or lower."
+   "reason": "Cleared 3.5 in 20 of 27 games, 10 of his last 10. Averages 4.3. Take it at 3.5 or lower.",
+   "result": "L"
   },
   "ps:401910148:Luka Doncic:assists": {
    "sport": "basketball_nba",
@@ -1023,7 +1027,8 @@
     7.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 23 of 23 games and all of his last 10. Averages 7.8."
+   "reason": "Reached 4+ in 23 of 23 games and all of his last 10. Averages 7.8.",
+   "result": "P"
   },
   "pl:401910146:Desmond Bane:points": {
    "sport": "basketball_nba",
@@ -1077,7 +1082,8 @@
    "label": "points",
    "avg": 18.64,
    "boost": true,
-   "reason": "Cleared 17.5 in 17 of 25 games, 8 of his last 10. Averages 18.6. Take it at 17.5 or lower."
+   "reason": "Cleared 17.5 in 17 of 25 games, 8 of his last 10. Averages 18.6. Take it at 17.5 or lower.",
+   "result": "W"
   },
   "eda6e3b9d9b1bbf5672382761b9196bf:h2h::Chicago Bulls:": {
    "id": "eda6e3b9d9b1bbf5672382761b9196bf:h2h::Chicago Bulls:",
@@ -1107,7 +1113,8 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "kelly_pct": 0.25
+   "kelly_pct": 0.25,
+   "result": "L"
   },
   "ps:401910145:Ja Morant:points": {
    "sport": "basketball_nba",
@@ -1147,7 +1154,8 @@
     14.0
    ],
    "label": "points",
-   "reason": "Reached 10+ in 12 of 12 games and all of his last 10. Averages 17.8."
+   "reason": "Reached 10+ in 12 of 12 games and all of his last 10. Averages 17.8.",
+   "result": "W"
   },
   "pl:401910145:Deni Avdija:rebounds": {
    "sport": "basketball_nba",
@@ -1201,7 +1209,8 @@
    "label": "rebounds",
    "avg": 7.24,
    "boost": true,
-   "reason": "Cleared 5.5 in 18 of 25 games, 9 of his last 10. Averages 7.2. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 18 of 25 games, 9 of his last 10. Averages 7.2. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "pl:401910147:Josh Giddey:points": {
    "sport": "basketball_nba",
@@ -1255,7 +1264,8 @@
    "label": "points",
    "avg": 10.76,
    "boost": true,
-   "reason": "Cleared 8.5 in 18 of 25 games, 8 of his last 10. Averages 10.8. Take it at 8.5 or lower. FanDuel's line is 4.5: 21 of 25 games cleared it."
+   "reason": "Cleared 8.5 in 18 of 25 games, 8 of his last 10. Averages 10.8. Take it at 8.5 or lower. FanDuel's line is 4.5: 21 of 25 games cleared it.",
+   "result": "L"
   },
   "ps:401910148:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -1302,7 +1312,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 21 of 21 games and all of his last 10. Averages 25.8."
+   "reason": "Reached 15+ in 21 of 21 games and all of his last 10. Averages 25.8.",
+   "result": "W"
   },
   "pl:401910146:Nickeil Alexander-Walker:points": {
    "sport": "basketball_nba",
@@ -1357,7 +1368,8 @@
    "label": "points",
    "avg": 20.73076923076923,
    "boost": true,
-   "reason": "Cleared 16.5 in 20 of 26 games, 8 of his last 10. Averages 20.7. Take it at 16.5 or lower."
+   "reason": "Cleared 16.5 in 20 of 26 games, 8 of his last 10. Averages 20.7. Take it at 16.5 or lower.",
+   "result": "W"
   },
   "171aba127aaad3dcbe32a02fc194eb32:h2h::Seattle Seahawks:": {
    "id": "171aba127aaad3dcbe32a02fc194eb32:h2h::Seattle Seahawks:",
@@ -1388,7 +1400,8 @@
    "notes": [
     "If Zach Charbonnet (493 scrimmage yards) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "result": "W"
   },
   "pl:401910148:Luka Doncic:assists": {
    "sport": "basketball_nba",
@@ -1438,7 +1451,8 @@
    "label": "assists",
    "avg": 7.826086956521739,
    "boost": false,
-   "reason": "Cleared 6.5 in 17 of 23 games, 8 of his last 10. Averages 7.8. Take it at 6.5 or lower. FanDuel's line is 5.5: 19 of 23 games cleared it."
+   "reason": "Cleared 6.5 in 17 of 23 games, 8 of his last 10. Averages 7.8. Take it at 6.5 or lower. FanDuel's line is 5.5: 19 of 23 games cleared it.",
+   "result": "P"
   },
   "ps:401910146:Dyson Daniels:assists": {
    "sport": "basketball_nba",
@@ -1492,7 +1506,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 26 of 26 games and all of his last 10. Averages 5.8."
+   "reason": "Reached 3+ in 26 of 26 games and all of his last 10. Averages 5.8.",
+   "result": "W"
   },
   "ps:401910147:Cooper Flagg:points": {
    "sport": "basketball_nba",
@@ -1545,7 +1560,8 @@
     32.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 23 of 25 games and all of his last 10. Averages 25.8."
+   "reason": "Reached 15+ in 23 of 25 games and all of his last 10. Averages 25.8.",
+   "result": "W"
   },
   "6fd275fee7cbf5509870e05b57267375:h2h::Portland Trail Blazers:": {
    "id": "6fd275fee7cbf5509870e05b57267375:h2h::Portland Trail Blazers:",
@@ -1577,7 +1593,8 @@
     "If Jrue Holiday (13.8 pts, 28 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Brandon Miller (Charlotte Hornets, 19.2 pts, 31.1 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "result": "W"
   },
   "eb144fd68b70fe42e639abfb73c195cd:h2h::Atlanta Hawks:": {
    "id": "eb144fd68b70fe42e639abfb73c195cd:h2h::Atlanta Hawks:",
@@ -1607,7 +1624,8 @@
    "notes": [
     "If Wendell Carter Jr. (Orlando Magic, 12.1 pts, 31.5 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910148:Walker Kessler:points": {
    "sport": "basketball_nba",
@@ -1660,7 +1678,8 @@
    "label": "points",
    "avg": 12.576923076923077,
    "boost": false,
-   "reason": "Cleared 9.5 in 23 of 26 games, 8 of his last 10. Averages 12.6. Take it at 9.5 or lower."
+   "reason": "Cleared 9.5 in 23 of 26 games, 8 of his last 10. Averages 12.6. Take it at 9.5 or lower.",
+   "result": "W"
   },
   "pl:401910147:Cooper Flagg:rebounds": {
    "sport": "basketball_nba",
@@ -1714,7 +1733,8 @@
    "label": "rebounds",
    "avg": 6.84,
    "boost": true,
-   "reason": "Cleared 5.5 in 17 of 25 games, 9 of his last 10. Averages 6.8. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 17 of 25 games, 9 of his last 10. Averages 6.8. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "784568b1df055bf7eb8780c110d5e910:h2h::Buffalo Bills:": {
    "id": "784568b1df055bf7eb8780c110d5e910:h2h::Buffalo Bills:",
@@ -1743,7 +1763,8 @@
     "Out: Keleki Latu"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "8da3d43eeaf0f9bfd42607bad6dd5899:h2h::Denver Nuggets:": {
    "id": "8da3d43eeaf0f9bfd42607bad6dd5899:h2h::Denver Nuggets:",
@@ -1774,7 +1795,8 @@
    "notes": [
     "If Rui Hachimura (14 pts, 29.7 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "L"
   },
   "pl:401910146:Tristan da Silva:points": {
    "sport": "basketball_nba",
@@ -1827,7 +1849,8 @@
    "label": "points",
    "avg": 14.041666666666666,
    "boost": true,
-   "reason": "Cleared 11.5 in 17 of 24 games, 7 of his last 10. Averages 14.0. Take it at 11.5 or lower."
+   "reason": "Cleared 11.5 in 17 of 24 games, 7 of his last 10. Averages 14.0. Take it at 11.5 or lower.",
+   "result": "W"
   },
   "pl:401875044:Adrien Rabiot:goal_or_assist": {
    "sport": "soccer_italy_serie_a",
@@ -1893,7 +1916,8 @@
    "point": 2.5,
    "hit": 0.8529411764705882,
    "selection": "Over 2.5 goals (Real Sociedad at Barcelona)",
-   "reason": "About 85% from both teams' records this season. Barcelona and Real Sociedad games average 4.4 goals (17 and 17 league games)."
+   "reason": "About 85% from both teams' records this season. Barcelona and Real Sociedad games average 4.4 goals (17 and 17 league games).",
+   "result": "W"
   },
   "071f9e0e91b0a046d4ea64ceb0634310:h2h::Manchester City:": {
    "id": "071f9e0e91b0a046d4ea64ceb0634310:h2h::Manchester City:",
@@ -1943,7 +1967,8 @@
    "point": 1.5,
    "hit": 0.9,
    "selection": "Over 1.5 goals (Juventus at AS Roma)",
-   "reason": "About 90% from both teams' records this season. AS Roma and Juventus games average 3.2 goals (15 and 15 league games)."
+   "reason": "About 90% from both teams' records this season. AS Roma and Juventus games average 3.2 goals (15 and 15 league games).",
+   "result": "W"
   },
   "sg:401879201:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2034,7 +2059,8 @@
    "point": 4.5,
    "hit": 0.9666666666666667,
    "selection": "Under 4.5 goals (Tottenham Hotspur at Liverpool)",
-   "reason": "About 97% from both teams' records this season. Liverpool and Tottenham Hotspur games average 2.2 goals (15 and 15 league games)."
+   "reason": "About 97% from both teams' records this season. Liverpool and Tottenham Hotspur games average 2.2 goals (15 and 15 league games).",
+   "result": "W"
   },
   "sc:401879200:lead:9.5": {
    "id": "sc:401879200:lead:9.5",
@@ -2057,7 +2083,8 @@
    "hit": 0.75,
    "avg": 11.5625,
    "selection": "Over 9.5 corners (Tottenham Hotspur at Liverpool)",
-   "reason": "About 75% from both teams' last 8 and 8 league matches. Their matches average 11.6 corners."
+   "reason": "About 75% from both teams' last 8 and 8 league matches. Their matches average 11.6 corners.",
+   "result": "W"
   },
   "pl:401879200:Florian Wirtz:shots": {
    "sport": "soccer_epl",
@@ -2101,7 +2128,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "Over 1.5 shots in 12 of 15 games, 5 of his last 6. Averages 2.4. Take it at 1.5 or lower."
+   "reason": "Over 1.5 shots in 12 of 15 games, 5 of his last 6. Averages 2.4. Take it at 1.5 or lower.",
+   "result": "W"
   },
   "ps:401879203:Igor Thiago:shots": {
    "sport": "soccer_epl",
@@ -2189,7 +2217,8 @@
    "point": 1.5,
    "hit": 0.9117647058823529,
    "selection": "Over 1.5 goals (Real Sociedad at Barcelona)",
-   "reason": "About 91% from both teams' records this season. Barcelona and Real Sociedad games average 4.4 goals (17 and 17 league games)."
+   "reason": "About 91% from both teams' records this season. Barcelona and Real Sociedad games average 4.4 goals (17 and 17 league games).",
+   "result": "W"
   },
   "sc:401879199:safe:8.5": {
    "id": "sc:401879199:safe:8.5",
@@ -2329,7 +2358,8 @@
     5.0
    ],
    "label": "shots",
-   "reason": "Over 2.5 shots in 12 of 14 games, 5 of his last 6. Averages 4.1. Take it at 2.5 or lower."
+   "reason": "Over 2.5 shots in 12 of 14 games, 5 of his last 6. Averages 4.1. Take it at 2.5 or lower.",
+   "result": "L"
   },
   "ps:401879200:Florian Wirtz:shots": {
    "sport": "soccer_epl",
@@ -2372,7 +2402,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 15 of 15 games and all of his last 6. Averages 2.4."
+   "reason": "1+ shots in 15 of 15 games and all of his last 6. Averages 2.4.",
+   "result": "W"
   },
   "sg:401879200:totals:Under:2.5": {
    "sport": "soccer_epl",
@@ -2395,7 +2426,8 @@
    "point": 2.5,
    "hit": 0.6333333333333333,
    "selection": "Under 2.5 goals (Tottenham Hotspur at Liverpool)",
-   "reason": "About 63% from both teams' records this season. Liverpool and Tottenham Hotspur games average 2.2 goals (15 and 15 league games)."
+   "reason": "About 63% from both teams' records this season. Liverpool and Tottenham Hotspur games average 2.2 goals (15 and 15 league games).",
+   "result": "L"
   },
   "ps:401879203:Harvey Barnes:shots": {
    "sport": "soccer_epl",
@@ -2508,7 +2540,8 @@
    ],
    "label": "goal or assist",
    "reason": "Scored or assisted in 12 of 15 games, 5 of his last 6. Averages 1.5.",
-   "not_bet": "Not bet: injured."
+   "not_bet": "Not bet: injured.",
+   "result": "P"
   },
   "sc:401879203:lead:8.5": {
    "id": "sc:401879203:lead:8.5",
@@ -2555,7 +2588,8 @@
    "hit": 0.9375,
    "avg": 11.9375,
    "selection": "Over 6.5 corners (Juventus at AS Roma)",
-   "reason": "About 94% from both teams' last 8 and 8 league matches. Their matches average 11.9 corners."
+   "reason": "About 94% from both teams' last 8 and 8 league matches. Their matches average 11.9 corners.",
+   "result": "W"
   },
   "ps:401874813:Donyell Malen:shots": {
    "sport": "soccer_italy_serie_a",
@@ -2597,7 +2631,8 @@
     5.0
    ],
    "label": "shots",
-   "reason": "2+ shots in 14 of 14 games and all of his last 6. Averages 4.1."
+   "reason": "2+ shots in 14 of 14 games and all of his last 6. Averages 4.1.",
+   "result": "W"
   },
   "sc:401879199:lead:9.5": {
    "id": "sc:401879199:lead:9.5",

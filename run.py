@@ -3,6 +3,7 @@
     python3 run.py                 # full run: every sport, today's card
     python3 run.py --group main    # 10am run: NBA, NFL and UFC for today, plus the all-sports slips
     python3 run.py --group soccer  # 10pm run: tomorrow's soccer section, the night before
+    python3 run.py --group main --date 2026-12-20  # a set day's card, e.g. tomorrow's the night before
     python3 run.py --no-odds       # grade and rebuild the dashboard only (spends no API credits)
 """
 import datetime as dt
@@ -18,6 +19,7 @@ DATA = ROOT / "data" / "cards"
 CLAUDE = ROOT / "data" / "claude"
 CFG = json.loads((ROOT / "config.json").read_text())
 TZ = ZoneInfo(CFG["timezone"])
+DATE = sys.argv[sys.argv.index("--date") + 1] if "--date" in sys.argv else None  # --date YYYY-MM-DD
 
 
 def load_days():
@@ -29,10 +31,14 @@ def save_day(day):
     (DATA / f'{day["date"]}.json').write_text(json.dumps(day, indent=1))
 
 
-def window(group="all"):
+def window(group="all", date=None):
     """The card's date and its games: from now until 6am tomorrow, local time. The soccer run at
     10pm builds tomorrow's card instead: tomorrow's games, midnight to midnight."""
     now = dt.datetime.now(TZ)
+    if date:  # build a set day's card (e.g. tomorrow's, the night before): its games from now on
+        day = dt.date.fromisoformat(date)
+        stop = dt.time(0) if group == "soccer" else dt.time(6)
+        return day, max(now, dt.datetime.combine(day, dt.time(0), TZ)), dt.datetime.combine(day + dt.timedelta(days=1), stop, TZ)
     if group == "soccer":
         day = now.date() + dt.timedelta(days=1)
         return day, dt.datetime.combine(day, dt.time(0), TZ), dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0), TZ)
@@ -76,7 +82,7 @@ SPORT_GROUPS = [("NBA", "basketball_nba"), ("Soccer", "soccer"), ("NFL", "americ
 def build_card(group="all", old=None):
     """group: "all", "main" (every sport but soccer) or "soccer". old: the card already saved for that
     date, whose soccer legs (from the night before) can join the all-sports slips if not started yet."""
-    day, start, end = window(group)
+    day, start, end = window(group, DATE)
     log = []
     credits = feeds.odds_credits()
     log.append(f"Odds API credits left this month: {credits}")
@@ -343,7 +349,7 @@ def main():
     if "--no-odds" not in sys.argv:
         group = sys.argv[sys.argv.index("--group") + 1] if "--group" in sys.argv else "all"
         assert group in ("all", "main", "soccer"), "--group is all, main or soccer"
-        day = window(group)[0].isoformat()
+        day = window(group, DATE)[0].isoformat()
         old = next((d for d in days if d["date"] == day), None)
         card = merge_cards(old, build_card(group, old))
         save_day(card)
