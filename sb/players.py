@@ -45,6 +45,31 @@ def _gamelog(athlete_id):
     return sorted(rows, key=lambda r: r["_date"], reverse=True)
 
 
+RISK_PREFIX = ("Lower risk", "Medium risk", "Risky")
+
+
+def risk_note(season, recent, n_recent, kind):
+    """How risky a goalscorer or team pick is, from this season's rate and recent form together.
+    kind "scorer": lower risk at 60%+ both ways, medium at 50%+. kind "team": lower at 80%+, medium at 65%+.
+    Form 15+ points off the season rate is called out."""
+    lo, mid = (0.60, 0.50) if kind == "scorer" else (0.80, 0.65)
+    m = min(season, recent)
+    label = "Lower risk" if m >= lo else "Medium risk" if m >= mid else "Risky"
+    text = f"{label}: {season:.0%} this season, {recent:.0%} in the last {n_recent}."
+    if recent <= season - 0.15:
+        text += " Form is down."
+    elif recent >= season + 0.15:
+        text += " Form is up."
+    if label == "Risky":
+        text += " Small stake only."
+    return text
+
+
+def add_risk(q, note):
+    q["notes"] = [note] + [x for x in q.get("notes", []) if not x.startswith(RISK_PREFIX)]
+    return q
+
+
 def _rate(vals, line):
     return sum(v > line for v in vals) / len(vals) if vals else 0
 
@@ -534,12 +559,8 @@ def scorer_value(cands, cfg, pricer, log):
                             f"{1 / q['odds']:.0%}; he scores about {p_hit:.0%} of the time."})
         elif p["season"] >= 0.55 and p["recent"] >= 0.65:
             out.append(p)
-    for q in out:  # how risky: goalscorer bets lose often, even good ones
-        h = min(q["hit"], 0.75)
-        risk = (f"Lower risk for a goalscorer: he scores in about {h:.0%} of games." if h >= 0.6 else
-                f"Medium risk: close to a coin flip, he scores in about {h:.0%} of games." if h >= 0.5 else
-                f"Risky: he scores in under half his games (about {h:.0%}). Small stake only.")
-        q["notes"] = [risk] + [n for n in q.get("notes", []) if not n.startswith(("Lower risk", "Medium risk", "Risky"))]
+    for q in out:  # how risky: this season's scoring rate and his last 6 together
+        add_risk(q, risk_note(q.get("season", q["hit"]), q.get("recent", q["hit"]), 6, "scorer"))
     out.sort(key=lambda q: -q.get("edge", 0))
     log.append(f"Goalscorers: {len(cands)} checked against FanDuel's price, {len(out[:t.get('soccer_scorer_max', 3)])} kept")
     return out[:t.get("soccer_scorer_max", 3)]
@@ -593,6 +614,22 @@ def build_soccer_games(start, end, cfg, cands):
                     continue
                 home, away = h["team"]["displayName"], a["team"]["displayName"]
                 rate = lambda rows, f: sum(f(gf, ga) for gf, ga in rows) / len(rows)
+
+                def probs(hr, ar):
+                    """{(market, side, point): chance} from two teams' results."""
+                    tot = lambda line: (rate(hr, lambda f, g: f + g > line) + rate(ar, lambda f, g: f + g > line)) / 2
+                    h_sc = (rate(hr, lambda f, g: f > 0) + rate(ar, lambda f, g: g > 0)) / 2
+                    a_sc = (rate(ar, lambda f, g: f > 0) + rate(hr, lambda f, g: g > 0)) / 2
+                    out = {("totals", "Over", 1.5): tot(1.5), ("totals", "Under", 4.5): 1 - tot(4.5),
+                           ("totals", "Over", 2.5): tot(2.5), ("totals", "Under", 2.5): 1 - tot(2.5),
+                           ("btts", "Yes", None): h_sc * a_sc, ("btts", "No", None): 1 - h_sc * a_sc}
+                    for side, mine, theirs in ((home, hr, ar), (away, ar, hr)):
+                        for k in (1, 2):
+                            out[("team_totals", side, k - 0.5)] = (rate(mine, lambda f, g: f >= k) + rate(theirs, lambda f, g: g >= k)) / 2
+                    return out
+
+                home, away = h["team"]["displayName"], a["team"]["displayName"]
+                recent6 = probs(hr[:6], ar[:6])
                 tot = lambda line: (rate(hr, lambda f, g: f + g > line) + rate(ar, lambda f, g: f + g > line)) / 2
                 h_sc = (rate(hr, lambda f, g: f > 0) + rate(ar, lambda f, g: g > 0)) / 2
                 a_sc = (rate(ar, lambda f, g: f > 0) + rate(hr, lambda f, g: g > 0)) / 2
@@ -627,6 +664,8 @@ def build_soccer_games(start, end, cfg, cands):
                         q.update(odds=fd["odds"], american=fd["american"])
                     else:
                         q["american"] = f"{round(100 * p)}%"
+                    q["recent"] = recent6[(market, side, point)]
+                    add_risk(q, risk_note(p, q["recent"], 6, "team"))
                     picks.append(q)
                 # Safe: Over 1.5 / Under 4.5 at 85%+. Lead: the likeliest of over/under 2.5 and both
                 # teams to score, at 62%+.
@@ -692,13 +731,15 @@ def corner_picks(ev, key, s, cfg):
     home, away = h["team"]["displayName"], a["team"]["displayName"]
     avg = (sum(hc) / len(hc) + sum(ac) / len(ac)) / 2
     def pick(line, prob, tag):
-        return {"id": f"sc:{ev['id']}:{tag}:{line}", "sport": key, "league": s["label"], "event": f"{away} at {home}",
+        recent = (sum(v > line for v in hc[:4]) / len(hc[:4]) + sum(v > line for v in ac[:4]) / len(ac[:4])) / 2
+        return add_risk({"id": f"sc:{ev['id']}:{tag}:{line}", "sport": key, "league": s["label"], "event": f"{away} at {home}",
                 "home": home, "away": away, "commence": ev["date"], "player": None, "book": "fanduel",
                 "odds": None, "american": f"{round(100 * prob)}%", "fair_p": None, "flags": [], "notes": [],
                 "market": "totals_corners", "team": "Over", "point": line, "hit": prob, "avg": avg,
                 "selection": f"Over {line:g} corners ({away} at {home})",
                 "reason": f"About {round(100 * prob)}% from both teams' last {len(hc)} and {len(ac)} league matches. "
-                          f"Their matches average {avg:.1f} corners."}
+                          f"Their matches average {avg:.1f} corners.", "recent": recent},
+                        risk_note(prob, recent, 4, "team").replace("this season", f"last {min(len(hc), len(ac))}"))
     rates = {}
     for line in [x + 0.5 for x in range(6, 13)]:
         rates[line] = (sum(v > line for v in hc) / len(hc) + sum(v > line for v in ac) / len(ac)) / 2
