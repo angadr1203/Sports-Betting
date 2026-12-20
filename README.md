@@ -83,6 +83,10 @@ Both runs write to the same date's card; a section or slip already on it never c
 
 A pick with `"not_bet": "<reason>"` in the card file is still graded and shown (marked "not bet"), but left out of the units. Ask Claude to mark one.
 
+### Goalscorers
+
+Anytime-goalscorer picks are judged on price, not a flat hit rate: a player who scored in 45%+ of his games this season and 3 of his last 6 is priced at FanDuel (up to `goal_price_credits`, 4, a day), and makes the card when his scoring rate (capped at 75%) beats FanDuel's price by 5% or more. Up to 3 a day, best edge first. If he can't be priced, the old bar applies (55%+ and 4 of his last 6). Goal-or-assist has no feed price, so it stays on hit rate: 70%+ this season, 3 of his last 6.
+
 ### Moneyline predictions
 
 The NBA section lists every game's predicted winner: the side with the higher fair chance (no-vig, from the sharp books), labelled strong (75%+), lean (60-75%) or toss-up (under 60%). It's graded and its record shown, but it isn't a bet and isn't in the units. Use the parlays and straights for bets; they have stricter bars.

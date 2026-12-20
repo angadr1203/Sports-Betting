@@ -477,11 +477,18 @@ def build_soccer(start, end, cfg):
             for line in lines:
                 season, recent = _rate(vals, line), _rate(v6, line)
                 need = {"goals": 0.55, "goal_or_assist": 0.70}.get(stat, 0.70)
-                if season >= need and recent >= need + 0.1 and not (stat not in ONE_LINE and line < 1):
+                if stat == "goals":  # judged on FanDuel's price in run.py; 3 of his last 6 is enough
+                    ok = season >= 0.45 and recent >= 0.5
+                elif stat == "goal_or_assist":  # no feed prices it: hit rate only, 3 of last 6 is enough
+                    ok = season >= need and recent >= 0.5
+                else:
+                    ok = season >= need and recent >= need + 0.1
+                if ok and not (stat not in ONE_LINE and line < 1):
                     desc = {"goals": "Scored", "goal_or_assist": "Scored or assisted"}.get(stat, f"Over {line:g} {label}")
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": {"goals": f"{name} to score", "goal_or_assist": f"{name} to score or assist"}.get(stat, f"{name} over {line:g} {label}"),
                                   "hit": (season + recent) / 2, "avg": avg, "boost": False, "vals": vals, "label": label,
+                                  "season": season, "recent": recent, "value_check": stat == "goals",
                                   "american": "any time" if stat in ONE_LINE else f"≤ {line:g}",
                                   "reason": f"{desc} in {sum(v > line for v in vals)} of {len(vals)} games, "
                                             f"{sum(v > line for v in v6)} of his last 6. Averages {avg:.1f}."
@@ -504,8 +511,32 @@ def build_soccer(start, end, cfg):
     t = cfg["tiers"]
     n_safe = t["player_safe"].get("soccer_max_picks", 5)
     n_lead = t["player_lead"].get("soccer_max_picks", 5)
+    # Goalscorer candidates go out separately, to be judged on FanDuel's price (run.py: scorer_value).
+    scorers = sorted((r for r in leads if r.get("value_check")), key=lambda r: -r["hit"])[:t["player_lead"].get("soccer_scorer_candidates", 6)]
     return (pick(safe, n_safe, lambda r: (r["hit"], r["point"] / max(r["avg"], 0.1))),
-            pick(leads, n_lead, lambda r: (r["hit"], r["point"])))
+            pick([r for r in leads if not r.get("value_check")], n_lead, lambda r: (r["hit"], r["point"])) + scorers)
+
+
+def scorer_value(cands, cfg, pricer, log):
+    """Anytime goalscorer picks: a real FanDuel price that beats his scoring rate (capped at 75%) by
+    min_edge. Without a price (no budget, or FanDuel doesn't offer him) the old bar applies: 55%+ this
+    season and 4 of his last 6. At most soccer_scorer_max a day, best edge first."""
+    from .model import american
+    t = cfg["tiers"]["player_lead"]
+    out = []
+    for p in cands:
+        q = pricer.price(p, "lead", 0)
+        if q and q.get("odds"):
+            p_hit = min(p["hit"], 0.75)
+            edge = p_hit * q["odds"] - 1
+            if edge >= t.get("scorer_min_edge", 0.05):
+                out.append({**q, "edge": round(edge, 3), "reason": p["reason"] + f" FanDuel {american(q['odds'])} implies "
+                            f"{1 / q['odds']:.0%}; he scores about {p_hit:.0%} of the time."})
+        elif p["season"] >= 0.55 and p["recent"] >= 0.65:
+            out.append(p)
+    out.sort(key=lambda q: -q.get("edge", 0))
+    log.append(f"Goalscorers: {len(cands)} checked against FanDuel's price, {len(out[:t.get('soccer_scorer_max', 3)])} kept")
+    return out[:t.get("soccer_scorer_max", 3)]
 
 
 def _team_results(path, team_id):
