@@ -2168,7 +2168,8 @@
    "hit": 0.875,
    "avg": 10.375,
    "selection": "Over 6.5 corners (Crystal Palace at Sunderland)",
-   "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 10.4 corners."
+   "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 10.4 corners.",
+   "result": "W"
   },
   "claude:0:Stephon Castle over 14.5 points": {
    "sport": "basketball_nba",
@@ -2226,6 +2227,153 @@
    "odds": 1.1901,
    "flags": [],
    "result": null
+  },
+  "fc1961ecd80ca6764043b43bd20d2888:h2h::Brooklyn Nets:": {
+   "id": "fc1961ecd80ca6764043b43bd20d2888:h2h::Brooklyn Nets:",
+   "event_id": "fc1961ecd80ca6764043b43bd20d2888",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Washington Wizards at Brooklyn Nets",
+   "home": "Brooklyn Nets",
+   "away": "Washington Wizards",
+   "commence": "2026-12-20T20:10:00Z",
+   "market": "h2h",
+   "team": "Brooklyn Nets",
+   "player": null,
+   "point": null,
+   "selection": "Brooklyn Nets",
+   "book": "fanduel",
+   "odds": 1.86,
+   "american": "-116",
+   "fair_p": 0.5082,
+   "fair_american": "-103",
+   "ev": -0.0547,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [
+    "Out: Nolan Traore"
+   ],
+   "notes": [
+    "If Anthony Davis (Washington Wizards, 24.8 pts, 34.6 min a game) is ruled out, this gets stronger: still take it."
+   ],
+   "risk": 0.0
+  },
+  "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:": {
+   "id": "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:",
+   "event_id": "f619028bc3348673fa24593a827e1b4f",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Oklahoma City Thunder at Atlanta Hawks",
+   "home": "Atlanta Hawks",
+   "away": "Oklahoma City Thunder",
+   "commence": "2026-12-21T00:10:00Z",
+   "market": "h2h",
+   "team": "Oklahoma City Thunder",
+   "player": null,
+   "point": null,
+   "selection": "Oklahoma City Thunder",
+   "book": "fanduel",
+   "odds": 1.85,
+   "american": "-118",
+   "fair_p": 0.5159,
+   "fair_american": "-107",
+   "ev": -0.0457,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [
+    "Questionable: Jaylin Williams (GTD)",
+    "Out: Alex Caruso, Ajay Mitchell, Jalen Williams, Thomas Sorber"
+   ],
+   "notes": [],
+   "risk": 0.01
+  },
+  "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:": {
+   "id": "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:",
+   "event_id": "e58faf763286daa4529f08c169a0f70a",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Detroit Pistons at Boston Celtics",
+   "home": "Boston Celtics",
+   "away": "Detroit Pistons",
+   "commence": "2026-12-21T01:10:00Z",
+   "market": "h2h",
+   "team": "Boston Celtics",
+   "player": null,
+   "point": null,
+   "selection": "Boston Celtics",
+   "book": "fanduel",
+   "odds": 1.27,
+   "american": "-370",
+   "fair_p": 0.7561,
+   "fair_american": "-310",
+   "ev": -0.0398,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [
+    "Questionable: Neemias Queta (GTD)"
+   ],
+   "notes": [],
+   "risk": 0.01
+  },
+  "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:": {
+   "id": "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:",
+   "event_id": "b1721a91fff98ad0e9ea93c9efdff72e",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Golden State Warriors at Milwaukee Bucks",
+   "home": "Milwaukee Bucks",
+   "away": "Golden State Warriors",
+   "commence": "2026-12-21T01:10:00Z",
+   "market": "h2h",
+   "team": "Golden State Warriors",
+   "player": null,
+   "point": null,
+   "selection": "Golden State Warriors",
+   "book": "fanduel",
+   "odds": 1.62,
+   "american": "-161",
+   "fair_p": 0.5882,
+   "fair_american": "-143",
+   "ev": -0.0472,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [
+    "Questionable: Gui Santos (GTD), De'Anthony Melton (GTD), Stephen Curry (GTD)",
+    "Out: Draymond Green, Moses Moody, Jimmy Butler III, Kristaps Porzingis"
+   ],
+   "notes": [
+    "If Stephen Curry (28.7 pts, 27.8 min a game) is ruled out, don't take this: find a replacement leg."
+   ],
+   "risk": 0.05
+  },
+  "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:": {
+   "id": "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:",
+   "event_id": "0f149fbe9cee55717a879f879613bbc2",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "event": "Indiana Pacers at Los Angeles Clippers",
+   "home": "Los Angeles Clippers",
+   "away": "Indiana Pacers",
+   "commence": "2026-12-21T03:10:00Z",
+   "market": "h2h",
+   "team": "Indiana Pacers",
+   "player": null,
+   "point": null,
+   "selection": "Indiana Pacers",
+   "book": "fanduel",
+   "odds": 1.5,
+   "american": "-200",
+   "fair_p": 0.6428,
+   "fair_american": "-180",
+   "ev": -0.0358,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [
+    "Questionable: Braden Smith (GTD), Johnny Furphy (GTD)",
+    "Out: Tyrese Haliburton, Quenton Jackson, Ben Sheppard"
+   ],
+   "notes": [],
+   "risk": 0.02
   }
  },
  "board": [
