@@ -128,3 +128,7 @@ Cup games stay excluded. Fewer leagues on a given day means fewer odds credits.
 ### Corners
 
 `players.corner_picks` adds total-corners picks for tracked soccer league games from each team's last 8 league matches (ESPN match stats, free): safe = highest line from 6.5 to 12.5 cleared in 85%+ of their matches, lead = highest at 62%+. Up to `corner_max_picks` (3) of each a day, alongside the goals picks. In the combo parlays they're priced from FanDuel's alternate corner totals. Graded from ESPN's match corners.
+
+## Tiny stakes
+
+Hail Mary parlays and value bets are long shots and went 0–6 through Dec 20. The dashboard labels them "tiny stake or skip". They are still graded and shown in the by-slip table, but kept out of the units total, the units line and the by-sport totals.

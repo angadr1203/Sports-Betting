@@ -6,6 +6,7 @@ from .grade import bets
 TIER_ORDER = ["safe", "banker", "hailmary", "profit", "sport_safe", "sport_banker", "sport_hailmary", "straight", "value",
               "props", "claude", "player_safe", "player_lead", "combo_safe", "combo_value"]
 UNPRICED = ("player_safe", "player_lead", "combo_safe", "combo_value")  # from game logs, no book price: record only
+TINY = ("hailmary", "sport_hailmary", "value")  # long shots, 0-6 to Dec 20: tiny stake or skip, kept out of the units
 
 
 def _summary(all_bets):
@@ -28,10 +29,10 @@ def _curve(rows):
 
 def build(days, cfg, out_path):
     all_bets = [b for d in days for b in bets(d, cfg)]
-    stats = {"all": _summary([b for b in all_bets if b["tier"] not in UNPRICED])}
+    stats = {"all": _summary([b for b in all_bets if b["tier"] not in UNPRICED + TINY])}
     for t in TIER_ORDER:
         stats[t] = _summary([b for b in all_bets if b["tier"] == t])
-    priced = [b for b in all_bets if b["tier"] not in UNPRICED]
+    priced = [b for b in all_bets if b["tier"] not in UNPRICED + TINY]
     sports = sorted({b["sport"] for b in priced if b["sport"] != "Mixed"})
     by_sport = {s: _summary([b for b in priced if b["sport"] == s]) for s in sports}
     curve = _curve(priced)
@@ -166,7 +167,7 @@ ul{padding-left:20px}
   <li><b>Soccer goals picks.</b> For each tracked league game, both teams' league results this season give the chance of over/under goals and both teams to score (for both teams to score: how often each side scores, against how often the other concedes). <i>Safe</i>: over 1.5 or under 4.5 goals at 85%+. <i>Leads</i>: the likeliest of over/under 2.5 and both teams to score, at 62%+. Totals carry FanDuel's price when the card has that line.</li>
   <li><b>Player picks (NBA).</b> Built each morning from every rotation player's ESPN game log, with no odds credits. <i>Safe player picks</i> are "X+" milestones the player reached in at least 92% of games and all of his last 10. <i>Player leads</i> are overs near his average that he cleared in 65%+ of games and 7 of his last 10: take one only if FanDuel's line is at or below the number shown. Questionable players are left out, overs are skipped in likely blowouts, and assists overs are skipped on teams missing two key scorers.</li>
   <li><b>News check.</b> Before each card goes out, Claude searches the news for every pick (injuries, lineups, minutes limits, rotation, line moves) and drops the ones the news turns against. Dropped picks stay on the card, marked, and are kept out of the units.</li>
-  <li><b>What to bet.</b> The main card is the safe player and goals picks and the profit parlay. The safe, banker and Hail Mary parlays lose a little over time by design (each leg carries FanDuel's margin): treat them as small-stakes fun. Moneyline legs need a 75%+ fair chance, and no game is in all three. Keep 1 unit at about 2–3% of your bankroll, and skip slips of 10+ legs.</li>
+  <li><b>What to bet.</b> The main card is the safe player and goals picks and the profit parlay. The safe, banker and Hail Mary parlays lose a little over time by design (each leg carries FanDuel's margin): treat them as small-stakes fun. Hail Mary and value bets are long shots (0–6 through Dec 20): bet a tiny stake or skip them. They are still graded but kept out of the units. Moneyline legs need a 75%+ fair chance, and no game is in all three. Keep 1 unit at about 2–3% of your bankroll, and skip slips of 10+ legs.</li>
   <li><b>Profit parlay.</b> Built to make money over time, not to hit most often: every leg is priced by FanDuel above its chance (game legs at or above the sharp books' fair price; player and goals legs at least 5% above their capped hit rate). Likeliest legs first, one per game, until about +200. Some days there isn't one. Expect it to lose more often than the safe parlay and win more in the long run.</li>
   <li><b>Win or draw.</b> Legs are dropped when FanDuel's price is more than 6% below fair. A soccer moneyline 6-10% below fair (6-12% for Barcelona, Real Madrid and Bayern; 6-8% in Serie A) is replaced by win or draw at FanDuel's price, and the leg says so.</li>
   <li><b>Combo parlays.</b> Two a day mixing NBA moneylines and player picks, one leg per game. Moneylines come from any sport on the card (no draws). The <i>safe combo</i> takes the two surest moneylines (80%+) and the two surest milestones. The <i>value combo</i> aims for about +300: one likely moneyline (62%+), the two best player leads, then more moneylines until the payout is reached. Player legs are priced at FanDuel's real odds, using alternate lines: the safe combo takes the highest milestone the player still reaches in 88%+ of games and 9 of his last 10; the value combo takes the line that pays most for how often he clears it (60%+). This costs up to 6 odds credits a day and never touches the reserve; if credits run short a leg falls back to an estimated price, marked est.</li>
@@ -223,14 +224,14 @@ const listSlip=(t,ids,name)=>{
   ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
   ${t.startsWith('player_')?`<footer class="mut"><span>From ESPN game logs and team results, no odds credits. Lines without a FanDuel price show the hit rate.</span></footer>`:''}</div>`};
 const grp=k=>k.startsWith('basketball_nba')?'NBA':k.startsWith('soccer')?'Soccer':k.startsWith('americanfootball')?'NFL':k.startsWith('mma')?'UFC':'Other';
-const ORDER=[['player_safe','Safe player picks'],['player_lead','Player leads'],['predictions','Moneyline predictions: every game'],['combo_safe','Safe combo parlay'],['combo_value','Value combo parlay'],['straight','Safest straight bets'],['value','Value bets'],['claude',"Claude's picks"],['safe','Safe parlay (for fun, small stakes)'],['banker','Banker parlay (for fun, small stakes)'],['hailmary','Hail Mary (for fun, small stakes)']];
+const ORDER=[['player_safe','Safe player picks'],['player_lead','Player leads'],['predictions','Moneyline predictions: every game'],['combo_safe','Safe combo parlay'],['combo_value','Value combo parlay'],['straight','Safest straight bets'],['value','Value bets (tiny stake or skip, not in units)'],['claude',"Claude's picks"],['safe','Safe parlay (for fun, small stakes)'],['banker','Banker parlay (for fun, small stakes)'],['hailmary','Hail Mary (tiny stake or skip, not in units)']];
 const PARS=['safe','banker','hailmary','combo_safe','combo_value'];
 const slips=[];let bySport='';
 const emptySlip=(name,msg)=>`<div class="slip"><header><b>${esc(name)}</b></header><div class="empty">${msg}</div></div>`;
 if(T){
  if(T.sports){
   const later=T.built&&!T.built.some(b=>b==='main'||b==='all');
-  for(const t of ['profit','safe','banker','hailmary']){if(t==='profit'&&!('profit' in T.tiers))continue;slips.push(parSlip(t,T.tiers[t],D.tier_names[t]+': all sports'+(t==='profit'?'':' (for fun, small stakes)'))||emptySlip(D.tier_names[t]+': all sports',later?'Comes with the 10am run (NBA, NFL, UFC, plus soccer games not yet started).':t==='profit'?'Fewer than 2 legs are priced above their chance today: no bet beats skipping it.':"Not enough games clear this slip's bar today."))}
+  for(const t of ['profit','safe','banker','hailmary']){if(t==='profit'&&!('profit' in T.tiers))continue;slips.push(parSlip(t,T.tiers[t],D.tier_names[t]+': all sports'+(t==='profit'?'':t==='hailmary'?' (tiny stake or skip, not in units)':' (for fun, small stakes)'))||emptySlip(D.tier_names[t]+': all sports',later?'Comes with the 10am run (NBA, NFL, UFC, plus soccer games not yet started).':t==='profit'?'Fewer than 2 legs are priced above their chance today: no bet beats skipping it.':"Not enough games clear this slip's bar today."))}
   for(const [label,st] of Object.entries(T.sports)){
    const out=[],none=[];
    for(const [t,name] of ORDER){
@@ -255,7 +256,7 @@ if(T){
 $('slips').innerHTML=slips.join('')||'<p class="mut">No card yet.</p>';
 $('bysport-card').innerHTML=bySport;
 const tiers=['safe','banker','hailmary','profit','sport_safe','sport_banker','sport_hailmary','straight','value','props','claude','player_safe','player_lead','combo_safe','combo_value'];
-$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${/^(player|combo)_/.test(t)?' est.':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
+$('bytier').innerHTML='<tr><th>Slip</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th></tr>'+tiers.map(t=>{const s=S[t];return `<tr><td>${esc(D.tier_names[t])}</td><td class="r">${s.w}–${s.l}</td><td class="r ${s.units<0?'red':''}">${u(s.units)}${/^(player|combo)_/.test(t)?' est.':''}${/hailmary|^value$/.test(t)?' · tiny stake, not in units':''}</td><td class="r">${s.roi}%</td></tr>`}).join('');
 const sp=Object.entries(D.by_sport), mx=Math.max(1,...sp.map(([,s])=>Math.abs(s.units)));
 $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${esc(n)}</b><span>${s.w}–${s.l} · <span class="${s.units<0?'red':''}">${u(s.units)}</span></span></div><div class="bar"><i class="${s.units<0?'neg':''}" style="left:${s.units<0?50-50*Math.abs(s.units)/mx:50}%;width:${50*Math.abs(s.units)/mx}%"></i></div></div>`).join(''):'<p class="mut">Results appear here once the first bets settle.</p>';
 $('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds))+(b.est?' est.':''):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
