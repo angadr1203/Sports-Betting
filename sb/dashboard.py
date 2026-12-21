@@ -1,5 +1,7 @@
 """Builds docs/index.html: today's card, results tracking and stats, as one self-contained page."""
+import datetime as dt
 import json
+from zoneinfo import ZoneInfo
 
 from .grade import bets
 
@@ -27,6 +29,16 @@ def _curve(rows):
     return out
 
 
+def _today(days):
+    """Today's Calgary card; before it exists, the latest earlier one. A card built the night before for
+    tomorrow shows from midnight."""
+    if not days:
+        return None
+    now = dt.datetime.now(ZoneInfo("America/Edmonton")).date().isoformat()
+    past = [d for d in days if d["date"] <= now]
+    return past[-1] if past else days[0]
+
+
 def build(days, cfg, out_path):
     all_bets = [b for d in days for b in bets(d, cfg)]
     stats = {"all": _summary([b for b in all_bets if b["tier"] not in UNPRICED + TINY])}
@@ -40,7 +52,7 @@ def build(days, cfg, out_path):
              for i in st.get("predictions", [])]
     data = {
         "pred": {"w": preds.count("W"), "l": preds.count("L")},
-        "today": days[-1] if days else None,
+        "today": _today(days),
         "stats": stats, "by_sport": by_sport, "curve": curve,
         "recent": sorted(all_bets, key=lambda b: b["date"], reverse=True)[:60],
         "tier_names": {k: v["name"] for k, v in cfg["tiers"].items()},
