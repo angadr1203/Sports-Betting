@@ -1,0 +1,14 @@
+[
+  {"sport": "basketball_nba", "event": "Portland Trail Blazers at Brooklyn Nets", "home": "Brooklyn Nets", "away": "Portland Trail Blazers", "commence": "2026-12-22T00:30:00Z",
+   "market": "player_points", "player": "Deni Avdija", "team": "Over", "point": 19.5,
+   "selection": "Deni Avdija over 19.5 points", "american": "-370",
+   "reason": "With Damian Lillard (calf, fitness-to-play review) and Shaedon Sharpe (torn meniscus) out and Jrue Holiday questionable with shoulder soreness (ESPN injury feed, Dec 21), Avdija carries Portland's scoring against a Nets team on the second night of a back-to-back; he has 20+ in 22 of 26."},
+  {"sport": "basketball_nba", "event": "New York Knicks at Cleveland Cavaliers", "home": "Cleveland Cavaliers", "away": "New York Knicks", "commence": "2026-12-22T00:00:00Z",
+   "market": "player_rebounds", "player": "Karl-Anthony Towns", "team": "Over", "point": 9.5,
+   "selection": "Karl-Anthony Towns over 9.5 rebounds", "american": "-667",
+   "reason": "Jalen Brunson is out with wrist soreness (Stefan Bondy, NY Post, via ESPN), so Towns plays heavy minutes as the Knicks' focal point, and he has 10+ boards in all 26 games this season."},
+  {"sport": "basketball_nba", "event": "Philadelphia 76ers at Charlotte Hornets", "home": "Charlotte Hornets", "away": "Philadelphia 76ers", "commence": "2026-12-22T00:00:00Z",
+   "market": "player_points", "player": "LeBron James", "team": "Over", "point": 9.5,
+   "selection": "LeBron James over 9.5 points", "american": "-1111",
+   "reason": "Joel Embiid is out a week with an ankle sprain/bone bruise (Kris Rhim, ESPN), LeBron is off the injury report, and Philadelphia didn't play Sunday, so the back-to-back rest risk that kept him out in October doesn't apply."}
+]
