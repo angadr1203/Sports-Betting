@@ -601,7 +601,8 @@
    "label": "assists",
    "avg": 6.730769230769231,
    "boost": true,
-   "reason": "Cleared 5.5 in 20 of 26 games, 9 of his last 10. Averages 6.7. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 20 of 26 games, 9 of his last 10. Averages 6.7. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "ps:401910156:Jayson Tatum:rebounds": {
    "sport": "basketball_nba",
@@ -653,7 +654,8 @@
     4.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 26 of 26 games and all of his last 10. Averages 7.5."
+   "reason": "Reached 4+ in 26 of 26 games and all of his last 10. Averages 7.5.",
+   "result": "W"
   },
   "pl:401910150:RJ Barrett:points": {
    "sport": "basketball_nba",
@@ -700,7 +702,8 @@
    "label": "points",
    "avg": 20.055555555555557,
    "boost": true,
-   "reason": "Cleared 15.5 in 15 of 18 games, 8 of his last 10. Averages 20.1. Take it at 15.5 or lower."
+   "reason": "Cleared 15.5 in 15 of 18 games, 8 of his last 10. Averages 20.1. Take it at 15.5 or lower.",
+   "result": "W"
   },
   "pl:401910156:Ausar Thompson:points": {
    "sport": "basketball_nba",
@@ -755,7 +758,8 @@
    "label": "points",
    "avg": 11.423076923076923,
    "boost": true,
-   "reason": "Cleared 9.5 in 20 of 26 games, 9 of his last 10. Averages 11.4. Take it at 9.5 or lower."
+   "reason": "Cleared 9.5 in 20 of 26 games, 9 of his last 10. Averages 11.4. Take it at 9.5 or lower.",
+   "result": "W"
   },
   "99719df35bc2efdcc72096f865ed8841:h2h::Green Bay Packers:": {
    "id": "99719df35bc2efdcc72096f865ed8841:h2h::Green Bay Packers:",
@@ -839,7 +843,8 @@
    "label": "points",
    "avg": 10.909090909090908,
    "boost": true,
-   "reason": "Cleared 8.5 in 16 of 22 games, 9 of his last 10. Averages 10.9. Take it at 8.5 or lower. FanDuel's line is 4.5: 20 of 22 games cleared it."
+   "reason": "Cleared 8.5 in 16 of 22 games, 9 of his last 10. Averages 10.9. Take it at 8.5 or lower. FanDuel's line is 4.5: 20 of 22 games cleared it.",
+   "result": "W"
   },
   "f39ad3b2d7ee539f8c661ce41b931a29:h2h::Real Madrid:": {
    "id": "f39ad3b2d7ee539f8c661ce41b931a29:h2h::Real Madrid:",
@@ -867,7 +872,8 @@
    "notes": [
     "Price from last night's 10pm soccer run: check FanDuel's current price."
    ],
-   "risk": 0
+   "risk": 0,
+   "result": "W"
   },
   "e58faf763286daa4529f08c169a0f70a:h2h::Detroit Pistons:": {
    "id": "e58faf763286daa4529f08c169a0f70a:h2h::Detroit Pistons:",
@@ -897,7 +903,8 @@
    ],
    "notes": [],
    "risk": 0.03,
-   "kelly_pct": 0.26
+   "kelly_pct": 0.26,
+   "result": "L"
   },
   "ps:401910155:Zion Williamson:points": {
    "sport": "basketball_nba",
@@ -949,7 +956,8 @@
     22.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 23.2."
+   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 23.2.",
+   "result": "W"
   },
   "ps:401910154:Shai Gilgeous-Alexander:points": {
    "sport": "basketball_nba",
@@ -1003,7 +1011,8 @@
     32.0
    ],
    "label": "points",
-   "reason": "Reached 20+ in 25 of 26 games and all of his last 10. Averages 30.7."
+   "reason": "Reached 20+ in 25 of 26 games and all of his last 10. Averages 30.7.",
+   "result": "W"
   },
   "63710a92da97008a76f8505525594146:h2h::Cleveland Cavaliers:": {
    "id": "63710a92da97008a76f8505525594146:h2h::Cleveland Cavaliers:",
@@ -1031,7 +1040,8 @@
     "Out: Nae'Qwan Tomlin"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "b6dbc24afd9de9febdc6ca54794f18b1:h2h::Houston Rockets:": {
    "id": "b6dbc24afd9de9febdc6ca54794f18b1:h2h::Houston Rockets:",
@@ -1059,7 +1069,8 @@
     "Out: Steven Adams"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "ps:401910153:Darius Acuff Jr.:assists": {
    "sport": "basketball_nba",
@@ -1113,7 +1124,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 7.0."
+   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 7.0.",
+   "result": "W"
   },
   "7368856be3f6d4491e4926d982f05ff8:h2h::San Antonio Spurs:": {
    "id": "7368856be3f6d4491e4926d982f05ff8:h2h::San Antonio Spurs:",
@@ -1141,7 +1153,8 @@
     "Out: Tobias Harris, Jayden Quaintance, De'Aaron Fox, Keldon Johnson"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910152:Donovan Mitchell:points": {
    "sport": "basketball_nba",
@@ -1195,7 +1208,8 @@
    "label": "points",
    "avg": 25.25925925925926,
    "boost": false,
-   "reason": "Cleared 19.5 in 22 of 27 games, 9 of his last 10. Averages 25.3. Take it at 19.5 or lower."
+   "reason": "Cleared 19.5 in 22 of 27 games, 9 of his last 10. Averages 25.3. Take it at 19.5 or lower.",
+   "result": "W"
   },
   "ps:401910158:Darius Garland:assists": {
    "sport": "basketball_nba",
@@ -1249,7 +1263,8 @@
     4.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 6.7."
+   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 6.7.",
+   "result": "W"
   },
   "pl:401910155:Victor Wembanyama:points": {
    "sport": "basketball_nba",
@@ -1306,7 +1321,8 @@
    "label": "points",
    "avg": 31.964285714285715,
    "boost": true,
-   "reason": "Cleared 25.5 in 21 of 28 games, 9 of his last 10. Averages 32.0. Take it at 25.5 or lower."
+   "reason": "Cleared 25.5 in 21 of 28 games, 9 of his last 10. Averages 32.0. Take it at 25.5 or lower.",
+   "result": "W"
   },
   "ps:401910152:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -1359,7 +1375,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 27 of 27 games and all of his last 10. Averages 5.2."
+   "reason": "Reached 3+ in 27 of 27 games and all of his last 10. Averages 5.2.",
+   "result": "W"
   },
   "pl:401910155:Stephon Castle:points": {
    "sport": "basketball_nba",
@@ -1417,7 +1434,8 @@
    "label": "points",
    "avg": 17.689655172413794,
    "boost": true,
-   "reason": "Cleared 14.5 in 22 of 29 games, 9 of his last 10. Averages 17.7. Take it at 14.5 or lower."
+   "reason": "Cleared 14.5 in 22 of 29 games, 9 of his last 10. Averages 17.7. Take it at 14.5 or lower.",
+   "result": "W"
   },
   "ps:401910154:Dyson Daniels:assists": {
    "sport": "basketball_nba",
@@ -1472,7 +1490,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 27 of 27 games and all of his last 10. Averages 5.9."
+   "reason": "Reached 3+ in 27 of 27 games and all of his last 10. Averages 5.9.",
+   "result": "W"
   },
   "pl:401910153:Giannis Antetokounmpo:points": {
    "sport": "basketball_nba",
@@ -1524,7 +1543,8 @@
    "label": "points",
    "avg": 27.32,
    "boost": false,
-   "reason": "Cleared 20.5 in 21 of 25 games, 9 of his last 10. Averages 27.3. Take it at 20.5 or lower."
+   "reason": "Cleared 20.5 in 21 of 25 games, 9 of his last 10. Averages 27.3. Take it at 20.5 or lower.",
+   "result": "W"
   },
   "4d243c3c96b31d13fc381239e6cec042:h2h::Miami Heat:": {
    "id": "4d243c3c96b31d13fc381239e6cec042:h2h::Miami Heat:",
@@ -1554,7 +1574,8 @@
    "notes": [
     "If Davion Mitchell (15.7 pts, 35.4 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "result": "W"
   },
   "ps:401910152:James Harden:assists": {
    "sport": "basketball_nba",
@@ -1606,7 +1627,8 @@
     5.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 6.5."
+   "reason": "Reached 4+ in 25 of 26 games and all of his last 10. Averages 6.5.",
+   "result": "W"
   },
   "9f507007b9c0a7082c1471a5fa841336:h2h::Denver Broncos:": {
    "id": "9f507007b9c0a7082c1471a5fa841336:h2h::Denver Broncos:",
@@ -1634,7 +1656,8 @@
     "Out: Jonathon Cooper"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "63710a92da97008a76f8505525594146:totals::Over:238.5": {
    "id": "63710a92da97008a76f8505525594146:totals::Over:238.5",
@@ -1660,7 +1683,8 @@
    "n_books": 1,
    "flags": [],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "f8ac339a665eda5683d45e0493363148:h2h::Memphis Grizzlies:": {
    "id": "f8ac339a665eda5683d45e0493363148:h2h::Memphis Grizzlies:",
@@ -1694,7 +1718,8 @@
    ],
    "risk": 0.04,
    "dropped": true,
-   "not_bet": "Dropped after news check: Cameron Boozer (right medial ankle sprain) is listed doubtful for Sunday along with five Grizzlies ruled out, per Athlon Sports' Suns vs. Grizzlies injury report for Dec 20, and the card says not to take this leg without Boozer."
+   "not_bet": "Dropped after news check: Cameron Boozer (right medial ankle sprain) is listed doubtful for Sunday along with five Grizzlies ruled out, per Athlon Sports' Suns vs. Grizzlies injury report for Dec 20, and the card says not to take this leg without Boozer.",
+   "result": "L"
   },
   "ps:401879198:Kiernan Dewsbury-Hall:shots": {
    "sport": "soccer_epl",
@@ -1850,7 +1875,8 @@
     1.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 15 of 16 games and all of his last 6. Averages 2.1."
+   "reason": "1+ shots in 15 of 16 games and all of his last 6. Averages 2.1.",
+   "result": "W"
   },
   "sg:401879204:team_totals:Arsenal:0.5": {
    "sport": "soccer_epl",
@@ -1919,7 +1945,8 @@
     10.0
    ],
    "label": "shots",
-   "reason": "3+ shots in 16 of 17 games and all of his last 6. Averages 4.9."
+   "reason": "3+ shots in 16 of 17 games and all of his last 6. Averages 4.9.",
+   "result": "W"
   },
   "sc:401882763:lead:9.5": {
    "id": "sc:401882763:lead:9.5",
@@ -1942,7 +1969,8 @@
    "hit": 0.8125,
    "avg": 11.3125,
    "selection": "Over 9.5 corners (Real Madrid at Deportivo)",
-   "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 11.3 corners."
+   "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 11.3 corners.",
+   "result": "W"
   },
   "sg:401882763:team_totals:Real Madrid:0.5": {
    "sport": "soccer_spain_la_liga",
@@ -1965,7 +1993,8 @@
    "point": 0.5,
    "hit": 0.9393382352941176,
    "selection": "Real Madrid to score 1+",
-   "reason": "About 94% from both teams' records this season. Deportivo and Real Madrid games average 3.1 goals (16 and 17 league games)."
+   "reason": "About 94% from both teams' records this season. Deportivo and Real Madrid games average 3.1 goals (16 and 17 league games).",
+   "result": "W"
   },
   "ps:401879198:Liam Delap:shots": {
    "sport": "soccer_epl",
@@ -2030,7 +2059,8 @@
    "hit": 0.875,
    "avg": 11.3125,
    "selection": "Over 7.5 corners (Real Madrid at Deportivo)",
-   "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 11.3 corners."
+   "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 11.3 corners.",
+   "result": "W"
   },
   "sc:401879204:safe:6.5": {
    "id": "sc:401879204:safe:6.5",
@@ -2189,7 +2219,7 @@
    "league": "NBA",
    "odds": 1.4695,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:1:Shai Gilgeous-Alexander over 19.5 points": {
    "sport": "basketball_nba",
@@ -2208,7 +2238,7 @@
    "league": "NBA",
    "odds": 1.06,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:2:Zion Williamson over 14.5 points": {
    "sport": "basketball_nba",
@@ -2227,7 +2257,7 @@
    "league": "NBA",
    "odds": 1.1901,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "fc1961ecd80ca6764043b43bd20d2888:h2h::Brooklyn Nets:": {
    "id": "fc1961ecd80ca6764043b43bd20d2888:h2h::Brooklyn Nets:",
@@ -2257,7 +2287,8 @@
    "notes": [
     "If Anthony Davis (Washington Wizards, 24.8 pts, 34.6 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:": {
    "id": "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:",
@@ -2286,7 +2317,8 @@
     "Out: Alex Caruso, Ajay Mitchell, Jalen Williams, Thomas Sorber"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:": {
    "id": "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:",
@@ -2314,7 +2346,8 @@
     "Questionable: Neemias Queta (GTD)"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:": {
    "id": "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:",
@@ -2345,7 +2378,8 @@
    "notes": [
     "If Stephen Curry (28.7 pts, 27.8 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:": {
    "id": "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:",
@@ -2374,7 +2408,8 @@
     "Out: Tyrese Haliburton, Quenton Jackson, Ben Sheppard"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   }
  },
  "board": [
