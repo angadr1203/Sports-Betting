@@ -1384,7 +1384,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "2+ shots in 13 of 15 games and all of his last 6. Averages 2.5."
+   "reason": "2+ shots in 13 of 15 games and all of his last 6. Averages 2.5.",
+   "result": "W"
   },
   "sg:401879202:totals:Over:2.5": {
    "sport": "soccer_epl",
@@ -1410,7 +1411,8 @@
    "hit": 0.7,
    "selection": "Over 2.5 goals (Aston Villa at Chelsea)",
    "reason": "About 70% from both teams' records this season. Chelsea and Aston Villa games average 3.6 goals (15 and 15 league games).",
-   "recent": 0.8333333333333334
+   "recent": 0.8333333333333334,
+   "result": "L"
   },
   "ps:401879202:Johan Manzambi:shots": {
    "sport": "soccer_epl",
@@ -1450,7 +1452,8 @@
     0.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 11 of 12 games and all of his last 6. Averages 2.8."
+   "reason": "1+ shots in 11 of 12 games and all of his last 6. Averages 2.8.",
+   "result": "W"
   },
   "sc:401879202:lead:8.5": {
    "id": "sc:401879202:lead:8.5",
@@ -1476,7 +1479,8 @@
    "avg": 10.5625,
    "selection": "Over 8.5 corners (Aston Villa at Chelsea)",
    "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 10.6 corners.",
-   "recent": 0.875
+   "recent": 0.875,
+   "result": "L"
   },
   "claude:0:Deni Avdija over 19.5 points": {
    "sport": "basketball_nba",
