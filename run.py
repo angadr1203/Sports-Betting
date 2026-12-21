@@ -61,7 +61,9 @@ def three_parlays(cands, t):
         for leg in (par or {}).get("legs", []):
             ev = leg.split(":")[0]
             used[ev] = used.get(ev, 0) + 1
-    rest = [c for c in cands if used.get(c["event_id"], 0) < 2]
+    # Soccer stat legs carried from last night's card (ids "sc:..."/"ps:...") have no event_id;
+    # they never join these slips, so key them by their id prefix.
+    rest = [c for c in cands if used.get(c.get("event_id") or c["id"].split(":")[0], 0) < 2]
     return safe, banker, model.parlay(rest, t["hailmary"])
 
 
