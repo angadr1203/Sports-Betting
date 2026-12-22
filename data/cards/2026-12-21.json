@@ -306,7 +306,8 @@
    "notes": [
     "If Jrue Holiday (13.6 pts, 28.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "L"
   },
   "pl:401910159:LeBron James:points": {
    "sport": "basketball_nba",
@@ -357,7 +358,8 @@
    "label": "points",
    "avg": 17.681818181818183,
    "boost": true,
-   "reason": "Cleared 13.5 in 17 of 22 games, 9 of his last 10. Averages 17.7. Take it at 13.5 or lower. FanDuel's line is 9.5: 21 of 22 games cleared it."
+   "reason": "Cleared 13.5 in 17 of 22 games, 9 of his last 10. Averages 17.7. Take it at 13.5 or lower. FanDuel's line is 9.5: 21 of 22 games cleared it.",
+   "result": "W"
   },
   "ed4c5282f50add2243a234ceedcd6f90:h2h::San Antonio Spurs:": {
    "id": "ed4c5282f50add2243a234ceedcd6f90:h2h::San Antonio Spurs:",
@@ -388,7 +390,8 @@
     "If Tyler Herro (Milwaukee Bucks, 20.9 pts, 31.6 min a game) is ruled out, this gets stronger: still take it.",
     "If Jaime Jaquez Jr. (Milwaukee Bucks, 14.8 pts, 27.7 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401910167:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -546,7 +549,8 @@
    "label": "points",
    "avg": 24.74074074074074,
    "boost": false,
-   "reason": "Cleared 19.5 in 21 of 27 games, 9 of his last 10. Averages 24.7. Take it at 19.5 or lower."
+   "reason": "Cleared 19.5 in 21 of 27 games, 9 of his last 10. Averages 24.7. Take it at 19.5 or lower.",
+   "result": "L"
   },
   "pl:401910162:Deni Avdija:points": {
    "sport": "basketball_nba",
@@ -601,7 +605,8 @@
    "label": "points",
    "avg": 23.692307692307693,
    "boost": true,
-   "reason": "Cleared 19.5 in 22 of 26 games, 8 of his last 10. Averages 23.7. Take it at 19.5 or lower."
+   "reason": "Cleared 19.5 in 22 of 26 games, 8 of his last 10. Averages 23.7. Take it at 19.5 or lower.",
+   "result": "L"
   },
   "1e66036661055475504803371bc82ec3:h2h::Miami Heat:": {
    "id": "1e66036661055475504803371bc82ec3:h2h::Miami Heat:",
@@ -629,7 +634,8 @@
     "Questionable: Andrew Wiggins (GTD)"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "ps:401910165:Zion Williamson:points": {
    "sport": "basketball_nba",
@@ -682,7 +688,8 @@
     22.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 26 of 27 games and all of his last 10. Averages 23.0."
+   "reason": "Reached 15+ in 26 of 27 games and all of his last 10. Averages 23.0.",
+   "result": "L"
   },
   "5a32e711737a0a8e2e2e1882a3d375b9:h2h::Memphis Grizzlies:": {
    "id": "5a32e711737a0a8e2e2e1882a3d375b9:h2h::Memphis Grizzlies:",
@@ -715,7 +722,8 @@
    ],
    "risk": 0.05,
    "dropped": true,
-   "not_bet": "Dropped after news check: Cameron Boozer (ankle) is listed out for tonight at New Orleans (FS Roundup Dec 21 10am ET update, HoopsNightly; ESPN injury feed status Out), which the pick's own note says rules this leg out, and Memphis is on the second night of a back-to-back."
+   "not_bet": "Dropped after news check: Cameron Boozer (ankle) is listed out for tonight at New Orleans (FS Roundup Dec 21 10am ET update, HoopsNightly; ESPN injury feed status Out), which the pick's own note says rules this leg out, and Memphis is on the second night of a back-to-back.",
+   "result": "W"
   },
   "b2759105c27a25289ea1938f290c50fd:h2h::Kansas City Chiefs:": {
    "id": "b2759105c27a25289ea1938f290c50fd:h2h::Kansas City Chiefs:",
@@ -776,7 +784,8 @@
    "notes": [
     "If Dillon Brooks (Phoenix Suns, 17.3 pts, 29.1 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "L"
   },
   "ps:401910162:Ja Morant:points": {
    "sport": "basketball_nba",
@@ -817,7 +826,8 @@
     14.0
    ],
    "label": "points",
-   "reason": "Reached 10+ in 13 of 13 games and all of his last 10. Averages 18.8."
+   "reason": "Reached 10+ in 13 of 13 games and all of his last 10. Averages 18.8.",
+   "result": "W"
   },
   "ps:401910160:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -871,7 +881,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 28 of 28 games and all of his last 10. Averages 5.1."
+   "reason": "Reached 3+ in 28 of 28 games and all of his last 10. Averages 5.1.",
+   "result": "W"
   },
   "dd9fa39a6ba8816678764ec93ef67b8b:h2h::Philadelphia 76ers:": {
    "id": "dd9fa39a6ba8816678764ec93ef67b8b:h2h::Philadelphia 76ers:",
@@ -900,7 +911,8 @@
     "Out: Joel Embiid, Ariel Hukporti"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "L"
   },
   "f8ea204f50d5bb3fef7bea4eed6acd37:h2h::Cleveland Cavaliers:": {
    "id": "f8ea204f50d5bb3fef7bea4eed6acd37:h2h::Cleveland Cavaliers:",
@@ -928,7 +940,8 @@
     "Out: Nae'Qwan Tomlin"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910162:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -985,7 +998,8 @@
    "label": "rebounds",
    "avg": 4.285714285714286,
    "boost": true,
-   "reason": "Cleared 3.5 in 20 of 28 games, 9 of his last 10. Averages 4.3. Take it at 3.5 or lower."
+   "reason": "Cleared 3.5 in 20 of 28 games, 9 of his last 10. Averages 4.3. Take it at 3.5 or lower.",
+   "result": "W"
   },
   "ps:401910167:Luka Doncic:assists": {
    "sport": "basketball_nba",
@@ -1090,7 +1104,8 @@
     7.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 27 of 28 games and all of his last 10. Averages 11.0."
+   "reason": "Reached 6+ in 27 of 28 games and all of his last 10. Averages 11.0.",
+   "result": "W"
   },
   "cb8922b3ac0e004b0dbf29e5bf98509e:h2h::Orlando Magic:": {
    "id": "cb8922b3ac0e004b0dbf29e5bf98509e:h2h::Orlando Magic:",
@@ -1120,7 +1135,8 @@
    "notes": [
     "If Keegan Murray (Sacramento Kings, 10.8 pts, 30.6 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "9536629c7d2edf902f2dd7eac0729c35:h2h::Denver Nuggets:": {
    "id": "9536629c7d2edf902f2dd7eac0729c35:h2h::Denver Nuggets:",
@@ -1202,7 +1218,8 @@
     12.0
    ],
    "label": "rebounds",
-   "reason": "Reached 10+ in 26 of 26 games and all of his last 10. Averages 13.2."
+   "reason": "Reached 10+ in 26 of 26 games and all of his last 10. Averages 13.2.",
+   "result": "W"
   },
   "pl:401910164:Khaman Maluach:rebounds": {
    "sport": "basketball_nba",
@@ -1257,7 +1274,8 @@
    "label": "rebounds",
    "avg": 6.535714285714286,
    "boost": false,
-   "reason": "Cleared 5.5 in 21 of 28 games, 9 of his last 10. Averages 6.5. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 21 of 28 games, 9 of his last 10. Averages 6.5. Take it at 5.5 or lower.",
+   "result": "W"
   },
   "483be8704eeb3002663fd426b539bc84:h2h::Los Angeles Lakers:": {
    "id": "483be8704eeb3002663fd426b539bc84:h2h::Los Angeles Lakers:",
@@ -1341,7 +1359,8 @@
    "label": "points",
    "avg": 8.814814814814815,
    "boost": true,
-   "reason": "Cleared 7.5 in 19 of 27 games, 9 of his last 10. Averages 8.8. Take it at 7.5 or lower."
+   "reason": "Cleared 7.5 in 19 of 27 games, 9 of his last 10. Averages 8.8. Take it at 7.5 or lower.",
+   "result": "W"
   },
   "ps:401879202:Morgan Rogers:shots": {
    "sport": "soccer_epl",
@@ -1499,7 +1518,7 @@
    "league": "NBA",
    "odds": 1.2703,
    "flags": [],
-   "result": null
+   "result": "L"
   },
   "claude:1:Karl-Anthony Towns over 9.5 rebounds": {
    "sport": "basketball_nba",
@@ -1518,7 +1537,7 @@
    "league": "NBA",
    "odds": 1.1499,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:2:LeBron James over 9.5 points": {
    "sport": "basketball_nba",
@@ -1537,7 +1556,7 @@
    "league": "NBA",
    "odds": 1.09,
    "flags": [],
-   "result": null
+   "result": "W"
   }
  },
  "board": [
