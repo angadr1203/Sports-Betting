@@ -377,6 +377,63 @@
    ],
    "label": "points + rebounds + assists",
    "reason": "Reached 20+ in 18 of 19 games and all of his last 10. Averages 30.2. Wizards allow 11% more points + rebounds + assists than average."
+  },
+  "claude:0:Shai Gilgeous-Alexander over 21.5 points": {
+   "sport": "basketball_nba",
+   "event": "Detroit Pistons at Oklahoma City Thunder",
+   "home": "Oklahoma City Thunder",
+   "away": "Detroit Pistons",
+   "commence": "2026-12-23T01:00Z",
+   "market": "player_points",
+   "player": "Shai Gilgeous-Alexander",
+   "team": "Over",
+   "point": 21.5,
+   "selection": "Shai Gilgeous-Alexander over 21.5 points",
+   "american": "-1250",
+   "reason": "Over 21.5 in 9 of his last 10 (averages 30.9); Detroit is without Cade Cunningham and its rim protector Jalen Duren, and OKC is without Jalen Williams and Chet Holmgren, so more shots go to him (ESPN injury report, Dec 22).",
+   "id": "claude:0:Shai Gilgeous-Alexander over 21.5 points",
+   "league": "NBA",
+   "odds": 1.08,
+   "flags": [],
+   "result": null
+  },
+  "claude:1:Cooper Flagg over 17.5 points": {
+   "sport": "basketball_nba",
+   "event": "Dallas Mavericks at Golden State Warriors",
+   "home": "Golden State Warriors",
+   "away": "Dallas Mavericks",
+   "commence": "2026-12-23T03:30Z",
+   "market": "player_points",
+   "player": "Cooper Flagg",
+   "team": "Over",
+   "point": 17.5,
+   "selection": "Cooper Flagg over 17.5 points",
+   "american": "-1667",
+   "reason": "Over 17.5 in 9 of his last 10 (averages 26.6, 33-42 minutes); Golden State is without Draymond Green, Jimmy Butler, Kristaps Porzingis and Al Horford, and Dallas is without Kyrie Irving (ESPN injury report, Dec 22).",
+   "id": "claude:1:Cooper Flagg over 17.5 points",
+   "league": "NBA",
+   "odds": 1.06,
+   "flags": [],
+   "result": null
+  },
+  "claude:2:AJ Dybantsa over 19.5 points + rebounds + assists": {
+   "sport": "basketball_nba",
+   "event": "Toronto Raptors at Washington Wizards",
+   "home": "Washington Wizards",
+   "away": "Toronto Raptors",
+   "commence": "2026-12-23T00:00Z",
+   "market": "player_points_rebounds_assists",
+   "player": "AJ Dybantsa",
+   "team": "Over",
+   "point": 19.5,
+   "selection": "AJ Dybantsa over 19.5 points + rebounds + assists",
+   "american": "-769",
+   "reason": "23+ points, rebounds and assists in each of his last 10 (averages 27.4, 32-37 minutes); Toronto's defense is without Kawhi Leonard and Scottie Barnes (ESPN injury report, Dec 22).",
+   "id": "claude:2:AJ Dybantsa over 19.5 points + rebounds + assists",
+   "league": "NBA",
+   "odds": 1.13,
+   "flags": [],
+   "result": null
   }
  },
  "board": [
@@ -451,6 +508,11 @@
   "player_lead": [
    "pl:401910170:Isaiah Hartenstein:rebounds",
    "pl:401910170:Ausar Thompson:rebounds"
+  ],
+  "claude": [
+   "claude:0:Shai Gilgeous-Alexander over 21.5 points",
+   "claude:1:Cooper Flagg over 17.5 points",
+   "claude:2:AJ Dybantsa over 19.5 points + rebounds + assists"
   ]
  },
  "sports": {
