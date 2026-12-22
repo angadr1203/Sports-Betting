@@ -221,7 +221,8 @@
     4.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 26 of 27 games and all of his last 10. Averages 7.0."
+   "reason": "Reached 4+ in 26 of 27 games and all of his last 10. Averages 7.0.",
+   "result": "P"
   },
   "pl:401910167:Walker Kessler:points": {
    "sport": "basketball_nba",
@@ -275,7 +276,8 @@
    "label": "points",
    "avg": 12.555555555555555,
    "boost": false,
-   "reason": "Cleared 9.5 in 24 of 27 games, 8 of his last 10. Averages 12.6. Take it at 9.5 or lower."
+   "reason": "Cleared 9.5 in 24 of 27 games, 8 of his last 10. Averages 12.6. Take it at 9.5 or lower.",
+   "result": "W"
   },
   "5cfb7d965de425be6f221c01d4fd4d36:h2h::Portland Trail Blazers:": {
    "id": "5cfb7d965de425be6f221c01d4fd4d36:h2h::Portland Trail Blazers:",
@@ -439,7 +441,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 22 of 22 games and all of his last 10. Averages 25.9."
+   "reason": "Reached 15+ in 22 of 22 games and all of his last 10. Averages 25.9.",
+   "result": "W"
   },
   "pl:401910168:Darius Garland:assists": {
    "sport": "basketball_nba",
@@ -495,7 +498,8 @@
    "label": "assists",
    "avg": 6.962962962962963,
    "boost": true,
-   "reason": "Cleared 5.5 in 21 of 27 games, 10 of his last 10. Averages 7.0. Take it at 5.5 or lower."
+   "reason": "Cleared 5.5 in 21 of 27 games, 10 of his last 10. Averages 7.0. Take it at 5.5 or lower.",
+   "result": "P"
   },
   "pl:401910161:Darius Acuff Jr.:points": {
    "sport": "basketball_nba",
@@ -753,7 +757,8 @@
    "notes": [
     "If DeMario Douglas (New England Patriots, 585 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "result": "L"
   },
   "f5a5219eab1cc44727004fe2bbc4ea22:h2h::Minnesota Timberwolves:": {
    "id": "f5a5219eab1cc44727004fe2bbc4ea22:h2h::Minnesota Timberwolves:",
@@ -1048,7 +1053,8 @@
     7.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 23 of 23 games and all of his last 10. Averages 7.8."
+   "reason": "Reached 4+ in 23 of 23 games and all of his last 10. Averages 7.8.",
+   "result": "W"
   },
   "ps:401910162:Donovan Clingan:rebounds": {
    "sport": "basketball_nba",
@@ -1164,7 +1170,8 @@
     "Out: Trevon Brazile"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401910160:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -1303,7 +1310,8 @@
     "Questionable: Matisse Thybulle (GTD), Adou Thiero (GTD)"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "pl:401910164:Rudy Gobert:points": {
    "sport": "basketball_nba",
