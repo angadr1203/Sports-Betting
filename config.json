@@ -189,7 +189,10 @@
       "soccer_max_picks": 5,
       "soccer_scorer_max": 3,
       "soccer_scorer_candidates": 6,
-      "scorer_min_edge": 0.05
+      "scorer_min_edge": 0.05,
+      "min_defense": 0.98,
+      "min_minutes_trend": 0.97,
+      "min_form_cushion": 1.15
     },
     "combo_safe": {
       "name": "Safe combo parlay",
