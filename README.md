@@ -132,3 +132,15 @@ Cup games stay excluded. Fewer leagues on a given day means fewer odds credits.
 ## Tiny stakes
 
 Hail Mary parlays and value bets are long shots and went 0–6 through Dec 20. The dashboard labels them "tiny stake or skip". They are still graded and shown in the by-slip table, but kept out of the units total, the units line and the by-sport totals.
+
+## NBA player picks: matchup and form (Dec 22)
+
+A backtest over every NBA game this season (about 1,600 picks the rules would have made) set three checks:
+
+- **Opposing defense.** For each stat, how much opponents put up against tonight's opponent compared with the league average, from every player's game log. Picks against a defense that allows less than 98% of average are skipped (`min_defense`). Safe picks hit 94% against those defenses and 86% against the tougher ones; leads 70% and 65%.
+- **Recent cushion.** A lead needs his last-5 average at 1.15 times the line or more (`min_form_cushion`). Below that, leads hit 59-62%.
+- **Minutes trend.** A lead needs his last-3 minutes at 97% of his season average or more (`min_minutes_trend`). Falling minutes: 63% against 69%.
+
+The same backtest showed the past overstates the future: safe picks hit about 90-93% (not the 96-100% their records suggest) and leads about 68-75%. Parlays now cap their chance at 93% and 74%.
+
+**3-pointers and PRA (Dec 22).** Points + rebounds + assists (PRA) picks are made the same way as points, rebounds and assists. In the backtest PRA leads under the new checks hit 78%, the best of any stat, and safe PRA milestones 91%. 3-pointers made are less steady: milestones the safe rule would pick hit about 80%, so they are listed as leads rated at 80%. Over-the-average 3PT leads hit 25-41% and are not made.

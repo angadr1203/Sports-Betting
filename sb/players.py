@@ -19,12 +19,20 @@ STATS = {  # gamelog key, box-score market, label, milestones
     "rebounds": ("totalRebounds", "player_rebounds", "rebounds", [4, 6, 8, 10, 12, 14]),
     "assists": ("assists", "player_assists", "assists", [3, 4, 5, 6, 8, 10]),
     "threes": ("threePointFieldGoalsMade-threePointFieldGoalsAttempted", "player_threes", "threes", [1, 2, 3, 4, 5]),
+    "pra": ("pra", "player_points_rebounds_assists", "points + rebounds + assists", [15, 20, 25, 30, 35, 40, 45, 50]),
 }
 SKIP_STATUS = ("out", "doubtful", "questionable", "day-to-day")
 
 
 def _num(v):
     return float(str(v).split("-")[0] or 0)
+
+
+def _stat(g, key):
+    """One game's value for a gamelog key; "pra" is points + rebounds + assists."""
+    if key == "pra":
+        return _num(g.get("points", 0)) + _num(g.get("totalRebounds", 0)) + _num(g.get("assists", 0))
+    return _num(g.get(key, 0))
 
 
 def _gamelog(athlete_id):
@@ -40,9 +48,52 @@ def _gamelog(athlete_id):
         for cat in st.get("categories", []):
             for e in cat.get("events", []):
                 row = dict(zip(names, e["stats"]))
-                row["_date"] = evs.get(e["eventId"], {}).get("gameDate", "")
+                ev = evs.get(e["eventId"], {})
+                row["_date"] = ev.get("gameDate", "")
+                row["_eid"] = e["eventId"]
+                row["_opp"] = (ev.get("opponent") or {}).get("displayName", "")
                 rows.append(row)
     return sorted(rows, key=lambda r: r["_date"], reverse=True)
+
+
+def _defense():
+    """{team: {stat: factor}}: how much of each stat a team's opponents put up against it, against the
+    league average (1.10 = allows 10% more than average). From every NBA player's game log this season;
+    teams with under 8 games are left out. A season backtest (Dec 22) found safe picks against defenses
+    at 0.98+ hit 94% against 86% below it, and leads 70% against 65%."""
+    try:
+        teams = feeds._get(f"{feeds.ESPN}/basketball/nba/teams").json()["sports"][0]["leagues"][0]["teams"]
+    except Exception:
+        return {}
+    ath = []
+    for t in teams:
+        try:
+            r = feeds._get(f"{feeds.ESPN}/basketball/nba/teams/{t['team']['id']}/roster").json()
+        except Exception:
+            continue
+        ath += [(a["id"], t["team"]["displayName"]) for a in r.get("athletes", [])]
+    with ThreadPoolExecutor(16) as ex:
+        logs = list(ex.map(lambda a: _gamelog(a[0]), ath))
+    scored = {}  # (event, team) -> {stat: total}, and who they played
+    for (_aid, team), gl in zip(ath, logs):
+        for g in gl:
+            k = (g["_eid"], team)
+            tot = scored.setdefault(k, {"_opp": g["_opp"]})
+            for stat, (key, *_r) in STATS.items():
+                tot[stat] = tot.get(stat, 0) + _stat(g, key)
+    allowed = {}
+    for tot in scored.values():
+        allowed.setdefault(tot["_opp"], []).append(tot)
+    out = {}
+    for stat in STATS:
+        league = [t[stat] for v in allowed.values() for t in v]
+        if not league:
+            continue
+        avg = sum(league) / len(league)
+        for team, v in allowed.items():
+            if len(v) >= 8 and avg:
+                out.setdefault(team, {})[stat] = sum(t[stat] for t in v) / len(v) / avg
+    return out
 
 
 RISK_PREFIX = ("Lower risk", "Medium risk", "Risky")
@@ -100,6 +151,9 @@ def build(start, end, win_prob, cfg):
                 players.append((ev, me["team"]["displayName"], opp["team"]["displayName"], a["id"], a["displayName"]))
     with ThreadPoolExecutor(12) as ex:
         logs = list(ex.map(lambda p: _gamelog(p[3]), players))
+    defense = _defense()
+    rule = cfg["tiers"]["player_lead"]
+    min_def = rule.get("min_defense", 0.98)
 
     # Who is missing on each team: key players ruled out or doubtful.
     missing = {}
@@ -118,6 +172,8 @@ def build(start, end, win_prob, cfg):
         mins = [_num(g.get("minutes", 0)) for g in last10]
         if sum(mins) / len(mins) < 22 or min(mins[:3]) < 15:
             continue  # not a steady rotation player, or minutes just dropped
+        season_min = sum(_num(g.get("minutes", 0)) for g in gl) / len(gl)
+        min_trend = (sum(mins[:3]) / 3) / season_min if season_min else 1
         comp = ev["competitions"][0]
         home = next(x for x in comp["competitors"] if x["homeAway"] == "home")["team"]["displayName"]
         away = next(x for x in comp["competitors"] if x["homeAway"] == "away")["team"]["displayName"]
@@ -129,9 +185,15 @@ def build(start, end, win_prob, cfg):
         if out:
             base["flags"] = [f"{team.split()[-1]} without " + ", ".join(out)]
         for stat, (key, market, label, marks) in STATS.items():
-            vals = [_num(g.get(key, 0)) for g in gl]
+            vals = [_stat(g, key) for g in gl]
             v10 = vals[:10]
             avg = sum(vals) / len(vals)
+            dfac = defense.get(opp, {}).get(stat)
+            if dfac is not None and dfac < min_def:
+                continue  # a defense that gives up less of this than average: misses ran 86% vs 94%
+            vs = ("" if dfac is None else
+                  f" {opp.split()[-1]} allow an average amount of {label}." if abs(dfac - 1) < 0.01 else
+                  f" {opp.split()[-1]} allow {abs(dfac - 1):.0%} {'more' if dfac >= 1 else 'fewer'} {label} than average.")
             # Safe: highest milestone hit in 92%+ of games and all of the last 10, not a throwaway line.
             for m in sorted(marks, reverse=True):
                 if m < 0.5 * avg or m > avg:
@@ -139,38 +201,58 @@ def build(start, end, win_prob, cfg):
                 season, recent = _rate(vals, m - 0.5), _rate(v10, m - 0.5)
                 if season >= 0.92 and recent == 1.0:
                     hits = sum(v >= m for v in vals)
+                    if stat == "threes":
+                        # 3PT milestones hit about 80% in the season backtest, not the 90%+ of other safe
+                        # picks: they go to the leads, rated at 80%.
+                        leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                                      "selection": f"{name} {m}+ {label}", "hit": min(season, 0.80), "avg": avg,
+                                      "vals": vals, "label": label, "boost": False, "american": f"{m}+",
+                                      "reason": f"Made {m}+ threes in {hits} of {len(vals)} games and all of his last 10. "
+                                                f"Averages {avg:.1f}. Threes swing more than other stats: rated 80%." + vs})
+                        break
                     safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                  "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
                                  "vals": vals, "label": label,
                                  "american": f"{round(100 * season)}%",
-                                 "reason": f"Reached {m}+ in {hits} of {len(vals)} games and all of his last 10. Averages {avg:.1f}."})
+                                 "reason": f"Reached {m}+ in {hits} of {len(vals)} games and all of his last 10. Averages {avg:.1f}." + vs})
                     break
             # Lead: the highest x.5 line near his average that he clears 65%+ of the time, and 70%+ lately.
             if stat == "threes" or (blowout and stat != "rebounds"):
                 continue
             if stat == "assists" and len(out) >= 2:
                 continue  # a depleted team's passer has no one left to finish (Anthony Black, Dec 16)
+            if min_trend < rule.get("min_minutes_trend", 0.97):
+                continue  # minutes falling lately: leads hit 63% vs 69%
             line = int(avg) + 0.5
+            avg5 = sum(vals[:5]) / 5
             while line >= 0.75 * avg:
                 season, recent, r5 = _rate(vals, line), _rate(v10, line), _rate(vals[:5], line)
+                if avg5 < rule.get("min_form_cushion", 1.15) * line:
+                    line -= 1
+                    continue  # last-5 average barely above the line: leads hit 59-62%
                 if season >= 0.70 and recent >= 0.8 and r5 >= 0.8:  # likely only: 70%+ this season, 8 of last 10
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": f"{name} over {line:g} {label}", "hit": (season + recent) / 2,
                                   "vals": vals, "label": label,
                                   "avg": avg, "boost": bool(out), "american": f"≤ {line:g}",
                                   "reason": f"Cleared {line:g} in {sum(v > line for v in vals)} of {len(vals)} games, "
-                                            f"{sum(v > line for v in v10)} of his last 10. Averages {avg:.1f}. "
-                                            f"Take it at {line:g} or lower."})
+                                            f"{sum(v > line for v in v10)} of his last 10. Averages {avg:.1f}, "
+                                            f"{avg5:.1f} over his last 5. Take it at {line:g} or lower." + vs})
                     break
                 line -= 1
 
-    def pick(rows, n, per_game, rank):
+    def pick(rows, n, per_game, rank, skip=()):
         rows = sorted(rows, key=rank, reverse=True)
-        out, seen_player, per = [], set(), {}
+        out, seen_player, per = [], set(skip), {}
+        n_pra = 0
         for r in rows:
             game = r["event"]
             if r["player"] in seen_player or per.get(game, 0) >= per_game:
                 continue
+            if r["market"] == "player_points_rebounds_assists":
+                if n_pra >= max(1, n // 2):
+                    continue  # PRA at most half the list, so one stat doesn't crowd out the rest
+                n_pra += 1
             out.append(r)
             seen_player.add(r["player"])
             per[game] = per.get(game, 0) + 1
@@ -180,12 +262,15 @@ def build(start, end, win_prob, cfg):
 
     t = cfg["tiers"]
     safe = pick(safe, t["player_safe"]["max_picks"], 2, lambda r: (r["hit"], r["point"] / r["avg"]))
-    leads = pick(leads, t["player_lead"]["max_picks"], 2, lambda r: (r["hit"] + 0.05 * r["boost"], r["point"] / r["avg"]))
+    # One pick per player across both lists: a quiet night shouldn't sink two picks.
+    leads = pick(leads, t["player_lead"]["max_picks"], 2, lambda r: (r["hit"] + 0.05 * r["boost"], r["point"] / r["avg"]),
+                 skip={r["player"] for r in safe})
     return safe, leads
 
 
 ALT = {"player_points": "player_points_alternate", "player_rebounds": "player_rebounds_alternate",
-       "player_assists": "player_assists_alternate", "player_threes": "player_threes_alternate"}
+       "player_assists": "player_assists_alternate", "player_threes": "player_threes_alternate",
+       "player_points_rebounds_assists": "player_points_rebounds_assists_alternate"}
 
 
 PRICEABLE = set(ALT) | {"player_shots", "player_shots_on_target", "player_goal_scorer_anytime"}
@@ -270,7 +355,7 @@ class Pricer:
             # A lead: of FanDuel's lines he clears in min_hit of games and 6 of his last 10, the one that
             # pays most for how often he clears it (hit rate capped at 80%, the past overstates it).
             ok = [o for o in overs if _rate(vals, o["point"]) >= min_hit and _rate(vals[:10], o["point"]) >= 0.8]
-            o = max(ok, key=lambda o: min(_rate(vals, o["point"]), 0.8) * o["price"]) if ok else None
+            o = max(ok, key=lambda o: min(_rate(vals, o["point"]), 0.74) * o["price"]) if ok else None
         if not o:
             return None
         hit = _rate(vals, o["point"]) if vals else p["hit"]
@@ -348,9 +433,9 @@ def combos(cands, safe, leads, cfg, pricer=None):
     # Value combo: moneylines that add payout (not the -900 locks), best payout for the risk first.
     good_ml = sorted((c for c in mls if c["fair_p"] >= cv["ml_min_prob"]),
                      key=efficiency, reverse=True)
-    safe_combo = build(cs["name"], sure_ml, 2, safe, "player_safe", 0.95, cs.get("max_players", 4), 0.88,
+    safe_combo = build(cs["name"], sure_ml, 2, safe, "player_safe", 0.93, cs.get("max_players", 4), 0.88,
                        target=cs.get("target_odds"), max_legs=cs.get("max_legs", 5))
-    value_combo = build(cv["name"], good_ml, 1, leads, "player_lead", 0.8, 3, 0.7,
+    value_combo = build(cv["name"], good_ml, 1, leads, "player_lead", 0.74, 3, 0.7,
                         target=cv["target_odds"], max_legs=5)
     return safe_combo, value_combo, repriced
 
@@ -373,7 +458,8 @@ def profit_parlay(cands, safe, leads, cfg, pricer, repriced):
         p = c["fair_p"] - c.get("risk", 0)
         if (c.get("sharp") or c.get("n_books", 0) >= 3) and c["ev"] >= t["min_ev_game"] and p >= t["min_prob"]:
             pool.append((c, c["fair_p"]))
-    for kind, cap, lst, min_hit in (("safe", 0.95, safe, 0.88), ("lead", 0.8, leads, 0.7)):
+    # Caps from the Dec 22 season backtest: safe picks hit about 93%, leads about 72-75%.
+    for kind, cap, lst, min_hit in (("safe", 0.93, safe, 0.88), ("lead", 0.74, leads, 0.7)):
         for p in lst:
             q = repriced.get(p["id"]) or (pricer.price(p, kind, min_hit) if pricer else None)
             if not q or not q.get("odds"):

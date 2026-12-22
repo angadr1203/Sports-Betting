@@ -97,6 +97,7 @@ def grade_pick(p, cfg, cache):
 STAT_KEYS = {
     "player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists",
     "player_threes": "threePointFieldGoalsMade-threePointFieldGoalsAttempted",
+    "player_points_rebounds_assists": ("points", "rebounds", "assists"),
     "player_receptions": "receptions", "player_reception_yds": "receivingYards",
     "player_pass_yds": "passingYards", "player_pass_tds": "passingTouchdowns",
     "player_rush_yds": "rushingYards",
@@ -123,9 +124,10 @@ def _grade_prop(p, path, event_id):
                 if a.get("didNotPlay") or not a.get("stats"):
                     return "P"
                 seen = True
-                if key in keys:
-                    raw = a["stats"][keys.index(key)]
-                    val = float(str(raw).replace("/", "-").split("-")[0] or 0)
+                for k in (key if isinstance(key, tuple) else (key,)):  # PRA sums three stats
+                    if k in keys:
+                        raw = a["stats"][keys.index(k)]
+                        val = (val or 0.0) + float(str(raw).replace("/", "-").split("-")[0] or 0)
     if val is None:
         if not seen:
             return "P"
