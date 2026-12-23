@@ -23,7 +23,8 @@
   "props": [],
   "profit": null,
   "player_safe": [],
-  "player_lead": []
+  "player_lead": [],
+  "claude": []
  },
  "sports": {}
 }

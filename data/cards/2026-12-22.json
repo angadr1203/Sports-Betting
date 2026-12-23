@@ -217,7 +217,8 @@
     23.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 25.3. Mavericks allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 25.3. Mavericks allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "579feb8412bfc62b1689f8f81b86796d:h2h::Golden State Warriors:": {
    "id": "579feb8412bfc62b1689f8f81b86796d:h2h::Golden State Warriors:",
@@ -248,7 +249,8 @@
    "notes": [
     "If Stephen Curry (28.9 pts, 28 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "L"
   },
   "pl:401910170:Isaiah Hartenstein:rebounds": {
    "sport": "basketball_nba",
@@ -420,7 +422,7 @@
    "league": "NBA",
    "odds": 1.06,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:2:AJ Dybantsa over 19.5 points + rebounds + assists": {
    "sport": "basketball_nba",
