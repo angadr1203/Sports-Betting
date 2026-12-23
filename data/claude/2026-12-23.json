@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "sport": "basketball_nba",
+  "event": "San Antonio Spurs at Brooklyn Nets",
+  "home": "Brooklyn Nets",
+  "away": "San Antonio Spurs",
+  "commence": "2026-12-24T00:30Z",
+  "market": "player_points",
+  "player": "Stephon Castle",
+  "team": "Over",
+  "point": 14.5,
+  "selection": "Stephon Castle over 14.5 points",
+  "american": "-233",
+  "reason": "With De'Aaron Fox and Keldon Johnson both out with hamstring strains (ESPN injury report, Dec 23), Castle carries more of the guard scoring: 15+ in 9 of his last 10, 31-36 minutes in his last three games, against a Nets team allowing 11% more points than average."
+ },
+ {
+  "sport": "basketball_nba",
+  "event": "Utah Jazz at New York Knicks",
+  "home": "New York Knicks",
+  "away": "Utah Jazz",
+  "commence": "2026-12-24T00:30Z",
+  "market": "player_rebounds",
+  "player": "Karl-Anthony Towns",
+  "team": "Over",
+  "point": 9.5,
+  "selection": "Karl-Anthony Towns over 9.5 rebounds",
+  "american": "-526",
+  "reason": "He has 10+ rebounds in all 27 games and played 36 minutes with 19 boards on Monday; Miles McBride, Landry Shamet, Mohamed Diawara and Jordan Clarkson are out (ESPN injury report, Dec 23), so he should stay on the floor."
+ }
+]
