@@ -75,7 +75,8 @@
     34.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 23 of 25 games and all of his last 10. Averages 28.1. Wizards allow 11% more points + rebounds + assists than average."
+   "reason": "Reached 20+ in 23 of 25 games and all of his last 10. Averages 28.1. Wizards allow 11% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "pl:401910170:Ausar Thompson:rebounds": {
    "sport": "basketball_nba",
@@ -131,7 +132,8 @@
    "label": "rebounds",
    "avg": 8.592592592592593,
    "boost": true,
-   "reason": "Cleared 6.5 in 19 of 27 games, 8 of his last 10. Averages 8.6, 9.8 over his last 5. Take it at 6.5 or lower. Thunder allow an average amount of rebounds."
+   "reason": "Cleared 6.5 in 19 of 27 games, 8 of his last 10. Averages 8.6, 9.8 over his last 5. Take it at 6.5 or lower. Thunder allow an average amount of rebounds.",
+   "result": "L"
   },
   "d21907eacb8c50d2d52ce084bc76c9e6:h2h::Washington Wizards:": {
    "id": "d21907eacb8c50d2d52ce084bc76c9e6:h2h::Washington Wizards:",
@@ -160,7 +162,8 @@
     "Out: Tristan Vukcevic, Justin Champagnie, Jamir Watkins"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "ps:401910171:Brandin Podziemski:pra": {
    "sport": "basketball_nba",
@@ -300,7 +303,8 @@
    "label": "rebounds",
    "avg": 11.076923076923077,
    "boost": true,
-   "reason": "Cleared 8.5 in 19 of 26 games, 8 of his last 10. Averages 11.1, 11.4 over his last 5. Take it at 8.5 or lower. Pistons allow 2% fewer rebounds than average. FanDuel's line is 7.5: 21 of 26 games cleared it."
+   "reason": "Cleared 8.5 in 19 of 26 games, 8 of his last 10. Averages 11.1, 11.4 over his last 5. Take it at 8.5 or lower. Pistons allow 2% fewer rebounds than average. FanDuel's line is 7.5: 21 of 26 games cleared it.",
+   "result": "W"
   },
   "e7cb4b3b5396a6dc9d3a7a3507fde0c9:h2h::Oklahoma City Thunder:": {
    "id": "e7cb4b3b5396a6dc9d3a7a3507fde0c9:h2h::Oklahoma City Thunder:",
@@ -329,7 +333,8 @@
     "Out: Alex Caruso, Ajay Mitchell, Jalen Williams, Thomas Sorber"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "ps:401910169:RJ Barrett:pra": {
    "sport": "basketball_nba",
@@ -376,7 +381,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 18 of 19 games and all of his last 10. Averages 30.2. Wizards allow 11% more points + rebounds + assists than average."
+   "reason": "Reached 20+ in 18 of 19 games and all of his last 10. Averages 30.2. Wizards allow 11% more points + rebounds + assists than average.",
+   "result": "L"
   },
   "claude:0:Shai Gilgeous-Alexander over 21.5 points": {
    "sport": "basketball_nba",
@@ -395,7 +401,7 @@
    "league": "NBA",
    "odds": 1.08,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:1:Cooper Flagg over 17.5 points": {
    "sport": "basketball_nba",
@@ -433,7 +439,7 @@
    "league": "NBA",
    "odds": 1.13,
    "flags": [],
-   "result": null
+   "result": "W"
   }
  },
  "board": [
