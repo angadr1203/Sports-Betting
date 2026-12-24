@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-24",
+ "pool": [],
+ "built": [
+  "soccer"
+ ],
+ "generated_at": "2026-12-23T21:45-06:00",
+ "credits_left": 291,
+ "log": [
+  "Odds API credits left this month: 291",
+  "Goalscorers: 0 checked against FanDuel's price, 0 kept",
+  "Soccer player picks from game logs: 0 safe, 0 leads",
+  "Soccer goals picks from team results: 0 safe, 0 leads",
+  "Spare credits this month: up to 1 more today to price player legs at FanDuel"
+ ],
+ "picks": {},
+ "board": [],
+ "tiers": {
+  "safe": null,
+  "banker": null,
+  "hailmary": null,
+  "straight": [],
+  "value": [],
+  "props": [],
+  "profit": null,
+  "player_safe": [],
+  "player_lead": [],
+  "claude": []
+ },
+ "sports": {}
+}

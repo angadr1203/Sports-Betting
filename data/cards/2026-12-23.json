@@ -73,7 +73,8 @@
     37.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 28 of 28 games and all of his last 10. Averages 32.7. Rockets allow an average amount of points + rebounds + assists."
+   "reason": "Reached 20+ in 28 of 28 games and all of his last 10. Averages 32.7. Rockets allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "ps:401910174:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -128,7 +129,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 29 of 29 games and all of his last 10. Averages 5.2. Wizards allow 16% more assists than average."
+   "reason": "Reached 3+ in 29 of 29 games and all of his last 10. Averages 5.2. Wizards allow 16% more assists than average.",
+   "result": "W"
   },
   "7ad4333a30fe80a84de777d5dd36bf15:h2h::Dallas Mavericks:": {
    "id": "7ad4333a30fe80a84de777d5dd36bf15:h2h::Dallas Mavericks:",
@@ -188,7 +190,8 @@
     "Out: Bennedict Mathurin"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "69f628aec5d6e8c8d01f3ed078188c6e:h2h::Boston Celtics:": {
    "id": "69f628aec5d6e8c8d01f3ed078188c6e:h2h::Boston Celtics:",
@@ -218,7 +221,8 @@
    "notes": [
     "If Ja Morant (Portland Trail Blazers, 18.2 pts, 29.9 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "a215e7359254ae74596ad8c6867202ab:h2h::Minnesota Timberwolves:": {
    "id": "a215e7359254ae74596ad8c6867202ab:h2h::Minnesota Timberwolves:",
@@ -249,7 +253,8 @@
    "notes": [
     "If Tyler Herro (Milwaukee Bucks, 20.9 pts, 31.6 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "f566c9b3cf70295263ff224411c34bfb:h2h::Memphis Grizzlies:": {
    "id": "f566c9b3cf70295263ff224411c34bfb:h2h::Memphis Grizzlies:",
@@ -280,7 +285,8 @@
    "notes": [
     "If Cedric Coward (17.7 pts, 29.7 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "W"
   },
   "pl:401910174:Anthony Davis:rebounds": {
    "sport": "basketball_nba",
@@ -333,7 +339,8 @@
    "label": "rebounds",
    "avg": 11.307692307692308,
    "boost": false,
-   "reason": "Cleared 8.5 in 21 of 26 games, 10 of his last 10. Averages 11.3, 13.6 over his last 5. Take it at 8.5 or lower. Cavaliers allow 7% more rebounds than average. FanDuel's line is 7.5: 22 of 26 games cleared it."
+   "reason": "Cleared 8.5 in 21 of 26 games, 10 of his last 10. Averages 11.3, 13.6 over his last 5. Take it at 8.5 or lower. Cavaliers allow 7% more rebounds than average. FanDuel's line is 7.5: 22 of 26 games cleared it.",
+   "result": "P"
   },
   "pl:401910176:Victor Wembanyama:points": {
    "sport": "basketball_nba",
@@ -391,7 +398,8 @@
    "label": "points",
    "avg": 31.79310344827586,
    "boost": true,
-   "reason": "Cleared 25.5 in 22 of 29 games, 10 of his last 10. Averages 31.8, 33.2 over his last 5. Take it at 25.5 or lower. Nets allow 11% more points than average. FanDuel's line is 24.5: 25 of 29 games cleared it."
+   "reason": "Cleared 25.5 in 22 of 29 games, 10 of his last 10. Averages 31.8, 33.2 over his last 5. Take it at 25.5 or lower. Nets allow 11% more points than average. FanDuel's line is 24.5: 25 of 29 games cleared it.",
+   "result": "W"
   },
   "pl:401910175:Jrue Holiday:pra": {
    "sport": "basketball_nba",
@@ -444,7 +452,8 @@
    "label": "points + rebounds + assists",
    "avg": 22.291666666666668,
    "boost": true,
-   "reason": "Cleared 18.5 in 18 of 24 games, 10 of his last 10. Averages 22.3, 22.2 over his last 5. Take it at 18.5 or lower. Celtics allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 18.5 in 18 of 24 games, 10 of his last 10. Averages 22.3, 22.2 over his last 5. Take it at 18.5 or lower. Celtics allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "27f9cdb61e3a6efa81053e42f017fbf4:h2h::Atlanta Hawks:": {
    "id": "27f9cdb61e3a6efa81053e42f017fbf4:h2h::Atlanta Hawks:",
@@ -472,7 +481,8 @@
     "Out: Aaron Wiggins, Mouhamed Gueye, CJ McCollum, Jalen Johnson"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "eb98535bebbe883e46240dc1f45a5edb:h2h::Cleveland Cavaliers:": {
    "id": "eb98535bebbe883e46240dc1f45a5edb:h2h::Cleveland Cavaliers:",
@@ -501,7 +511,8 @@
     "Out: Nae'Qwan Tomlin"
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "pl:401910175:Deni Avdija:pra": {
    "sport": "basketball_nba",
@@ -557,7 +568,8 @@
    "label": "points + rebounds + assists",
    "avg": 36.925925925925924,
    "boost": true,
-   "reason": "Cleared 30.5 in 24 of 27 games, 8 of his last 10. Averages 36.9, 35.6 over his last 5. Take it at 30.5 or lower. Celtics allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 30.5 in 24 of 27 games, 8 of his last 10. Averages 36.9, 35.6 over his last 5. Take it at 30.5 or lower. Celtics allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "b1e9a52f3e419403923222a22a6927ad:h2h::San Antonio Spurs:": {
    "id": "b1e9a52f3e419403923222a22a6927ad:h2h::San Antonio Spurs:",
@@ -586,7 +598,8 @@
     "Out: Jayden Quaintance, De'Aaron Fox, Keldon Johnson"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "f280078e36ae003a2ac61fc8b38f3855:h2h::Houston Rockets:": {
    "id": "f280078e36ae003a2ac61fc8b38f3855:h2h::Houston Rockets:",
@@ -615,7 +628,8 @@
     "Out: Jabari Smith Jr."
    ],
    "notes": [],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "ps:401910175:Donovan Clingan:rebounds": {
    "sport": "basketball_nba",
@@ -672,7 +686,8 @@
     7.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 28 of 29 games and all of his last 10. Averages 10.9. Celtics allow 5% more rebounds than average."
+   "reason": "Reached 6+ in 28 of 29 games and all of his last 10. Averages 10.9. Celtics allow 5% more rebounds than average.",
+   "result": "W"
   },
   "ps:401910177:Davion Mitchell:pra": {
    "sport": "basketball_nba",
@@ -726,7 +741,8 @@
     22.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 28 of 28 games and all of his last 10. Averages 26.9. Bulls allow 13% more points + rebounds + assists than average. FanDuel's line is 19.5: 27 of 28 games cleared it."
+   "reason": "Reached 15+ in 28 of 28 games and all of his last 10. Averages 26.9. Bulls allow 13% more points + rebounds + assists than average. FanDuel's line is 19.5: 27 of 28 games cleared it.",
+   "result": "W"
   },
   "ps:401910184:Luka Doncic:assists": {
    "sport": "basketball_nba",
@@ -807,7 +823,8 @@
    "notes": [
     "If Jalen Brunson (25.4 pts, 35.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "L"
   },
   "pl:401910182:Shai Gilgeous-Alexander:pra": {
    "sport": "basketball_nba",
@@ -864,7 +881,8 @@
    "label": "points + rebounds + assists",
    "avg": 40.142857142857146,
    "boost": true,
-   "reason": "Cleared 31.5 in 25 of 28 games, 9 of his last 10. Averages 40.1, 36.6 over his last 5. Take it at 31.5 or lower. Pelicans allow an average amount of points + rebounds + assists. FanDuel's line is 34.5: 23 of 28 games cleared it."
+   "reason": "Cleared 31.5 in 25 of 28 games, 9 of his last 10. Averages 40.1, 36.6 over his last 5. Take it at 31.5 or lower. Pelicans allow an average amount of points + rebounds + assists. FanDuel's line is 34.5: 23 of 28 games cleared it.",
+   "result": "L"
   },
   "1331ce0cfba4f97459eee111124cdf66:h2h::Los Angeles Lakers:": {
    "id": "1331ce0cfba4f97459eee111124cdf66:h2h::Los Angeles Lakers:",
@@ -1007,7 +1025,8 @@
     12.0
    ],
    "label": "rebounds",
-   "reason": "Reached 10+ in 27 of 27 games and all of his last 10. Averages 13.4. Jazz allow 1% fewer rebounds than average."
+   "reason": "Reached 10+ in 27 of 27 games and all of his last 10. Averages 13.4. Jazz allow 1% fewer rebounds than average.",
+   "result": "W"
   },
   "affeb76a197c29ca2f630ff87615cc1b:h2h::Miami Heat:": {
    "id": "affeb76a197c29ca2f630ff87615cc1b:h2h::Miami Heat:",
@@ -1035,7 +1054,8 @@
    "notes": [
     "If Caleb Wilson (Chicago Bulls, 18.9 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "pl:401910172:Ausar Thompson:points": {
    "sport": "basketball_nba",
@@ -1092,7 +1112,8 @@
    "label": "points",
    "avg": 11.464285714285714,
    "boost": true,
-   "reason": "Cleared 9.5 in 22 of 28 games, 9 of his last 10. Averages 11.5, 13.2 over his last 5. Take it at 9.5 or lower. Hawks allow 11% more points than average."
+   "reason": "Cleared 9.5 in 22 of 28 games, 9 of his last 10. Averages 11.5, 13.2 over his last 5. Take it at 9.5 or lower. Hawks allow 11% more points than average.",
+   "result": "L"
   },
   "338167cb668384462a7a143b13009b8f:h2h::Orlando Magic:": {
    "id": "338167cb668384462a7a143b13009b8f:h2h::Orlando Magic:",
@@ -1120,7 +1141,8 @@
     "Out: Paolo Banchero, Franz Wagner, Goga Bitadze, Noah Penda"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "pl:401910182:Kenrich Williams:pra": {
    "sport": "basketball_nba",
@@ -1178,7 +1200,8 @@
    "label": "points + rebounds + assists",
    "avg": 14.344827586206897,
    "boost": true,
-   "reason": "Cleared 11.5 in 23 of 29 games, 10 of his last 10. Averages 14.3, 15.8 over his last 5. Take it at 11.5 or lower. Pelicans allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 11.5 in 23 of 29 games, 10 of his last 10. Averages 14.3, 15.8 over his last 5. Take it at 11.5 or lower. Pelicans allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "pl:401910176:Stephon Castle:points": {
    "sport": "basketball_nba",
@@ -1238,7 +1261,8 @@
    "label": "points",
    "avg": 17.870967741935484,
    "boost": true,
-   "reason": "Cleared 14.5 in 24 of 31 games, 9 of his last 10. Averages 17.9, 20.0 over his last 5. Take it at 14.5 or lower. Nets allow 11% more points than average."
+   "reason": "Cleared 14.5 in 24 of 31 games, 9 of his last 10. Averages 17.9, 20.0 over his last 5. Take it at 14.5 or lower. Nets allow 11% more points than average.",
+   "result": "L"
   },
   "ps:401910180:RJ Barrett:pra": {
    "sport": "basketball_nba",
@@ -1286,7 +1310,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 20 of 20 games and all of his last 10. Averages 29.5. Grizzlies allow 2% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 20 of 20 games and all of his last 10. Averages 29.5. Grizzlies allow 2% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401910174:AJ Dybantsa:pra": {
    "sport": "basketball_nba",
@@ -1338,7 +1363,8 @@
     23.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 26 of 26 games and all of his last 10. Averages 27.6. Cavaliers allow 9% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 26 of 26 games and all of his last 10. Averages 27.6. Cavaliers allow 9% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "claude:0:Stephon Castle over 14.5 points": {
    "sport": "basketball_nba",
@@ -1357,7 +1383,7 @@
    "league": "NBA",
    "odds": 1.4292,
    "flags": [],
-   "result": null
+   "result": "L"
   },
   "claude:1:Karl-Anthony Towns over 9.5 rebounds": {
    "sport": "basketball_nba",
@@ -1376,7 +1402,7 @@
    "league": "NBA",
    "odds": 1.1901,
    "flags": [],
-   "result": null
+   "result": "W"
   }
  },
  "board": [
