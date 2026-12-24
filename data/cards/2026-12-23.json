@@ -161,7 +161,8 @@
    "notes": [
     "If Domantas Sabonis (Sacramento Kings, 14.1 pts, 31.2 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.02
+   "risk": 0.02,
+   "result": "W"
   },
   "2e586aeb4e336bdecc29a43d15e1d1e4:h2h::New Orleans Pelicans:": {
    "id": "2e586aeb4e336bdecc29a43d15e1d1e4:h2h::New Orleans Pelicans:",
@@ -792,7 +793,8 @@
     7.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 24 of 24 games and all of his last 10. Averages 7.8. Nuggets allow 3% more assists than average."
+   "reason": "Reached 4+ in 24 of 24 games and all of his last 10. Averages 7.8. Nuggets allow 3% more assists than average.",
+   "result": "W"
   },
   "f1da6293477b9faa2c3a31ffa5fbf3f4:h2h::New York Knicks:": {
    "id": "f1da6293477b9faa2c3a31ffa5fbf3f4:h2h::New York Knicks:",
@@ -910,7 +912,8 @@
     "Questionable: Adou Thiero (GTD)"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "869555c0d043b4f1e82dd6bba2a02ee4:h2h::Golden State Warriors:": {
    "id": "869555c0d043b4f1e82dd6bba2a02ee4:h2h::Golden State Warriors:",
@@ -941,7 +944,8 @@
    "notes": [
     "If Stephen Curry (28.9 pts, 28 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "L"
   },
   "e98182283bdfd957bebeb75f998a8bd0:h2h::Phoenix Suns:": {
    "id": "e98182283bdfd957bebeb75f998a8bd0:h2h::Phoenix Suns:",
@@ -970,7 +974,8 @@
     "Out: Dillon Brooks, Koa Peat, Mark Williams"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "ps:401910178:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",

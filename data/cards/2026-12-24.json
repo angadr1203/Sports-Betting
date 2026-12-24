@@ -2,19 +2,88 @@
  "date": "2026-12-24",
  "pool": [],
  "built": [
-  "soccer"
+  "soccer",
+  "main"
  ],
- "generated_at": "2026-12-23T21:45-06:00",
- "credits_left": 291,
+ "generated_at": "2026-12-24T09:45-06:00",
+ "credits_left": 288,
  "log": [
   "Odds API credits left this month: 291",
   "Goalscorers: 0 checked against FanDuel's price, 0 kept",
   "Soccer player picks from game logs: 0 safe, 0 leads",
   "Soccer goals picks from team results: 0 safe, 0 leads",
-  "Spare credits this month: up to 1 more today to price player legs at FanDuel"
+  "Spare credits this month: up to 1 more today to price player legs at FanDuel",
+  "Odds API credits left this month: 291",
+  "NFL: 1 games in window, 1 priced at FanDuel",
+  "NBA player picks from game logs: 0 safe, 0 leads",
+  "Spare credits this month: up to 4 more today to price player legs at FanDuel",
+  "Profit parlay: fewer than 2 legs priced above their chance today"
  ],
- "picks": {},
- "board": [],
+ "picks": {
+  "claude:0:Tank Bigsby 50+ rushing yards": {
+   "sport": "americanfootball_nfl",
+   "event": "Houston Texans at Philadelphia Eagles",
+   "home": "Philadelphia Eagles",
+   "away": "Houston Texans",
+   "commence": "2026-12-25T01:15:00Z",
+   "market": "player_rush_yds",
+   "player": "Tank Bigsby",
+   "team": "Over",
+   "point": 49.5,
+   "selection": "Tank Bigsby 50+ rushing yards",
+   "american": "-154",
+   "reason": "Saquon Barkley (neck, injured reserve) and Will Shipley (out) are both missing, per Yahoo Sports and ESPN, so Bigsby becomes the Eagles' lead back on a rainy night; he ran 14 times for 55 yards in his biggest workload this season (FanDuel price via TheLines).",
+   "flags": [
+    "He has reached 50 yards in only 1 of 6 games this season, all as a backup or part-timer. AJ Dillon could take carries.",
+    "Previews show different FanDuel lines (one has over 57.5 at -114). Take it only at 50+ around -154 or better."
+   ],
+   "id": "claude:0:Tank Bigsby 50+ rushing yards",
+   "league": "NFL",
+   "odds": 1.6494,
+   "result": null
+  },
+  "claude:1:Woody Marks 3+ receptions": {
+   "sport": "americanfootball_nfl",
+   "event": "Houston Texans at Philadelphia Eagles",
+   "home": "Philadelphia Eagles",
+   "away": "Houston Texans",
+   "commence": "2026-12-25T01:15:00Z",
+   "market": "player_receptions",
+   "player": "Woody Marks",
+   "team": "Over",
+   "point": 2.5,
+   "selection": "Woody Marks 3+ receptions",
+   "american": "-114",
+   "reason": "With David Montgomery on injured reserve (ESPN), Marks has 3 catches on 5 targets in each of the Texans' two games since, and 3+ in three of his last four (FanDuel price via TheLines).",
+   "flags": [
+    "He has 3+ catches in only 5 of 13 games this season. If Houston leads comfortably, it may throw less."
+   ],
+   "id": "claude:1:Woody Marks 3+ receptions",
+   "league": "NFL",
+   "odds": 1.8772,
+   "result": null
+  }
+ },
+ "board": [
+  {
+   "league": "NFL",
+   "event": "Houston Texans at Philadelphia Eagles",
+   "selection": "Houston Texans",
+   "american": "-333",
+   "fair_p": 0.7332,
+   "ev": -0.0468,
+   "commence": "2026-12-25T01:15:00Z"
+  },
+  {
+   "league": "NFL",
+   "event": "Houston Texans at Philadelphia Eagles",
+   "selection": "Philadelphia Eagles",
+   "american": "+265",
+   "fair_p": 0.2668,
+   "ev": -0.0262,
+   "commence": "2026-12-25T01:15:00Z"
+  }
+ ],
  "tiers": {
   "safe": null,
   "banker": null,
@@ -25,7 +94,22 @@
   "profit": null,
   "player_safe": [],
   "player_lead": [],
-  "claude": []
+  "claude": [
+   "claude:0:Tank Bigsby 50+ rushing yards",
+   "claude:1:Woody Marks 3+ receptions"
+  ]
  },
- "sports": {}
+ "sports": {
+  "NFL": {
+   "safe": null,
+   "banker": null,
+   "hailmary": null,
+   "straight": [],
+   "value": [],
+   "player_safe": [],
+   "player_lead": [],
+   "combo_safe": null,
+   "combo_value": null
+  }
+ }
 }

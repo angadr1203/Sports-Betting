@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "sport": "americanfootball_nfl",
+  "event": "Houston Texans at Philadelphia Eagles",
+  "home": "Philadelphia Eagles",
+  "away": "Houston Texans",
+  "commence": "2026-12-25T01:15:00Z",
+  "market": "player_rush_yds",
+  "player": "Tank Bigsby",
+  "team": "Over",
+  "point": 49.5,
+  "selection": "Tank Bigsby 50+ rushing yards",
+  "american": "-154",
+  "reason": "Saquon Barkley (neck, injured reserve) and Will Shipley (out) are both missing, per Yahoo Sports and ESPN, so Bigsby becomes the Eagles' lead back on a rainy night; he ran 14 times for 55 yards in his biggest workload this season (FanDuel price via TheLines).",
+  "flags": ["He has reached 50 yards in only 1 of 6 games this season, all as a backup or part-timer. AJ Dillon could take carries.", "Previews show different FanDuel lines (one has over 57.5 at -114). Take it only at 50+ around -154 or better."]
+ },
+ {
+  "sport": "americanfootball_nfl",
+  "event": "Houston Texans at Philadelphia Eagles",
+  "home": "Philadelphia Eagles",
+  "away": "Houston Texans",
+  "commence": "2026-12-25T01:15:00Z",
+  "market": "player_receptions",
+  "player": "Woody Marks",
+  "team": "Over",
+  "point": 2.5,
+  "selection": "Woody Marks 3+ receptions",
+  "american": "-114",
+  "reason": "With David Montgomery on injured reserve (ESPN), Marks has 3 catches on 5 targets in each of the Texans' two games since, and 3+ in three of his last four (FanDuel price via TheLines).",
+  "flags": ["He has 3+ catches in only 5 of 13 games this season. If Houston leads comfortably, it may throw less."]
+ }
+]
