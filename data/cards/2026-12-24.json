@@ -40,7 +40,7 @@
    "id": "claude:0:Tank Bigsby 50+ rushing yards",
    "league": "NFL",
    "odds": 1.6494,
-   "result": null
+   "result": "W"
   },
   "claude:1:Woody Marks 3+ receptions": {
    "sport": "americanfootball_nfl",
@@ -61,7 +61,7 @@
    "id": "claude:1:Woody Marks 3+ receptions",
    "league": "NFL",
    "odds": 1.8772,
-   "result": null
+   "result": "L"
   }
  },
  "board": [

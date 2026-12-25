@@ -1,0 +1,32 @@
+[
+ {
+  "sport": "americanfootball_nfl",
+  "event": "Los Angeles Rams at Seattle Seahawks",
+  "home": "Seattle Seahawks",
+  "away": "Los Angeles Rams",
+  "commence": "2026-12-26T01:15:00Z",
+  "market": "player_rush_yds",
+  "player": "Blake Corum",
+  "team": "Over",
+  "point": 71.5,
+  "selection": "Blake Corum over 71.5 rushing yards",
+  "american": "-115",
+  "reason": "Corum has taken over as the Rams' lead back (57 carries to Kyren Williams' 16 over the last three games) with Puka Nacua and Davante Adams both out, and he has cleared 71.5 in 7 of his last 8 (bet365 price via Covers).",
+  "flags": ["This is a bet365 price, not FanDuel. SI has the line at 75.5 elsewhere: he cleared that in 6 of his last 8.", "The Rams are underdogs. If they fall behind, they may run less."]
+ },
+ {
+  "sport": "basketball_nba",
+  "event": "Philadelphia 76ers at Los Angeles Lakers",
+  "home": "Los Angeles Lakers",
+  "away": "Philadelphia 76ers",
+  "commence": "2026-12-25T22:00:00Z",
+  "market": "player_assists",
+  "player": "Austin Reaves",
+  "team": "Over",
+  "point": 5.5,
+  "selection": "Austin Reaves 6+ assists",
+  "american": "-205",
+  "reason": "Luka Doncic is ruled out (quad, per ESPN), so Reaves runs the offense; he had 7, 10 and 8 assists in the Lakers' last three games without Doncic (FanDuel price via FanDuel Research).",
+  "flags": ["Small sample: over the full season he has 6+ assists in 3 of 5 games without Doncic and 7 of 19 with him.", "Covers' projection, last updated days ago, has him at 5.8 assists. Take it only at -205 or better."]
+ }
+]
