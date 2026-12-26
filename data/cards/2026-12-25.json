@@ -222,7 +222,8 @@
    "notes": [
     "If Stephen Curry (Golden State Warriors, 29.1 pts, 28.2 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401909098:Payton Pritchard:pra": {
    "sport": "basketball_nba",
@@ -361,7 +362,8 @@
     5.0
    ],
    "label": "assists",
-   "reason": "Reached 5+ in 27 of 28 games and all of his last 10. Averages 8.9. Warriors allow 2% fewer assists than average."
+   "reason": "Reached 5+ in 27 of 28 games and all of his last 10. Averages 8.9. Warriors allow 2% fewer assists than average.",
+   "result": "W"
   },
   "dfd908bad3a3bfcae9e08bf128273b18:h2h::Los Angeles Lakers:": {
    "id": "dfd908bad3a3bfcae9e08bf128273b18:h2h::Los Angeles Lakers:",
@@ -877,7 +879,7 @@
    "id": "claude:0:Blake Corum over 71.5 rushing yards",
    "league": "NFL",
    "odds": 1.8696,
-   "result": null
+   "result": "L"
   },
   "claude:1:Austin Reaves 6+ assists": {
    "sport": "basketball_nba",
