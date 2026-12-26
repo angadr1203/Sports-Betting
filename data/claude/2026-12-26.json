@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "sport": "basketball_nba",
+  "event": "Phoenix Suns at Dallas Mavericks",
+  "home": "Dallas Mavericks",
+  "away": "Phoenix Suns",
+  "commence": "2026-12-27T01:10:00Z",
+  "market": "player_assists",
+  "player": "Cooper Flagg",
+  "team": "Over",
+  "point": 9,
+  "selection": "Cooper Flagg over 9 assists",
+  "american": "-127",
+  "reason": "With Kyrie Irving ruled out, Flagg has had 10 or more assists in 6 of his last 9 games, including 15 on Dec 24 (ESPN game log); FanDuel line and price as listed by The Lines for Dec 26."
+ }
+]
