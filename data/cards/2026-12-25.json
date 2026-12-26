@@ -78,7 +78,8 @@
    "label": "points + rebounds + assists",
    "avg": 25.620689655172413,
    "boost": true,
-   "reason": "Cleared 20.5 in 27 of 29 games, 9 of his last 10. Averages 25.6, 24.0 over his last 5. Take it at 20.5 or lower. 76ers allow 2% more points + rebounds + assists than average."
+   "reason": "Cleared 20.5 in 27 of 29 games, 9 of his last 10. Averages 25.6, 24.0 over his last 5. Take it at 20.5 or lower. 76ers allow 2% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401909098:Jayson Tatum:rebounds": {
    "sport": "basketball_nba",
@@ -132,7 +133,8 @@
     4.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 28 of 28 games and all of his last 10. Averages 7.5. Heat allow 8% more rebounds than average."
+   "reason": "Reached 4+ in 28 of 28 games and all of his last 10. Averages 7.5. Heat allow 8% more rebounds than average.",
+   "result": "W"
   },
   "ps:401909099:Tyrese Maxey:points": {
    "sport": "basketball_nba",
@@ -189,7 +191,8 @@
     28.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 28 of 29 games and all of his last 10. Averages 24.0. Lakers allow 2% fewer points than average."
+   "reason": "Reached 15+ in 28 of 29 games and all of his last 10. Averages 24.0. Lakers allow 2% fewer points than average.",
+   "result": "W"
   },
   "85a2379bc49135f2759709e55af0c4c6:h2h::Denver Nuggets:": {
    "id": "85a2379bc49135f2759709e55af0c4c6:h2h::Denver Nuggets:",
@@ -274,7 +277,8 @@
    "label": "points + rebounds + assists",
    "avg": 20.285714285714285,
    "boost": false,
-   "reason": "Cleared 16.5 in 21 of 28 games, 9 of his last 10. Averages 20.3, 19.2 over his last 5. Take it at 16.5 or lower. Heat allow 8% more points + rebounds + assists than average."
+   "reason": "Cleared 16.5 in 21 of 28 games, 9 of his last 10. Averages 20.3, 19.2 over his last 5. Take it at 16.5 or lower. Heat allow 8% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "d60e7fc0690e4dff121a086395e24de4:h2h::Boston Celtics:": {
    "id": "d60e7fc0690e4dff121a086395e24de4:h2h::Boston Celtics:",
@@ -302,7 +306,8 @@
     "Out: Amari Williams"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401909101:Nikola Jokic:assists": {
    "sport": "basketball_nba",
@@ -386,7 +391,8 @@
    "notes": [
     "If LeBron James (Philadelphia 76ers, 17.8 pts, 32.9 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "a6555e8b7252dfb32f1817fc8c59ad83:h2h::San Antonio Spurs:": {
    "id": "a6555e8b7252dfb32f1817fc8c59ad83:h2h::San Antonio Spurs:",
@@ -415,7 +421,8 @@
     "Out: Jayden Quaintance, De'Aaron Fox, Keldon Johnson"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "ps:401909097:Stephon Castle:pra": {
    "sport": "basketball_nba",
@@ -475,7 +482,8 @@
     32.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 29.7. Knicks allow 7% more points + rebounds + assists than average. FanDuel's line is 18.5: 29 of 32 games cleared it."
+   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 29.7. Knicks allow 7% more points + rebounds + assists than average. FanDuel's line is 18.5: 29 of 32 games cleared it.",
+   "result": "L"
   },
   "ps:401909099:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -527,7 +535,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 24 of 24 games and all of his last 10. Averages 25.1. 76ers allow an average amount of points. FanDuel's line is 17.5: 22 of 24 games cleared it."
+   "reason": "Reached 15+ in 24 of 24 games and all of his last 10. Averages 25.1. 76ers allow an average amount of points. FanDuel's line is 17.5: 22 of 24 games cleared it.",
+   "result": "W"
   },
   "ps:401909097:Victor Wembanyama:pra": {
    "sport": "basketball_nba",
@@ -585,7 +594,8 @@
     28.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 30+ in 28 of 30 games and all of his last 10. Averages 47.2. Knicks allow 7% more points + rebounds + assists than average."
+   "reason": "Reached 30+ in 28 of 30 games and all of his last 10. Averages 47.2. Knicks allow 7% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401909098:Davion Mitchell:pra": {
    "sport": "basketball_nba",
@@ -640,7 +650,8 @@
     22.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 29 of 29 games and all of his last 10. Averages 26.8. Celtics allow 2% more points + rebounds + assists than average. FanDuel's line is 20.5: 28 of 29 games cleared it."
+   "reason": "Reached 15+ in 29 of 29 games and all of his last 10. Averages 26.8. Celtics allow 2% more points + rebounds + assists than average. FanDuel's line is 20.5: 28 of 29 games cleared it.",
+   "result": "L"
   },
   "pl:401909097:Dylan Harper:pra": {
    "sport": "basketball_nba",
@@ -695,7 +706,8 @@
    "label": "points + rebounds + assists",
    "avg": 28.576923076923077,
    "boost": true,
-   "reason": "Cleared 24.5 in 20 of 26 games, 8 of his last 10. Averages 28.6, 32.0 over his last 5. Take it at 24.5 or lower. Knicks allow 7% more points + rebounds + assists than average."
+   "reason": "Cleared 24.5 in 20 of 26 games, 8 of his last 10. Averages 28.6, 32.0 over his last 5. Take it at 24.5 or lower. Knicks allow 7% more points + rebounds + assists than average.",
+   "result": "L"
   },
   "2b7218aa25cf98318a40e6f2469a5c5d:h2h::Minnesota Timberwolves:": {
    "id": "2b7218aa25cf98318a40e6f2469a5c5d:h2h::Minnesota Timberwolves:",
@@ -727,7 +739,8 @@
     "If Donte DiVincenzo (12.2 pts, 30.4 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Jonathan Kuminga (14.4 pts, 32.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "L"
   },
   "pl:401909100:Isaiah Hartenstein:rebounds": {
    "sport": "basketball_nba",
@@ -784,7 +797,8 @@
    "label": "rebounds",
    "avg": 11.107142857142858,
    "boost": true,
-   "reason": "Cleared 8.5 in 21 of 28 games, 9 of his last 10. Averages 11.1, 11.2 over his last 5. Take it at 8.5 or lower. Timberwolves allow 2% fewer rebounds than average."
+   "reason": "Cleared 8.5 in 21 of 28 games, 9 of his last 10. Averages 11.1, 11.2 over his last 5. Take it at 8.5 or lower. Timberwolves allow 2% fewer rebounds than average.",
+   "result": "W"
   },
   "pl:401909098:Derrick White:pra": {
    "sport": "basketball_nba",
@@ -840,7 +854,8 @@
    "label": "points + rebounds + assists",
    "avg": 22.413793103448278,
    "boost": false,
-   "reason": "Cleared 18.5 in 21 of 29 games, 10 of his last 10. Averages 22.4, 28.4 over his last 5. Take it at 18.5 or lower. Heat allow 8% more points + rebounds + assists than average."
+   "reason": "Cleared 18.5 in 21 of 29 games, 10 of his last 10. Averages 22.4, 28.4 over his last 5. Take it at 18.5 or lower. Heat allow 8% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "claude:0:Blake Corum over 71.5 rushing yards": {
    "sport": "americanfootball_nfl",
@@ -884,7 +899,7 @@
    "id": "claude:1:Austin Reaves 6+ assists",
    "league": "NBA",
    "odds": 1.4878,
-   "result": null
+   "result": "W"
   }
  },
  "board": [
