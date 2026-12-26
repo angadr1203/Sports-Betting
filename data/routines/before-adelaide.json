@@ -1,0 +1,13 @@
+{
+ "note": "Routine settings before the Adelaide schedule (Dec 26 to Jan 10). Restore these on Jan 10.",
+ "trig_0159eyxrDHXij9D2263qQWG7": {
+  "name": "Daily betting card (10am: NBA, NFL, UFC)",
+  "cron_expression": "CRON_TZ=America/Edmonton 43 9 * * *",
+  "enabled": true
+ },
+ "trig_01Dp7vyChtLCpvn8MjJxLF5F": {
+  "name": "Soccer betting card (10pm, for tomorrow)",
+  "cron_expression": "CRON_TZ=America/Edmonton 43 21 * * *",
+  "enabled": true
+ }
+}
