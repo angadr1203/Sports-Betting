@@ -552,11 +552,19 @@ def build_soccer(start, end, cfg):
     with ThreadPoolExecutor(12) as ex:
         logs = list(ex.map(lambda p: _soccer_gamelog(p[1], p[4]), players))
 
+    # How many shots each side's opponent allows, against the league average (Dec 27 backtest).
+    allow = {}
+    for key, ev in games:
+        path, lavg = cfg["sports"][key]["espn"], cfg.get("soccer_shots_avg", {}).get(key)
+        for me in ev["competitions"][0]["competitors"]:
+            allow[(ev["id"], me["team"]["displayName"])] = shots_allowed(path, me["team"]["id"], lavg)
     safe, leads = [], []
     for (key, path, ev, team, _aid, name), gl in zip(players, logs):
         if len(gl) < 8 or any(same_name(name, h) for h in hurt):
             continue
         comp = ev["competitions"][0]
+        opp_name = next(x["team"]["displayName"] for x in comp["competitors"] if x["team"]["displayName"] != team)
+        dfac = allow.get((ev["id"], opp_name), 1.0)
         home = next(x for x in comp["competitors"] if x["homeAway"] == "home")["team"]["displayName"]
         away = next(x for x in comp["competitors"] if x["homeAway"] == "away")["team"]["displayName"]
         base = {"sport": key, "league": cfg["sports"][key]["label"], "event": f"{away} at {home}", "home": home,
@@ -570,31 +578,35 @@ def build_soccer(start, end, cfg):
                 vals = [_num(g.get(k, 0)) for g in gl]
             v6 = vals[:6]
             avg = sum(vals) / len(vals)
-            if stat not in ONE_LINE:
+            if stat not in ONE_LINE and dfac >= 1.0:
+                # Safe (backtest 91%, was 86%): 90%+ this season, every one of his last 6, a milestone
+                # at least half a shot under his average, against a side that allows average shots or more.
                 for m in sorted(marks, reverse=True):
-                    if m > avg + 0.5:
+                    if m > avg - 0.5:
                         continue
                     season, recent = _rate(vals, m - 0.5), _rate(v6, m - 0.5)
-                    if season >= 0.85 and recent == 1.0:
+                    if season >= 0.90 and recent == 1.0:
                         hits = sum(v >= m for v in vals)
                         safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                      "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
                                  "vals": vals, "label": label,
                                      "american": f"{round(100 * season)}%",
-                                     "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}."})
+                                     "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}. "
+                                               f"The opponent allows {round(100 * (dfac - 1)):+d}% shots against the league average."})
                         break
-            # Lead: about an even-money line he usually clears.
-            lines = [0.5] if stat in ONE_LINE else [l + 0.5 for l in range(int(avg), -1, -1) if l + 0.5 >= 0.6 * avg]
-            for line in lines:
+            # Leads: only goal and goal-or-assist. Shots leads hit 59% in the backtest and are out.
+            # Goal (judged on FanDuel's price in run.py): scored in half his games and 5 of his last 6,
+            # against a side that allows average shots or more (64%; the old 45% / 3 of 6 rule hit 42%).
+            # Goal or assist: 70%+ this season, 3 of his last 6, same opponent check (74%, was 67%).
+            if stat not in ONE_LINE:
+                continue
+            for line in [0.5]:
                 season, recent = _rate(vals, line), _rate(v6, line)
-                need = {"goals": 0.55, "goal_or_assist": 0.70}.get(stat, 0.70)
-                if stat == "goals":  # judged on FanDuel's price in run.py; 3 of his last 6 is enough
-                    ok = season >= 0.45 and recent >= 0.5
-                elif stat == "goal_or_assist":  # no feed prices it: hit rate only, 3 of last 6 is enough
-                    ok = season >= need and recent >= 0.5
+                if stat == "goals":
+                    ok = season >= 0.5 and sum(v > 0 for v in v6) >= 5 and dfac >= 1.0
                 else:
-                    ok = season >= need and recent >= need + 0.1
-                if ok and not (stat not in ONE_LINE and line < 1):
+                    ok = season >= 0.70 and recent >= 0.5 and dfac >= 1.0
+                if ok:
                     desc = {"goals": "Scored", "goal_or_assist": "Scored or assisted"}.get(stat, f"Over {line:g} {label}")
                     leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
                                   "selection": {"goals": f"{name} to score", "goal_or_assist": f"{name} to score or assist"}.get(stat, f"{name} over {line:g} {label}"),
@@ -629,21 +641,21 @@ def build_soccer(start, end, cfg):
 
 
 def scorer_value(cands, cfg, pricer, log):
-    """Anytime goalscorer picks: a real FanDuel price that beats his scoring rate (capped at 75%) by
-    min_edge. Without a price (no budget, or FanDuel doesn't offer him) the old bar applies: 55%+ this
-    season and 4 of his last 6. At most soccer_scorer_max a day, best edge first."""
+    """Anytime goalscorer picks: a real FanDuel price that beats his scoring rate (capped at 62%) by
+    min_edge. Without a price (no budget, or FanDuel doesn't offer him) he also needs 55%+ this
+    season (build_soccer already asks for 5 of his last 6). At most soccer_scorer_max a day, best edge first."""
     from .model import american
     t = cfg["tiers"]["player_lead"]
     out = []
     for p in cands:
         q = pricer.price(p, "lead", 0)
         if q and q.get("odds"):
-            p_hit = min(p["hit"], 0.75)
+            p_hit = min(p["hit"], 0.62)  # the backtest's hit rate for this rule (64%), a little under
             edge = p_hit * q["odds"] - 1
             if edge >= t.get("scorer_min_edge", 0.05):
                 out.append({**q, "edge": round(edge, 3), "reason": p["reason"] + f" FanDuel {american(q['odds'])} implies "
                             f"{1 / q['odds']:.0%}; he scores about {p_hit:.0%} of the time."})
-        elif p["season"] >= 0.55 and p["recent"] >= 0.65:
+        elif p["season"] >= 0.55:  # no price: 55%+ this season as well (70% in the backtest)
             out.append(p)
     for q in out:  # how risky: this season's scoring rate and his last 6 together
         add_risk(q, risk_note(q.get("season", q["hit"]), q.get("recent", q["hit"]), 6, "scorer"))
@@ -753,13 +765,29 @@ def build_soccer_games(start, end, cfg, cands):
                     q["recent"] = recent6[(market, side, point)]
                     add_risk(q, risk_note(p, q["recent"], 6, "team"))
                     picks.append(q)
-                # Safe: Over 1.5 / Under 4.5 at 85%+. Lead: the likeliest of over/under 2.5 and both
-                # teams to score, at 62%+.
-                sp = [q for q in picks if q["hit"] >= 0.85 and (
-                    (q["market"] == "totals" and q["point"] in (1.5, 4.5)) or (q["market"] == "team_totals" and q["point"] == 0.5))]
-                lp = [q for q in picks if q["hit"] >= 0.70 and (
-                    (q["market"] == "totals" and q["point"] == 2.5) or q["market"] == "btts"
-                    or (q["market"] == "team_totals" and q["point"] == 1.5))]
+                # Rules from the Dec 27 backtest on every tracked league match this season (README).
+                xg = {home: (sum(f for f, _ in hr) / len(hr) + sum(g for _, g in ar) / len(ar)) / 2,
+                      away: (sum(f for f, _ in ar) / len(ar) + sum(g for _, g in hr) / len(hr)) / 2}
+
+                def safe_ok(q):
+                    if q["market"] == "totals" and q["point"] == 4.5:  # 91% (was 88%)
+                        return q["hit"] >= 0.85 and q["recent"] >= 0.85
+                    if q["market"] == "totals" and q["point"] == 1.5 and q["team"] == "Over":  # 90% (was 81%)
+                        return q["hit"] >= 0.85 and q["recent"] >= 0.85 and gpg >= 3.2
+                    if q["market"] == "team_totals" and q["point"] == 0.5:  # 93% (was 85%)
+                        return q["hit"] >= 0.85 and xg[q["team"]] >= 2.2
+                    return False
+
+                def lead_ok(q):  # both teams to score and under 2.5 are out: 46% and too few
+                    if q["market"] == "totals" and q["point"] == 2.5 and q["team"] == "Over":  # 75% (was 67%)
+                        return q["hit"] >= 0.75 and q["recent"] >= 0.75 and gpg >= 3.2
+                    if q["market"] == "team_totals" and q["point"] == 1.5:  # 75%
+                        return q["hit"] >= 0.70 and xg[q["team"]] >= 2.0
+                    if q["market"] == "team_totals" and q["point"] == 0.5:  # 87%
+                        return q["hit"] >= 0.85 and xg[q["team"]] >= 1.8
+                    return False
+                sp = [q for q in picks if safe_ok(q)]
+                lp = [q for q in picks if lead_ok(q) and not safe_ok(q)]
                 if sp:
                     safe.append(max(sp, key=lambda q: q["hit"]))
                 if lp:
@@ -777,22 +805,26 @@ def build_soccer_games(start, end, cfg, cands):
 _summary_cache = {}
 
 
-def _match_corners(path, event_id):
-    """Total corners in a finished match, from ESPN's match stats (None if missing)."""
+def _match_stats(path, event_id):
+    """{team id: {"corners": won corners, "shots": total shots}} for a finished match, from ESPN's
+    match stats ({} if missing)."""
     key = (path, event_id)
     if key not in _summary_cache:
+        out = {}
         try:
-            teams = feeds.espn_summary(path, event_id)["boxscore"]["teams"]
-            vals = [next((float(x.get("displayValue") or 0) for x in t.get("statistics", []) if x["name"] == "wonCorners"), None)
-                    for t in teams]
-            _summary_cache[key] = sum(vals) if len(vals) == 2 and None not in vals else None
+            for t in feeds.espn_summary(path, event_id)["boxscore"]["teams"]:
+                st = {x["name"]: x.get("displayValue") for x in t.get("statistics", [])}
+                if st.get("wonCorners") not in (None, "") and st.get("totalShots") not in (None, ""):
+                    out[str(t["team"]["id"])] = {"corners": float(st["wonCorners"]), "shots": float(st["totalShots"])}
         except Exception:
-            _summary_cache[key] = None
+            pass
+        _summary_cache[key] = out if len(out) == 2 else {}
     return _summary_cache[key]
 
 
-def _team_corners(path, team_id, n=8):
-    """Total corners in a team's last n league matches, most recent first."""
+def _team_matches(path, team_id, n=40):
+    """[(for, against)] corner and shot counts in a team's completed league matches, most recent
+    first: [{"cf", "ca", "sf", "sa"}]."""
     try:
         d = feeds._get(f"{feeds.ESPN}/{path}/teams/{team_id}/schedule").json()
     except Exception:
@@ -800,36 +832,63 @@ def _team_corners(path, team_id, n=8):
     done = sorted(((e["date"], e["id"]) for e in d.get("events", [])
                    if e["competitions"][0]["status"]["type"].get("completed")), reverse=True)[:n]
     with ThreadPoolExecutor(8) as ex:
-        vals = list(ex.map(lambda x: _match_corners(path, x[1]), done))
-    return [v for v in vals if v is not None]
+        stats = list(ex.map(lambda x: _match_stats(path, x[1]), done))
+    rows = []
+    for st in stats:
+        me = st.get(str(team_id))
+        other = next((v for k, v in st.items() if k != str(team_id)), None)
+        if me and other:
+            rows.append({"cf": me["corners"], "ca": other["corners"], "sf": me["shots"], "sa": other["shots"]})
+    return rows
+
+
+def shots_allowed(path, team_id, league_avg):
+    """How many shots a team allows a match, against the league average (1.0 = average; at least 5
+    matches, else 1.0)."""
+    rows = _team_matches(path, team_id, 12)
+    if len(rows) < 5 or not league_avg:
+        return 1.0
+    return sum(r["sa"] for r in rows) / len(rows) / league_avg
 
 
 def corner_picks(ev, key, s, cfg):
-    """(safe pick or None, lead pick or None) on total match corners for one game: each team's last
-    8 league matches. Safe: the highest line both teams' matches cleared 85%+ of the time; lead: the
-    highest at 62%+. Lines 6.5-12.5."""
+    """(safe pick or None, lead pick or None) on total match corners for one game. Backtested on every
+    tracked league match this season (Dec 27): safe needs both teams' last 8 matches and their whole
+    season to clear the line 90%+ of the time, and each team's last 8 at 85%+ (88% hit, was 81%).
+    Lead: 80%+ over the last 8, 75%+ this season, a line of 7.5-9.5, and both teams' corners for and
+    against adding up to 2+ more than the line (76%, was 73%)."""
     comp = ev["competitions"][0]
     h = next(x for x in comp["competitors"] if x["homeAway"] == "home")
     a = next(x for x in comp["competitors"] if x["homeAway"] == "away")
-    hc, ac = _team_corners(s["espn"], h["team"]["id"]), _team_corners(s["espn"], a["team"]["id"])
-    if len(hc) < 5 or len(ac) < 5:
+    hs, as_ = _team_matches(s["espn"], h["team"]["id"]), _team_matches(s["espn"], a["team"]["id"])
+    if len(hs) < 6 or len(as_) < 6:
         return None, None
+    hc8, ac8 = [r["cf"] + r["ca"] for r in hs[:8]], [r["cf"] + r["ca"] for r in as_[:8]]
+    hcs, acs = [r["cf"] + r["ca"] for r in hs], [r["cf"] + r["ca"] for r in as_]
     home, away = h["team"]["displayName"], a["team"]["displayName"]
-    avg = (sum(hc) / len(hc) + sum(ac) / len(ac)) / 2
+    avg = (sum(hc8) / len(hc8) + sum(ac8) / len(ac8)) / 2
+    mean = lambda rows, k: sum(r[k] for r in rows) / len(rows)
+    exp = (mean(hs[:8], "cf") + mean(as_[:8], "ca")) / 2 + (mean(as_[:8], "cf") + mean(hs[:8], "ca")) / 2
+    r_ = lambda v, line: sum(x > line for x in v) / len(v)
+
     def pick(line, prob, tag):
-        recent = (sum(v > line for v in hc[:4]) / len(hc[:4]) + sum(v > line for v in ac[:4]) / len(ac[:4])) / 2
+        recent = (r_(hc8[:4], line) + r_(ac8[:4], line)) / 2
         return add_risk({"id": f"sc:{ev['id']}:{tag}:{line}", "sport": key, "league": s["label"], "event": f"{away} at {home}",
                 "home": home, "away": away, "commence": ev["date"], "player": None, "book": "fanduel",
                 "odds": None, "american": f"{round(100 * prob)}%", "fair_p": None, "flags": [], "notes": [],
                 "market": "totals_corners", "team": "Over", "point": line, "hit": prob, "avg": avg,
                 "selection": f"Over {line:g} corners ({away} at {home})",
-                "reason": f"About {round(100 * prob)}% from both teams' last {len(hc)} and {len(ac)} league matches. "
-                          f"Their matches average {avg:.1f} corners.", "recent": recent},
-                        risk_note(prob, recent, 4, "team").replace("this season", f"last {min(len(hc), len(ac))}"))
-    rates = {}
+                "reason": f"About {round(100 * prob)}% from both teams' last {len(hc8)} and {len(ac8)} league matches "
+                          f"({round(100 * (r_(hcs, line) + r_(acs, line)) / 2)}% all season). Their matches average {avg:.1f} corners; "
+                          f"their corners for and against point to about {exp:.1f}.", "recent": recent},
+                        risk_note(prob, recent, 4, "team").replace("this season", f"last {min(len(hc8), len(ac8))}"))
+    safe_l, lead_l = [], []
     for line in [x + 0.5 for x in range(6, 13)]:
-        rates[line] = (sum(v > line for v in hc) / len(hc) + sum(v > line for v in ac) / len(ac)) / 2
-    safe_l = [l for l, r in rates.items() if r >= 0.85]
-    lead_l = [l for l, r in rates.items() if 0.70 <= r < 0.85]
-    return (pick(max(safe_l), rates[max(safe_l)], "safe") if safe_l else None,
-            pick(max(lead_l), rates[max(lead_l)], "lead") if lead_l else None)
+        p8 = (r_(hc8, line) + r_(ac8, line)) / 2
+        ps = (r_(hcs, line) + r_(acs, line)) / 2
+        if p8 >= 0.9 and ps >= 0.9 and min(r_(hc8, line), r_(ac8, line)) >= 0.85:
+            safe_l.append((line, p8))
+        elif p8 >= 0.8 and ps >= 0.75 and 7.5 <= line <= 9.5 and exp - line >= 2:
+            lead_l.append((line, p8))
+    return (pick(*max(safe_l), "safe") if safe_l else None,
+            pick(*max(lead_l), "lead") if lead_l else None)
