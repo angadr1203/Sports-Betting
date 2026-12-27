@@ -936,7 +936,8 @@
    "label": "points",
    "avg": 13.842105263157896,
    "boost": true,
-   "reason": "Cleared 10.5 in 14 of 19 games, 8 of his last 10. Averages 13.8, 13.0 over his last 5. Take it at 10.5 or lower. Bulls allow 11% more points than average."
+   "reason": "Cleared 10.5 in 14 of 19 games, 8 of his last 10. Averages 13.8, 13.0 over his last 5. Take it at 10.5 or lower. Bulls allow 11% more points than average.",
+   "result": "W"
   },
   "ps:401910187:Ja Morant:pra": {
    "sport": "basketball_nba",
@@ -978,7 +979,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 14 of 14 games and all of his last 10. Averages 26.6. Wizards allow 11% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 14 of 14 games and all of his last 10. Averages 26.6. Wizards allow 11% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401910193:Devin Booker:points": {
    "sport": "basketball_nba",
@@ -1036,7 +1038,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 28 of 30 games and all of his last 10. Averages 26.5. Mavericks allow an average amount of points."
+   "reason": "Reached 15+ in 28 of 30 games and all of his last 10. Averages 26.5. Mavericks allow an average amount of points.",
+   "result": "W"
   },
   "c93e7c4124dedbbbdae8c014f49b46ce:h2h::Dallas Mavericks:": {
    "id": "c93e7c4124dedbbbdae8c014f49b46ce:h2h::Dallas Mavericks:",
@@ -1065,7 +1068,8 @@
     "Out: Kyrie Irving, Jett Howard, Dereck Lively II, P.J. Washington"
    ],
    "notes": [],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "W"
   },
   "de67d90d643a0a3e7b6c41da95a1a0a5:h2h::Portland Trail Blazers:": {
    "id": "de67d90d643a0a3e7b6c41da95a1a0a5:h2h::Portland Trail Blazers:",
@@ -1096,7 +1100,8 @@
     "If Anthony Davis (Washington Wizards, 24.3 pts, 34.6 min a game) is ruled out, this gets stronger: still take it.",
     "If Kyshawn George (Washington Wizards, 17.6 pts, 33.7 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "ps:401910191:RJ Barrett:pra": {
    "sport": "basketball_nba",
@@ -1145,7 +1150,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 21 of 21 games and all of his last 10. Averages 29.3. Magic allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 21 of 21 games and all of his last 10. Averages 29.3. Magic allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "ps:401910190:Michael Porter Jr.:points": {
    "sport": "basketball_nba",
@@ -1200,7 +1206,8 @@
     26.0
    ],
    "label": "points",
-   "reason": "Reached 10+ in 28 of 29 games and all of his last 10. Averages 19.3. Nets allow 11% more points than average."
+   "reason": "Reached 10+ in 28 of 29 games and all of his last 10. Averages 19.3. Nets allow 11% more points than average.",
+   "result": "W"
   },
   "d9c0710852c86a326f1fc450fb4c25cd:h2h::Brooklyn Nets:": {
    "id": "d9c0710852c86a326f1fc450fb4c25cd:h2h::Brooklyn Nets:",
@@ -1228,7 +1235,8 @@
     "Out: Nolan Traore"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910193:Miles Bridges:points": {
    "sport": "basketball_nba",
@@ -1287,7 +1295,8 @@
    "label": "points",
    "avg": 15.1,
    "boost": true,
-   "reason": "Cleared 11.5 in 23 of 30 games, 8 of his last 10. Averages 15.1, 17.6 over his last 5. Take it at 11.5 or lower. Mavericks allow an average amount of points."
+   "reason": "Cleared 11.5 in 23 of 30 games, 8 of his last 10. Averages 15.1, 17.6 over his last 5. Take it at 11.5 or lower. Mavericks allow an average amount of points.",
+   "result": "W"
   },
   "a6fc2e76df6f3a0287aa5dd686ed7adf:h2h::Orlando Magic:": {
    "id": "a6fc2e76df6f3a0287aa5dd686ed7adf:h2h::Orlando Magic:",
@@ -1316,7 +1325,8 @@
     "Out: Franz Wagner, Paolo Banchero, Goga Bitadze, Noah Penda"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "pl:401910187:Deni Avdija:pra": {
    "sport": "basketball_nba",
@@ -1373,7 +1383,8 @@
    "label": "points + rebounds + assists",
    "avg": 37.32142857142857,
    "boost": true,
-   "reason": "Cleared 31.5 in 24 of 28 games, 9 of his last 10. Averages 37.3, 36.4 over his last 5. Take it at 31.5 or lower. Wizards allow 11% more points + rebounds + assists than average."
+   "reason": "Cleared 31.5 in 24 of 28 games, 9 of his last 10. Averages 37.3, 36.4 over his last 5. Take it at 31.5 or lower. Wizards allow 11% more points + rebounds + assists than average.",
+   "result": "L"
   },
   "ps:401878732:Erling Haaland:shots_on_target": {
    "sport": "soccer_epl",
@@ -1418,7 +1429,8 @@
     2.0
    ],
    "label": "shots on target",
-   "reason": "1+ shots on target in 16 of 16 games and all of his last 6. Averages 1.8."
+   "reason": "1+ shots on target in 16 of 16 games and all of his last 6. Averages 1.8.",
+   "result": "W"
   },
   "ps:401910194:Cedric Coward:pra": {
    "sport": "basketball_nba",
@@ -1507,7 +1519,8 @@
    "notes": [
     "If Lauri Markkanen (Utah Jazz, 18 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401910190:Julius Randle:rebounds": {
    "sport": "basketball_nba",
@@ -1563,7 +1576,8 @@
     8.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 28 of 30 games and all of his last 10. Averages 6.6. Pelicans allow an average amount of rebounds."
+   "reason": "Reached 4+ in 28 of 30 games and all of his last 10. Averages 6.6. Pelicans allow an average amount of rebounds.",
+   "result": "W"
   },
   "9309de3312832381732f0c61d63dbf50:h2h::Atlanta Hawks:": {
    "id": "9309de3312832381732f0c61d63dbf50:h2h::Atlanta Hawks:",
@@ -1593,7 +1607,8 @@
    "notes": [
     "If Grayson Allen (Charlotte Hornets, 14 pts, 28.1 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "L"
   },
   "ca8982dccb6c3ae01525800317287f02:h2h::Indianapolis Colts:": {
    "id": "ca8982dccb6c3ae01525800317287f02:h2h::Indianapolis Colts:",
@@ -1624,7 +1639,8 @@
     "If Chase Brown (Cincinnati Bengals, 1,017 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "kelly_pct": 0.18
+   "kelly_pct": 0.18,
+   "result": "L"
   },
   "cf5cefa5556bcd0156bd394171ef6c8e:h2h::Minnesota Vikings:": {
    "id": "cf5cefa5556bcd0156bd394171ef6c8e:h2h::Minnesota Vikings:",
@@ -1683,7 +1699,8 @@
    "notes": [
     "If Caleb Wilson (Chicago Bulls, 18.9 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910192:Kevin Huerter:pra": {
    "sport": "basketball_nba",
@@ -1741,7 +1758,8 @@
    "label": "points + rebounds + assists",
    "avg": 16.586206896551722,
    "boost": true,
-   "reason": "Cleared 12.5 in 21 of 29 games, 9 of his last 10. Averages 16.6, 20.2 over his last 5. Take it at 12.5 or lower. Bulls allow 10% more points + rebounds + assists than average. FanDuel's line is 9.5: 24 of 29 games cleared it."
+   "reason": "Cleared 12.5 in 21 of 29 games, 9 of his last 10. Averages 16.6, 20.2 over his last 5. Take it at 12.5 or lower. Bulls allow 10% more points + rebounds + assists than average. FanDuel's line is 9.5: 24 of 29 games cleared it.",
+   "result": "W"
   },
   "ps:401910187:Donovan Clingan:rebounds": {
    "sport": "basketball_nba",
@@ -1799,7 +1817,8 @@
     7.0
    ],
    "label": "rebounds",
-   "reason": "Reached 6+ in 29 of 30 games and all of his last 10. Averages 10.7. Wizards allow 15% more rebounds than average."
+   "reason": "Reached 6+ in 29 of 30 games and all of his last 10. Averages 10.7. Wizards allow 15% more rebounds than average.",
+   "result": "W"
   },
   "pl:401910189:Pascal Siakam:points": {
    "sport": "basketball_nba",
@@ -1857,7 +1876,8 @@
    "label": "points",
    "avg": 21.93103448275862,
    "boost": true,
-   "reason": "Cleared 16.5 in 25 of 29 games, 9 of his last 10. Averages 21.9, 19.6 over his last 5. Take it at 16.5 or lower. Jazz allow 1% more points than average. FanDuel's line is 14.5: 25 of 29 games cleared it."
+   "reason": "Cleared 16.5 in 25 of 29 games, 9 of his last 10. Averages 21.9, 19.6 over his last 5. Take it at 16.5 or lower. Jazz allow 1% more points than average. FanDuel's line is 14.5: 25 of 29 games cleared it.",
+   "result": "W"
   },
   "ab2c8ee57af001c27ae4db05e15e3b00:h2h::Memphis Grizzlies:": {
    "id": "ab2c8ee57af001c27ae4db05e15e3b00:h2h::Memphis Grizzlies:",
@@ -1940,7 +1960,8 @@
    "label": "points + rebounds + assists",
    "avg": 22.28,
    "boost": true,
-   "reason": "Cleared 18.5 in 19 of 25 games, 10 of his last 10. Averages 22.3, 22.0 over his last 5. Take it at 18.5 or lower. Wizards allow 11% more points + rebounds + assists than average. FanDuel's line is 19.5: 18 of 25 games cleared it."
+   "reason": "Cleared 18.5 in 19 of 25 games, 10 of his last 10. Averages 22.3, 22.0 over his last 5. Take it at 18.5 or lower. Wizards allow 11% more points + rebounds + assists than average. FanDuel's line is 19.5: 18 of 25 games cleared it.",
+   "result": "W"
   },
   "pl:401910194:Cam Spencer:pra": {
    "sport": "basketball_nba",
@@ -2106,7 +2127,8 @@
    "label": "rebounds",
    "avg": 6.892857142857143,
    "boost": true,
-   "reason": "Cleared 5.5 in 20 of 28 games, 10 of his last 10. Averages 6.9, 8.4 over his last 5. Take it at 5.5 or lower. Suns allow 2% more rebounds than average."
+   "reason": "Cleared 5.5 in 20 of 28 games, 10 of his last 10. Averages 6.9, 8.4 over his last 5. Take it at 5.5 or lower. Suns allow 2% more rebounds than average.",
+   "result": "W"
   },
   "ps:401878733:Florian Wirtz:shots": {
    "sport": "soccer_epl",
@@ -2150,7 +2172,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 2.4."
+   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 2.4.",
+   "result": "W"
   },
   "pl:401910190:Julius Randle:pra": {
    "sport": "basketball_nba",
@@ -2207,7 +2230,8 @@
    "label": "points + rebounds + assists",
    "avg": 33.03333333333333,
    "boost": false,
-   "reason": "Cleared 26.5 in 24 of 30 games, 9 of his last 10. Averages 33.0, 31.4 over his last 5. Take it at 26.5 or lower. Pelicans allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 26.5 in 24 of 30 games, 9 of his last 10. Averages 33.0, 31.4 over his last 5. Take it at 26.5 or lower. Pelicans allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "ps:401910190:Trey Murphy III:pra": {
    "sport": "basketball_nba",
@@ -2254,7 +2278,8 @@
     16.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 20 of 21 games and all of his last 10. Averages 24.2. Pelicans allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 20 of 21 games and all of his last 10. Averages 24.2. Pelicans allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "pl:401878733:Florian Wirtz:shots": {
    "sport": "soccer_epl",
@@ -2302,7 +2327,8 @@
    "season": 0.8125,
    "recent": 0.8333333333333334,
    "value_check": false,
-   "reason": "Over 1.5 shots in 13 of 16 games, 5 of his last 6. Averages 2.4. Take it at 1.5 or lower. FanDuel's line is 0.5: 16 of 16 games cleared it."
+   "reason": "Over 1.5 shots in 13 of 16 games, 5 of his last 6. Averages 2.4. Take it at 1.5 or lower. FanDuel's line is 0.5: 16 of 16 games cleared it.",
+   "result": "W"
   },
   "ps:401910193:Cooper Flagg:points": {
    "sport": "basketball_nba",
@@ -2358,7 +2384,8 @@
     32.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 26 of 28 games and all of his last 10. Averages 27.1. Suns allow 4% more points than average."
+   "reason": "Reached 15+ in 26 of 28 games and all of his last 10. Averages 27.1. Suns allow 4% more points than average.",
+   "result": "W"
   },
   "sg:401879196:totals:Over:1.5": {
    "sport": "soccer_epl",
@@ -2384,7 +2411,8 @@
    "hit": 0.96875,
    "selection": "Over 1.5 goals (Brentford at Ipswich Town)",
    "reason": "About 97% from both teams' records this season. Ipswich Town and Brentford games average 3.1 goals (16 and 16 league games).",
-   "recent": 1.0
+   "recent": 1.0,
+   "result": "L"
   },
   "pl:401910190:Jalen Green:points": {
    "sport": "basketball_nba",
@@ -2440,7 +2468,8 @@
    "label": "points",
    "avg": 14.068965517241379,
    "boost": false,
-   "reason": "Cleared 11.5 in 21 of 29 games, 9 of his last 10. Averages 14.1, 18.2 over his last 5. Take it at 11.5 or lower. Nets allow 11% more points than average."
+   "reason": "Cleared 11.5 in 21 of 29 games, 9 of his last 10. Averages 14.1, 18.2 over his last 5. Take it at 11.5 or lower. Nets allow 11% more points than average.",
+   "result": "L"
   },
   "sg:401878733:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2466,7 +2495,8 @@
    "hit": 0.96875,
    "selection": "Under 4.5 goals (Liverpool at Hull City)",
    "reason": "About 97% from both teams' records this season. Hull City and Liverpool games average 2.4 goals (16 and 16 league games).",
-   "recent": 0.9166666666666666
+   "recent": 0.9166666666666666,
+   "result": "W"
   },
   "sc:401879196:safe:6.5": {
    "id": "sc:401879196:safe:6.5",
@@ -2492,7 +2522,8 @@
    "avg": 9.6875,
    "selection": "Over 6.5 corners (Brentford at Ipswich Town)",
    "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 9.7 corners.",
-   "recent": 0.75
+   "recent": 0.75,
+   "result": "L"
   },
   "sc:401879196:lead:8.5": {
    "id": "sc:401879196:lead:8.5",
@@ -2518,7 +2549,8 @@
    "avg": 9.6875,
    "selection": "Over 8.5 corners (Brentford at Ipswich Town)",
    "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 9.7 corners.",
-   "recent": 0.75
+   "recent": 0.75,
+   "result": "L"
   },
   "pl:401879197:Kiernan Dewsbury-Hall:shots": {
    "sport": "soccer_epl",
@@ -2566,7 +2598,8 @@
    "season": 0.75,
    "recent": 0.8333333333333334,
    "value_check": false,
-   "reason": "Over 1.5 shots in 12 of 16 games, 5 of his last 6. Averages 2.5. Take it at 1.5 or lower. FanDuel's line is 0.5: 15 of 16 games cleared it."
+   "reason": "Over 1.5 shots in 12 of 16 games, 5 of his last 6. Averages 2.5. Take it at 1.5 or lower. FanDuel's line is 0.5: 15 of 16 games cleared it.",
+   "result": "W"
   },
   "sc:401878732:safe:7.5": {
    "id": "sc:401878732:safe:7.5",
@@ -2592,7 +2625,8 @@
    "avg": 10.375,
    "selection": "Over 7.5 corners (Manchester City at Newcastle United)",
    "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 10.4 corners.",
-   "recent": 0.875
+   "recent": 0.875,
+   "result": "W"
   },
   "ps:401878733:Mohamed Belloumi:shots": {
    "sport": "soccer_epl",
@@ -2635,7 +2669,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 15 of 15 games and all of his last 6. Averages 2.5."
+   "reason": "1+ shots in 15 of 15 games and all of his last 6. Averages 2.5.",
+   "result": "W"
   },
   "ps:401910192:Ausar Thompson:pra": {
    "sport": "basketball_nba",
@@ -2692,7 +2727,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 28 of 29 games and all of his last 10. Averages 25.5. Bulls allow 10% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 28 of 29 games and all of his last 10. Averages 25.5. Bulls allow 10% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "sg:401879197:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2718,7 +2754,8 @@
    "hit": 0.96875,
    "selection": "Under 4.5 goals (Sunderland at Everton)",
    "reason": "About 97% from both teams' records this season. Everton and Sunderland games average 2.5 goals (16 and 16 league games).",
-   "recent": 1.0
+   "recent": 1.0,
+   "result": "W"
   },
   "sc:401878733:safe:8.5": {
    "id": "sc:401878733:safe:8.5",
@@ -2744,7 +2781,8 @@
    "avg": 11.9375,
    "selection": "Over 8.5 corners (Liverpool at Hull City)",
    "reason": "About 94% from both teams' last 8 and 8 league matches. Their matches average 11.9 corners.",
-   "recent": 1.0
+   "recent": 1.0,
+   "result": "W"
   },
   "sg:401878731:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2770,7 +2808,8 @@
    "hit": 0.90625,
    "selection": "Under 4.5 goals (AFC Bournemouth at Tottenham Hotspur)",
    "reason": "About 91% from both teams' records this season. Tottenham Hotspur and AFC Bournemouth games average 2.4 goals (16 and 16 league games).",
-   "recent": 0.9166666666666666
+   "recent": 0.9166666666666666,
+   "result": "W"
   },
   "sc:401878737:lead:7.5": {
    "id": "sc:401878737:lead:7.5",
@@ -2847,7 +2886,8 @@
    "recent": 0.8333333333333334,
    "value_check": true,
    "reason": "Scored in 12 of 16 games, 5 of his last 6. Averages 0.9. FanDuel -141 implies 58%; he scores about 75% of the time.",
-   "edge": 0.282
+   "edge": 0.282,
+   "result": "W"
   },
   "ps:401878732:Harvey Barnes:shots": {
    "sport": "soccer_epl",
@@ -2891,7 +2931,8 @@
     1.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 2.6."
+   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 2.6.",
+   "result": "W"
   },
   "sc:401879197:lead:6.5": {
    "id": "sc:401879197:lead:6.5",
@@ -2917,7 +2958,8 @@
    "avg": 9.4375,
    "selection": "Over 6.5 corners (Sunderland at Everton)",
    "reason": "About 81% from both teams' last 8 and 8 league matches. Their matches average 9.4 corners.",
-   "recent": 0.875
+   "recent": 0.875,
+   "result": "W"
   },
   "ps:401879196:Igor Thiago:shots": {
    "sport": "soccer_epl",
@@ -2958,7 +3000,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 13 of 13 games and all of his last 6. Averages 2.2."
+   "reason": "1+ shots in 13 of 13 games and all of his last 6. Averages 2.2.",
+   "result": "W"
   },
   "pl:401878732:Erling Haaland:goal_or_assist": {
    "sport": "soccer_epl",
@@ -3006,7 +3049,8 @@
    "season": 0.75,
    "recent": 0.8333333333333334,
    "value_check": false,
-   "reason": "Scored or assisted in 12 of 16 games, 5 of his last 6. Averages 0.9."
+   "reason": "Scored or assisted in 12 of 16 games, 5 of his last 6. Averages 0.9.",
+   "result": "W"
   },
   "claude:0:Cooper Flagg over 9 assists": {
    "sport": "basketball_nba",
@@ -3025,7 +3069,7 @@
    "league": "NBA",
    "odds": 1.7874,
    "flags": [],
-   "result": null
+   "result": "W"
   }
  },
  "board": [
