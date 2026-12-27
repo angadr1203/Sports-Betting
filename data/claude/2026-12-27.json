@@ -1,0 +1,30 @@
+[
+ {
+  "sport": "americanfootball_nfl",
+  "commence": "2026-12-27T18:00:00Z",
+  "event": "Cleveland Browns at Baltimore Ravens",
+  "home": "Baltimore Ravens",
+  "away": "Cleveland Browns",
+  "market": "player_reception_yds",
+  "player": "Ja'Kobi Lane",
+  "team": "Over",
+  "point": 35.5,
+  "selection": "Ja'Kobi Lane over 35.5 receiving yards",
+  "american": "-113",
+  "reason": "With Rashod Bateman out, Lane is Baltimore's next man up at receiver (ESPN) and had 80 and 63 yards in his last two games; FanDuel line and price as listed in Action Network's Week 16 picks."
+ },
+ {
+  "sport": "americanfootball_nfl",
+  "commence": "2026-12-27T18:00:00Z",
+  "event": "Los Angeles Chargers at Miami Dolphins",
+  "home": "Miami Dolphins",
+  "away": "Los Angeles Chargers",
+  "market": "player_rush_yds",
+  "player": "Omarion Hampton",
+  "team": "Under",
+  "point": 72.5,
+  "selection": "Omarion Hampton under 72.5 rushing yards",
+  "american": "-113",
+  "reason": "Hampton has stayed under 73 rushing yards in 10 of 14 games, with 49, 52 and 44 in his last three (ESPN game log); FanDuel line and price as listed by FanDuel Research for Dec 27."
+ }
+]

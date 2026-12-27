@@ -1489,7 +1489,8 @@
     16.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 30 of 31 games and all of his last 10. Averages 29.1. Clippers allow 2% fewer points + rebounds + assists than average."
+   "reason": "Reached 15+ in 30 of 31 games and all of his last 10. Averages 29.1. Clippers allow 2% fewer points + rebounds + assists than average.",
+   "result": "W"
   },
   "6d44f442ccd625d5aa74066003030039:h2h::Indiana Pacers:": {
    "id": "6d44f442ccd625d5aa74066003030039:h2h::Indiana Pacers:",
@@ -1669,7 +1670,8 @@
     "Out: Kyle Van Noy"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "L"
   },
   "3301eda55963f5f3b07831c63daf38c8:h2h::Detroit Pistons:": {
    "id": "3301eda55963f5f3b07831c63daf38c8:h2h::Detroit Pistons:",
@@ -1906,7 +1908,8 @@
     "Out: Quinten Post, Karim Lopez, Ty Jerome, GG Jackson"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "pl:401910187:Jrue Holiday:pra": {
    "sport": "basketball_nba",
@@ -2022,7 +2025,8 @@
    "label": "points + rebounds + assists",
    "avg": 23.4375,
    "boost": true,
-   "reason": "Cleared 19.5 in 23 of 32 games, 9 of his last 10. Averages 23.4, 30.0 over his last 5. Take it at 19.5 or lower. Clippers allow 2% fewer points + rebounds + assists than average."
+   "reason": "Cleared 19.5 in 23 of 32 games, 9 of his last 10. Averages 23.4, 30.0 over his last 5. Take it at 19.5 or lower. Clippers allow 2% fewer points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401910194:Cameron Boozer:pra": {
    "sport": "basketball_nba",
@@ -2070,7 +2074,8 @@
    "label": "points + rebounds + assists",
    "reason": "Reached 15+ in 18 of 18 games and all of his last 10. Averages 29.8. Clippers allow 2% fewer points + rebounds + assists than average.",
    "dropped": true,
-   "not_bet": "Dropped after news check: On a minutes restriction off the bench since returning Dec 22 from an ankle sprain: 20 and 21 minutes in his two games back (news reports on his return; ESPN box scores)."
+   "not_bet": "Dropped after news check: On a minutes restriction off the bench since returning Dec 22 from an ankle sprain: 20 and 21 minutes in his two games back (news reports on his return; ESPN box scores).",
+   "result": "W"
   },
   "pl:401910193:Cooper Flagg:rebounds": {
    "sport": "basketball_nba",
