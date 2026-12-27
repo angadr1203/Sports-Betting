@@ -156,7 +156,7 @@
     },
     "straight": {
       "name": "Safest straight bets",
-      "min_prob": 0.68,
+      "min_prob": 0.75,
       "max_picks": 5,
       "min_ev": -0.04
     },
@@ -225,5 +225,13 @@
   },
   "daily_base_credits": 26,
   "max_extra_pricing": 10,
-  "goal_price_credits": 4
+  "goal_price_credits": 4,
+  "soccer_shots_avg": {
+    "soccer_epl": 13.82,
+    "soccer_spain_la_liga": 13.73,
+    "soccer_italy_serie_a": 14.54,
+    "soccer_germany_bundesliga": 15.58,
+    "soccer_france_ligue_one": 13.53,
+    "soccer_uefa_champs_league": 14.64
+  }
 }

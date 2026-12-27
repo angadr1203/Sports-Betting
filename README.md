@@ -144,3 +144,29 @@ A backtest over every NBA game this season (about 1,600 picks the rules would ha
 The same backtest showed the past overstates the future: safe picks hit about 90-93% (not the 96-100% their records suggest) and leads about 68-75%. Parlays now cap their chance at 93% and 74%.
 
 **3-pointers and PRA (Dec 22).** Points + rebounds + assists (PRA) picks are made the same way as points, rebounds and assists. In the backtest PRA leads under the new checks hit 78%, the best of any stat, and safe PRA milestones 91%. 3-pointers made are less steady: milestones the safe rule would pick hit about 80%, so they are listed as leads rated at 80%. Over-the-average 3PT leads hit 25-41% and are not made.
+
+## Soccer and straights backtest (Dec 27)
+
+Every completed league match this season in the six tracked leagues: 862 matches, 7,382 player starts and DraftKings' closing odds. Each rule was replayed using only data from before each match, and checked on both halves of the season (split on Nov 21) so it isn't fitted to luck.
+
+| Pick | Old rule | New rule | Old → new hit rate |
+|---|---|---|---|
+| Under 4.5 goals (safe) | 85%+ this season | also 85%+ over each team's last 6 | 88% → 91% |
+| Over 1.5 goals (safe) | 85%+ | also 85%+ last 6, and the two teams' games average 3.2+ goals | 81% → 90% |
+| Team to score (safe) | 85%+ | also the team's expected goals (its goals for and the opponent's goals against) 2.2+ | 85% → 93% |
+| Team to score (lead) | | 85%+, expected goals 1.8+ | 87% |
+| Over 2.5 goals (lead) | 70%+ | 75%+ this season and last 6, 3.2+ goals a game | 67% → 75% |
+| Team 2+ goals (lead) | 70%+ | also expected goals 2.0+ | 75% |
+| Both teams to score, Under 2.5 | leads | removed | 46% |
+| Corners (safe) | 85%+ last 8 | 90%+ last 8 and all season, each team 85%+ | 81% → 88% |
+| Corners (lead) | 70%+ last 8 | 80%+ last 8, 75%+ season, line 7.5-9.5, expected corners 2+ over the line | 73% → 76% |
+| Player shots (safe) | 85%+ season, last 6 | 90%+ season, all of last 6, milestone half a shot under his average, opponent allows league-average shots or more | 86% → 91% |
+| Player shots (lead) | 70%+ | removed | 59% |
+| Anytime goalscorer | 45%+ season, 3 of last 6 | 50%+ season, 5 of last 6, opponent allows average shots or more; FanDuel's price must beat 62% | 42% → 64% |
+| Goal or assist | 70%+, 3 of last 6 | also opponent allows average shots or more | 67% → 74% |
+
+`soccer_shots_avg` in config.json holds each league's shots per team per match this season.
+
+**Straights.** At closing prices, favourites priced at 68–75% lost money this season (NBA −17% ROI on 70 games, soccer −5% on 57). Favourites at 75%+ roughly broke even (NBA +1.8u on 108). `straight.min_prob` is now 0.75. No rule here beats the closing moneyline: these are hit-rate picks, not edges.
+
+**Goals markets against real prices.** On the 498 matches with an Over/Under 2.5 line, the team-record model didn't beat DraftKings. Overs it rated higher than the market won 51–59% at about even money, for −8% to +1% ROI. Goals picks are therefore safe and lead legs, judged on hit rate.
