@@ -638,7 +638,8 @@
     "Out: Anfernee Jennings, Barion Brown, Tyler Shough"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "pl:401910198:Trey Murphy III:rebounds": {
    "sport": "basketball_nba",
@@ -1714,7 +1715,8 @@
     1.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 14 of 14 games and all of his last 6. Averages 2.7."
+   "reason": "1+ shots in 14 of 14 games and all of his last 6. Averages 2.7.",
+   "result": "W"
   },
   "sc:401879195:safe:6.5": {
    "id": "sc:401879195:safe:6.5",
@@ -1740,7 +1742,8 @@
    "avg": 9.4375,
    "selection": "Over 6.5 corners (Nottingham Forest at Manchester United)",
    "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 9.4 corners.",
-   "recent": 0.875
+   "recent": 0.875,
+   "result": "W"
   },
   "66cb0f1b125af7ca4659af3183762b24:h2h::Arsenal:": {
    "id": "66cb0f1b125af7ca4659af3183762b24:h2h::Arsenal:",
@@ -1766,7 +1769,8 @@
    "n_books": 2,
    "flags": [],
    "notes": [],
-   "risk": 0
+   "risk": 0,
+   "result": "L"
   },
   "ps:401878735:Y\u00e9remy Pino:shots": {
    "sport": "soccer_epl",
@@ -1809,7 +1813,8 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 13 of 15 games and all of his last 6. Averages 1.5."
+   "reason": "1+ shots in 13 of 15 games and all of his last 6. Averages 1.5.",
+   "result": "W"
   },
   "ps:401879195:Bruno Fernandes:shots": {
    "sport": "soccer_epl",
@@ -1853,7 +1858,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 15 of 16 games and all of his last 6. Averages 3.4."
+   "reason": "1+ shots in 15 of 16 games and all of his last 6. Averages 3.4.",
+   "result": "W"
   },
   "sg:401878735:team_totals:Arsenal:0.5": {
    "sport": "soccer_epl",
@@ -1879,7 +1885,8 @@
    "hit": 0.9375,
    "selection": "Arsenal to score 1+",
    "reason": "About 94% from both teams' records this season. Crystal Palace and Arsenal games average 3.2 goals (16 and 16 league games).",
-   "recent": 1.0
+   "recent": 1.0,
+   "result": "W"
   },
   "sg:401879195:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -1907,7 +1914,8 @@
    "reason": "About 88% from both teams' records this season. Manchester United and Nottingham Forest games average 2.9 goals (16 and 16 league games).",
    "recent": 0.8333333333333334,
    "dropped": true,
-   "not_bet": "Dropped after news check: Manchester United centre-back Leny Yoro is out until the new year (hamstring), and Lisandro Martinez and Matthijs de Ligt are both major doubts (Sports Mole, Gameweek 17 injury list)."
+   "not_bet": "Dropped after news check: Manchester United centre-back Leny Yoro is out until the new year (hamstring), and Lisandro Martinez and Matthijs de Ligt are both major doubts (Sports Mole, Gameweek 17 injury list).",
+   "result": "W"
   },
   "pl:401879195:Morgan Gibbs-White:shots": {
    "sport": "soccer_epl",
@@ -1954,7 +1962,8 @@
    "season": 0.8,
    "recent": 1.0,
    "value_check": false,
-   "reason": "Over 1.5 shots in 12 of 15 games, 6 of his last 6. Averages 2.3. Take it at 1.5 or lower."
+   "reason": "Over 1.5 shots in 12 of 15 games, 6 of his last 6. Averages 2.3. Take it at 1.5 or lower.",
+   "result": "W"
   },
   "sc:401878735:safe:8.5": {
    "id": "sc:401878735:safe:8.5",
@@ -1980,7 +1989,8 @@
    "avg": 10.4375,
    "selection": "Over 8.5 corners (Arsenal at Crystal Palace)",
    "reason": "About 88% from both teams' last 8 and 8 league matches. Their matches average 10.4 corners.",
-   "recent": 0.75
+   "recent": 0.75,
+   "result": "W"
   },
   "sc:401878736:lead:7.5": {
    "id": "sc:401878736:lead:7.5",
@@ -2006,7 +2016,8 @@
    "avg": 9.8125,
    "selection": "Over 7.5 corners (Chelsea at Coventry City)",
    "reason": "About 75% from both teams' last 8 and 8 league matches. Their matches average 9.8 corners.",
-   "recent": 1.0
+   "recent": 1.0,
+   "result": "L"
   },
   "ps:401878736:Morgan Rogers:shots": {
    "sport": "soccer_epl",
@@ -2050,7 +2061,8 @@
     3.0
    ],
    "label": "shots",
-   "reason": "2+ shots in 14 of 16 games and all of his last 6. Averages 2.6."
+   "reason": "2+ shots in 14 of 16 games and all of his last 6. Averages 2.6.",
+   "result": "L"
   },
   "claude:0:Ja'Kobi Lane over 35.5 receiving yards": {
    "sport": "americanfootball_nfl",
@@ -2069,7 +2081,7 @@
    "league": "NFL",
    "odds": 1.885,
    "flags": [],
-   "result": null
+   "result": "W"
   },
   "claude:1:Omarion Hampton under 72.5 rushing yards": {
    "sport": "americanfootball_nfl",
@@ -2088,7 +2100,7 @@
    "league": "NFL",
    "odds": 1.885,
    "flags": [],
-   "result": null
+   "result": "L"
   }
  },
  "board": [
