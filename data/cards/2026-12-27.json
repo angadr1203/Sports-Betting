@@ -495,7 +495,8 @@
    ],
    "risk": 0.04,
    "dropped": true,
-   "not_bet": "Dropped after news check: Luka Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis, not just questionable (ESPN injury report, Dec 26)."
+   "not_bet": "Dropped after news check: Luka Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis, not just questionable (ESPN injury report, Dec 26).",
+   "result": "W"
   },
   "ps:401910200:Darius Acuff Jr.:assists": {
    "sport": "basketball_nba",
@@ -614,7 +615,8 @@
    "notes": [
     "If Joel Embiid (20.1 pts, 31.9 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "W"
   },
   "8fd00347b6d77ce384d83cba814430d7:h2h::New Orleans Saints:": {
    "id": "8fd00347b6d77ce384d83cba814430d7:h2h::New Orleans Saints:",
@@ -1256,7 +1258,8 @@
     37.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 30 of 30 games and all of his last 10. Averages 32.6. Clippers allow an average amount of points + rebounds + assists."
+   "reason": "Reached 20+ in 30 of 30 games and all of his last 10. Averages 32.6. Clippers allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "pl:401910205:LeBron James:pra": {
    "sport": "basketball_nba",
@@ -1309,7 +1312,8 @@
    "label": "points + rebounds + assists",
    "avg": 31.208333333333332,
    "boost": true,
-   "reason": "Cleared 24.5 in 20 of 24 games, 8 of his last 10. Averages 31.2, 31.4 over his last 5. Take it at 24.5 or lower. Clippers allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 24.5 in 20 of 24 games, 8 of his last 10. Averages 31.2, 31.4 over his last 5. Take it at 24.5 or lower. Clippers allow an average amount of points + rebounds + assists.",
+   "result": "P"
   },
   "5629844b64f516e3ac845e724ab277ff:h2h::Orlando Magic:": {
    "id": "5629844b64f516e3ac845e724ab277ff:h2h::Orlando Magic:",
@@ -1574,7 +1578,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 25 of 25 games and all of his last 10. Averages 25.1. Grizzlies allow 2% more points than average."
+   "reason": "Reached 15+ in 25 of 25 games and all of his last 10. Averages 25.1. Grizzlies allow 2% more points than average.",
+   "result": "W"
   },
   "pl:401910202:Dylan Harper:pra": {
    "sport": "basketball_nba",
@@ -1695,7 +1700,8 @@
     "If Jonathan Kuminga (14.4 pts, 32.2 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Stephen Curry (Golden State Warriors, 28.7 pts, 28.3 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.03
+   "risk": 0.03,
+   "result": "L"
   },
   "ps:401879195:Liam Delap:shots": {
    "sport": "soccer_epl",

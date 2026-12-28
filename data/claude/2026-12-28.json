@@ -1,0 +1,30 @@
+[
+ {
+  "sport": "basketball_nba",
+  "commence": "2026-12-29T02:10:00Z",
+  "event": "Golden State Warriors at Phoenix Suns",
+  "home": "Phoenix Suns",
+  "away": "Golden State Warriors",
+  "market": "player_assists",
+  "player": "Yaxel Lendeborg",
+  "team": "Over",
+  "point": 5.5,
+  "selection": "Yaxel Lendeborg 6+ assists",
+  "american": "+116",
+  "reason": "Stephen Curry (knee), Draymond Green (rest) and De'Anthony Melton (knee) are all out (ESPN injury report, Dec 28), and Lendeborg has 6+ assists in 6 of the 8 games Green has missed (12 of 32 overall, ESPN game log); price as listed by FanDuel Research for Dec 28."
+ },
+ {
+  "sport": "basketball_nba",
+  "commence": "2026-12-29T03:40:00Z",
+  "event": "Minnesota Timberwolves at Denver Nuggets",
+  "home": "Denver Nuggets",
+  "away": "Minnesota Timberwolves",
+  "market": "player_assists",
+  "player": "Nikola Jokic",
+  "team": "Over",
+  "point": 9.5,
+  "selection": "Nikola Jokic 10+ assists",
+  "american": "+116",
+  "reason": "Jokic has 10+ assists in four straight games and 16 of 30 this season (ESPN game log), against a break-even rate of 46% at this price; he played 30 minutes last night, so check he isn't rested on the back-to-back; price as listed by FanDuel Research for Dec 28."
+ }
+]
