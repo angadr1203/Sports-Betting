@@ -135,7 +135,8 @@
    "label": "points + rebounds + assists",
    "avg": 30.8,
    "boost": false,
-   "reason": "Cleared 25.5 in 23 of 30 games, 9 of his last 10. Averages 30.8, 33.4 over his last 5. Take it at 25.5 or lower. Celtics allow an average amount of points + rebounds + assists."
+   "reason": "Cleared 25.5 in 23 of 30 games, 9 of his last 10. Averages 30.8, 33.4 over his last 5. Take it at 25.5 or lower. Celtics allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "pl:401910210:Rudy Gobert:points": {
    "sport": "basketball_nba",
@@ -426,7 +427,8 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 31 of 31 games and all of his last 10. Averages 5.2. Celtics allow 1% more assists than average."
+   "reason": "Reached 3+ in 31 of 31 games and all of his last 10. Averages 5.2. Celtics allow 1% more assists than average.",
+   "result": "W"
   },
   "c8af0d9a043ca46ba977a5446546b950:h2h::Boston Celtics:": {
    "id": "c8af0d9a043ca46ba977a5446546b950:h2h::Boston Celtics:",
@@ -452,7 +454,8 @@
    "n_books": 2,
    "flags": [],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ceaad85f17bd8cb38c3d891b53f18dc7:h2h::Toronto Raptors:": {
    "id": "ceaad85f17bd8cb38c3d891b53f18dc7:h2h::Toronto Raptors:",
@@ -481,7 +484,8 @@
     "Out: Trayce Jackson-Davis, Scottie Barnes, Kawhi Leonard"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "result": "W"
   },
   "ps:401910207:RJ Barrett:pra": {
    "sport": "basketball_nba",
@@ -531,7 +535,8 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 22 of 22 games and all of his last 10. Averages 29.9. Pelicans allow 2% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 22 of 22 games and all of his last 10. Averages 29.9. Pelicans allow 2% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "ps:401910208:Jayson Tatum:rebounds": {
    "sport": "basketball_nba",
@@ -586,7 +591,8 @@
     4.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 29 of 29 games and all of his last 10. Averages 7.4. Cavaliers allow 2% more rebounds than average."
+   "reason": "Reached 4+ in 29 of 29 games and all of his last 10. Averages 7.4. Cavaliers allow 2% more rebounds than average.",
+   "result": "W"
   },
   "pl:401910208:Derrick White:pra": {
    "sport": "basketball_nba",
@@ -643,7 +649,8 @@
    "label": "points + rebounds + assists",
    "avg": 22.6,
    "boost": false,
-   "reason": "Cleared 20.5 in 21 of 30 games, 10 of his last 10. Averages 22.6, 28.8 over his last 5. Take it at 20.5 or lower. Cavaliers allow 4% more points + rebounds + assists than average. FanDuel's line is 19.5: 21 of 30 games cleared it."
+   "reason": "Cleared 20.5 in 21 of 30 games, 10 of his last 10. Averages 22.6, 28.8 over his last 5. Take it at 20.5 or lower. Cavaliers allow 4% more points + rebounds + assists than average. FanDuel's line is 19.5: 21 of 30 games cleared it.",
+   "result": "W"
   },
   "claude:0:Yaxel Lendeborg 6+ assists": {
    "sport": "basketball_nba",
