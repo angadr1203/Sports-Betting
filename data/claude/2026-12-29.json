@@ -1,0 +1,44 @@
+[
+ {
+  "sport": "basketball_nba",
+  "event": "Milwaukee Bucks at Oklahoma City Thunder",
+  "home": "Oklahoma City Thunder",
+  "away": "Milwaukee Bucks",
+  "commence": "2026-12-30T01:10:00Z",
+  "market": "player_points",
+  "player": "Jared McCain",
+  "team": "Over",
+  "point": 19.5,
+  "selection": "Jared McCain 20+ points",
+  "american": "+158",
+  "reason": "With Ajay Mitchell (torn ACL) out for the season and Jalen Williams and Chet Holmgren still out (ESPN injury report), McCain has scored 20+ in 5 of his last 6 games (13 of 32 this season, ESPN game log); Gilgeous-Alexander's expected return and a possible blowout are the risks; price as listed by FanDuel Research for Dec 29."
+ },
+ {
+  "sport": "basketball_nba",
+  "event": "Miami Heat at Dallas Mavericks",
+  "home": "Dallas Mavericks",
+  "away": "Miami Heat",
+  "commence": "2026-12-30T01:10:00Z",
+  "market": "player_points",
+  "player": "Cooper Flagg",
+  "team": "Over",
+  "point": 30.5,
+  "selection": "Cooper Flagg over 30.5 points",
+  "american": "+100",
+  "reason": "Kyrie Irving (knee) and P.J. Washington (finger) are both out tonight (ESPN injury report), and Flagg has 31+ in 5 of the 9 games Irving has missed and 5 of his last 7 overall (11 of 29 this season, ESPN game log); price as listed by FanDuel Research for Dec 29."
+ },
+ {
+  "sport": "basketball_nba",
+  "event": "Houston Rockets at Los Angeles Lakers",
+  "home": "Los Angeles Lakers",
+  "away": "Houston Rockets",
+  "commence": "2026-12-30T03:40:00Z",
+  "market": "player_assists",
+  "player": "Alperen Sengun",
+  "team": "Over",
+  "point": 6.5,
+  "selection": "Alperen Sengun over 6.5 assists",
+  "american": "-128",
+  "reason": "Sengun has 7+ assists in 20 of 28 games and 8 of his last 10 (ESPN game log), against a break-even rate of 56% at this price; price as listed by FanDuel Research for Dec 29."
+ }
+]

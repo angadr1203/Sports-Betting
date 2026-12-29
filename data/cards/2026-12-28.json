@@ -78,7 +78,8 @@
     23.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 29 of 30 games and all of his last 10. Averages 25.8. Suns allow 2% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 29 of 30 games and all of his last 10. Averages 25.8. Suns allow 2% more points + rebounds + assists than average.",
+   "result": "W"
   },
   "pl:401910208:James Harden:pra": {
    "sport": "basketball_nba",
@@ -196,7 +197,8 @@
    "label": "points",
    "avg": 9.709677419354838,
    "boost": true,
-   "reason": "Cleared 7.5 in 23 of 31 games, 9 of his last 10. Averages 9.7, 15.2 over his last 5. Take it at 7.5 or lower. Nuggets allow an average amount of points. FanDuel's line is 4.5: 28 of 31 games cleared it."
+   "reason": "Cleared 7.5 in 23 of 31 games, 9 of his last 10. Averages 9.7, 15.2 over his last 5. Take it at 7.5 or lower. Nuggets allow an average amount of points. FanDuel's line is 4.5: 28 of 31 games cleared it.",
+   "result": "W"
   },
   "df23cf6e2b3e81783be2f4e3a763b484:h2h::Phoenix Suns:": {
    "id": "df23cf6e2b3e81783be2f4e3a763b484:h2h::Phoenix Suns:",
@@ -224,7 +226,8 @@
     "Out: Dillon Brooks, Koa Peat, Mark Williams"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "result": "W"
   },
   "ps:401910210:LaMelo Ball:pra": {
    "sport": "basketball_nba",
@@ -278,7 +281,8 @@
     29.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 29.8. Nuggets allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 25 of 26 games and all of his last 10. Averages 29.8. Nuggets allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "ps:401910210:Jaden McDaniels:pra": {
    "sport": "basketball_nba",
@@ -338,7 +342,8 @@
     26.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 27.5. Nuggets allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 27.5. Nuggets allow an average amount of points + rebounds + assists.",
+   "result": "W"
   },
   "0089ab0a60332be8537d525b8b1f2d65:h2h::Denver Nuggets:": {
    "id": "0089ab0a60332be8537d525b8b1f2d65:h2h::Denver Nuggets:",
@@ -370,7 +375,8 @@
     "If Rui Hachimura (14.1 pts, 29.6 min a game) is ruled out, don't take this: find a replacement leg.",
     "If Jonathan Kuminga (Minnesota Timberwolves, 14.3 pts, 31.7 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "result": "L"
   },
   "ps:401910208:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -669,7 +675,7 @@
    "league": "NBA",
    "odds": 2.16,
    "flags": [],
-   "result": null
+   "result": "L"
   },
   "claude:1:Nikola Jokic 10+ assists": {
    "sport": "basketball_nba",
@@ -688,7 +694,7 @@
    "league": "NBA",
    "odds": 2.16,
    "flags": [],
-   "result": null
+   "result": "L"
   }
  },
  "board": [
