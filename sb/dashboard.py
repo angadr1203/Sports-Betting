@@ -3,7 +3,7 @@ import datetime as dt
 import json
 from zoneinfo import ZoneInfo
 
-from .grade import bets
+from .grade import bets, warned_bets
 from . import models
 
 TIER_ORDER = ["safe", "banker", "hailmary", "profit", "sport_safe", "sport_banker", "sport_hailmary", "straight", "value",
@@ -62,6 +62,7 @@ def build(days, cfg, out_path):
                     "assumed": {t: cfg["tiers"][t].get("assumed_american") for t in UNPRICED},
                     "curve": _curve([b for b in all_bets if b["tier"] in UNPRICED])},
         "models": [[name, models.compare(days, cfg, a, b)] for name, a, b in models.periods(cfg)],
+        "warned": _summary([b for d in days for b in warned_bets(d, cfg)]),
     }
     blob = json.dumps(data).replace("</", "<\\/")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +166,9 @@ ul{padding-left:20px}
  <p class="mut" style="margin-top:-4px" id="pnote"></p>
  <div class="kpis" id="pkpis" style="margin-top:8px"></div>
  <svg id="pcurve" role="img" aria-label="Cumulative estimated units won on player picks"></svg>
+ <h3 style="margin-top:32px">⚠ Warned picks: separate record</h3>
+ <p class="mut" style="margin-top:-4px">Picks that broke a backtested rule but were kept for the player's form. Not in the units or the models above. Player picks without a FanDuel price use the estimated price.</p>
+ <div class="kpis" id="wkpis" style="margin-top:8px"></div>
  <h3 style="margin-top:32px">Recent bets</h3>
  <div class="scroll"><table class="stack" id="recent"></table></div>
 </div></section>
@@ -227,7 +231,7 @@ const leg=p=>`<div class="leg"><div class="sel">${p.warning?'⚠ ':''}${esc(p.se
  ${p.warning?`<div class="warn">⚠ ${esc(p.warning)}</div>`:''}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
  ${(p.notes||[]).map(n=>/^Caution/.test(n)?`<div class="warn">⚠ ${esc(n)}</div>`:`<div class="note">${esc(n)}</div>`).join('')}</div>`;
-const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Ranked safest to weakest by hit rate',predictions:'Who we think wins each game. Strong 75%+, lean 60-75%, toss-up under 60%. A record only, not in the units.'};
+const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Ranked safest to weakest by hit rate',warned:'⚠ These break a backtested rule. Tracked on their own, not in the units: bet only if you agree with the note.',predictions:'Who we think wins each game. Strong 75%+, lean 60-75%, toss-up under 60%. A record only, not in the units.'};
 const parSlip=(t,par,name)=>!par?null:`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(name)}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
   ${par.dropped?`<footer class="check">${esc(par.dropped)}</footer>`:''}
   ${par.legs.map(i=>leg(T.picks[i])).join('')}
@@ -243,7 +247,7 @@ const listSlip=(t,ids,name)=>{
   ${all?`<footer><span>Top 4 together: all hit in about ${pct(all)} of past games</span></footer>`:''}
   ${t.startsWith('player_')?`<footer class="mut"><span>From ESPN game logs and team results, no odds credits. Lines without a FanDuel price show the hit rate.</span></footer>`:''}</div>`};
 const grp=k=>k.startsWith('basketball_nba')?'NBA':k.startsWith('soccer')?'Soccer':k.startsWith('americanfootball')?'NFL':k.startsWith('mma')?'UFC':'Other';
-const ORDER=[['player_safe','Safe player picks'],['player_lead','Player leads'],['predictions','Moneyline predictions: every game'],['combo_safe','Safe combo parlay'],['combo_value','Value combo parlay'],['straight','Safest straight bets'],['value','Value bets (tiny stake or skip, not in units)'],['claude',"Claude's picks"],['safe','Safe parlay (for fun, small stakes)'],['banker','Banker parlay (for fun, small stakes)'],['hailmary','Hail Mary (tiny stake or skip, not in units)']];
+const ORDER=[['player_safe','Safe player picks'],['player_lead','Player leads'],['warned','⚠ Warned picks (separate record, not in units)'],['predictions','Moneyline predictions: every game'],['combo_safe','Safe combo parlay'],['combo_value','Value combo parlay'],['straight','Safest straight bets'],['value','Value bets (tiny stake or skip, not in units)'],['claude',"Claude's picks"],['safe','Safe parlay (for fun, small stakes)'],['banker','Banker parlay (for fun, small stakes)'],['hailmary','Hail Mary (tiny stake or skip, not in units)']];
 const PARS=['safe','banker','hailmary','combo_safe','combo_value'];
 const slips=[];let bySport='';
 const emptySlip=(name,msg)=>`<div class="slip"><header><b>${esc(name)}</b></header><div class="empty">${msg}</div></div>`;
@@ -256,7 +260,7 @@ if(T){
    for(const [t,name] of ORDER){
     const ids=t==='claude'?(T.tiers.claude||[]).filter(i=>grp(T.picks[i].sport)===label):st[t];
     const html=PARS.includes(t)?parSlip(t,st[t],label+' · '+name):listSlip(t,ids,label+' · '+name);
-    if(html)out.push(html);else none.push(name);
+    if(html)out.push(html);else if(t!=='warned')none.push(name);
    }
    bySport+=`<section id="sport-${esc(label)}"><h2 style="margin-top:40px">${esc(label)}</h2>${none.length?`<p class="mut" style="margin-top:-8px">Nothing clears the bar today: ${none.map(esc).join(', ')}.</p>`:''}<div class="slips">${out.join('')}</div></section>`;
   }
@@ -281,6 +285,7 @@ $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px
 $('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds))+(b.est?' est.':''):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
 $('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
 const P=D.players;
+{const s=D.warned;$('wkpis').innerHTML=[[s.w+'–'+s.l+(s.p?'–'+s.p:''),'Record'],[u(s.units),'Units'],[(s.roi>0?'+':'')+s.roi+'%','Return on stakes'],[s.pending,'Still open']].map(([n,l],i)=>`<div class="kpi"><div class="num ${i===1&&s.units<0?'red':''}">${esc(n)}</div><div>${l}</div></div>`).join('')}
 $('models').innerHTML='<tr><th>Period</th><th>Model</th><th class="r">Record</th><th class="r">Units</th><th class="r">Per bet</th><th class="r">Per day</th><th class="r">Worst day</th><th class="r">Closing line value</th></tr>'+D.models.map(([name,m])=>['original','no_repeat','value'].map(k=>{const r=m[k];return `<tr><td>${esc(name)}</td><td>${{original:'Original',no_repeat:'No repeat',value:'Value'}[k]}</td><td class="r">${r.w}–${r.l}</td><td class="r ${r.units<0?'red':''}">${u(r.units)}</td><td class="r">${r.per_bet>=0?'+':''}${r.per_bet.toFixed(3)}</td><td class="r">${u(r.per_day)}</td><td class="r">${u(r.worst_day)}</td><td class="r">${r.clv==null?'–':(r.clv>=0?'+':'')+(100*r.clv).toFixed(1)+'% ('+r.clv_n+')'}</td></tr>`}).join('')).join('');
 $('pnote').textContent=`A flat 1-unit bet on every safe player pick and player lead, tracked separately from the card above. The feed has no FanDuel price for these, so units are estimated: safe player picks at ${P.assumed.player_safe}, player leads at ${P.assumed.player_lead}. The combo parlays use the real FanDuel price for moneyline legs and these estimates for player legs. Your real price can be shorter or longer.`;
 $('pkpis').innerHTML=[['all','All player picks and combos'],['player_safe',D.tier_names.player_safe],['player_lead',D.tier_names.player_lead],['combo_safe',D.tier_names.combo_safe],['combo_value',D.tier_names.combo_value]].map(([t,l])=>{const s=P[t];return `<div class="kpi"><div class="num ${s.units<0?'red':''}">${u(s.units)}</div><div>${esc(l)} · ${s.w}–${s.l}${s.pending?` · ${s.pending} open`:''}</div></div>`}).join('');

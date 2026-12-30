@@ -290,7 +290,11 @@ def build_card(group="all", old=None):
             g_safe, g_banker, g_hail = three_parlays(gc, t)
             g_str, g_val = model.straights(gc, t["straight"]), model.value(gc, t["value"])
             g_ps, g_pl = [p["id"] for p in gps], [p["id"] for p in gpl]
+        warned = [i for i in g_ps + g_pl if by_id[i].get("warning")]  # own section, own record, not in the units
+        g_ps = [i for i in g_ps if i not in warned]
+        g_pl = [i for i in g_pl if i not in warned]
         st = {
+            "warned": warned,
             "safe": g_safe,
             "banker": g_banker,
             "hailmary": g_hail,
@@ -324,13 +328,13 @@ def build_card(group="all", old=None):
     for q in all_repriced.values():
         by_id[q["id"]] = q
     # Singles are tracked once each, from the sport sections.
-    for k in ("straight", "value", "player_safe", "player_lead"):
-        tiers[k] = [i for st in sports.values() for i in st[k]]
+    for k in ("straight", "value", "player_safe", "player_lead", "warned"):
+        tiers[k] = [i for st in sports.values() for i in st.get(k, [])]
     if pricer.spent:
         log.append(f"Combo and profit parlays: {pricer.spent} credits to price player legs at FanDuel")
     credits = feeds.credits_left if feeds.credits_left is not None else credits
     used = set(tiers["straight"]) | set(tiers["value"]) | set(tiers["props"])
-    used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", []))
+    used |= set(tiers.get("player_safe", [])) | set(tiers.get("player_lead", [])) | set(tiers.get("warned", []))
     for st in sports.values():
         used |= set(st.get("predictions", []))
     for st in [tiers] + list(sports.values()):
@@ -437,7 +441,7 @@ def merge_cards(old, new):
     for k, v in (old.get("tiers") or {}).items():
         if v:
             tiers[k] = v
-    for k in ("straight", "value", "player_safe", "player_lead"):
+    for k in ("straight", "value", "player_safe", "player_lead", "warned"):
         tiers[k] = list(dict.fromkeys((old["tiers"].get(k) or []) + (new["tiers"].get(k) or [])))
     card["tiers"] = tiers
     card["pool"] = list({c["id"]: c for c in (old.get("pool") or []) + new.get("pool", [])}.values())
@@ -495,6 +499,13 @@ def compare():
             print(f"  {grp:7} {w}-{l}  {u:+.2f}u on {n} bets ({u / max(n, 1):+.1%} a bet)")
 
 
+def warned_report(days):
+    rows = [b for d in days for b in grade.warned_bets(d, CFG) if b["result"] in ("W", "L", "P")]
+    w, l = sum(b["result"] == "W" for b in rows), sum(b["result"] == "L" for b in rows)
+    u = sum(b["profit"] or 0 for b in rows)
+    print(f"\nWarned picks (separate, not in any model or the units): {w}-{l}, {u:+.2f}u on {len(rows)} bets")
+
+
 def compare_models():
     """`--models [from] [to]`: the original, no-repeat and value models (sb/models.py), real prices only.
     With no dates: all dates, the no-repeat cards and the normal cards after them."""
@@ -512,6 +523,7 @@ def compare_models():
             clv = f"{r['clv']:+.1%} on {r['clv_n']} moneylines" if r["clv"] is not None else "none yet"
             print(f"  {names[m]:9} {r['w']}-{r['l']} on {r['bets']} bets  {r['units']:+.2f}u  {r['per_bet']:+.3f}u a bet  "
                   f"{r['per_day']:+.2f}u a day over {r['days']} days  worst day {r['worst_day']:+.2f}u  closing line value {clv}")
+    warned_report(days)
 
 
 def main():

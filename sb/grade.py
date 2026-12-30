@@ -255,6 +255,24 @@ def _decimal(american):
     return 1 + (a / 100 if a > 0 else 100 / -a)
 
 
+def warned_bets(day, cfg=None):
+    """Warned picks (they broke a backtested rule): graded and tracked on their own, never in bets()."""
+    tiers_cfg = (cfg or {}).get("tiers", {})
+    out = []
+    for pid in (day.get("tiers") or {}).get("warned") or []:
+        p = day["picks"].get(pid)
+        if not p or p.get("not_bet"):
+            continue
+        r, odds, est = p.get("result"), p.get("odds"), False
+        if not odds:
+            kind = "player_safe" if pid.startswith("ps:") else "player_lead"
+            odds, est = round(_decimal(tiers_cfg.get(kind, {}).get("assumed_american", -110)), 4), True
+        profit = None if not r else (odds - 1 if r == "W" else -1 if r == "L" else 0)
+        out.append({"date": day["date"], "tier": "warned", "label": p["selection"], "sport": p["league"],
+                    "odds": odds, "est": est, "result": r, "profit": profit, "clv": None, "ids": [pid]})
+    return out
+
+
 def bets(day, cfg=None):
     """Every 1-unit bet a day's card made, with its result and profit in units. Player picks from game
     logs carry no book price: their units are estimated at the tier's assumed price in config.json."""
