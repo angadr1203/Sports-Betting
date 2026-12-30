@@ -245,3 +245,17 @@ The rules give each pick its numbers, then the daily session reads every game be
 That covers moneylines and player picks alike. It writes `data/review/<date>.json` entries:
 - `{"id", "action": "drop", "reason"}`: concrete news or a matchup that makes the pick unlikely to land. The pick stays on the card, marked, and out of the units.
 - `{"id", "action": "caution", "reason"}`: a real risk that doesn't justify dropping. The reason shows under the pick as "Caution (Claude's read)", and the pick stays in.
+
+## Warnings instead of hard caps (Dec 30)
+
+The caps and the back-to-back rule no longer throw a player out. When no line fits inside the rules but he still clears a higher one on his numbers, that pick stays in its own section (safe picks or leads). It is marked ⚠ with a red warning saying which rule it breaks, and it ranks 5 points lower. The rules it can break:
+- the PRA or assists cushion
+- PRA in a lopsided game
+- the 24.5 points or 34.5 PRA cap, or the 90%/80%-of-average cap
+- rebounds or assists on the second night of a back-to-back
+
+Warned picks never go into the auto-built parlays or combos. The daily review then decides each one on the matchup, form and situation:
+- `caution`, with why it should land, keeps it
+- `drop` removes it
+
+"Caution (Claude's read)" notes also show as red warnings.

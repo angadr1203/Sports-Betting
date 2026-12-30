@@ -234,7 +234,8 @@ def build_card(group="all", old=None):
             s_, l_ = [], []
             log.append(f"NBA player picks skipped: {e}")
         else:
-            log.append(f"NBA player picks from game logs: {len(s_)} safe, {len(l_)} leads")
+            log.append(f"NBA player picks from game logs: {len(s_)} safe, {len(l_)} leads "
+                       f"({sum(bool(p.get('warning')) for p in s_ + l_)} with a warning)")
         ps, pl = ps + s_, pl + l_
     if group != "main" and any(k.startswith("soccer") for k in CFG["sports"]):
         try:
@@ -300,7 +301,8 @@ def build_card(group="all", old=None):
         }
         if prefix == "basketball_nba":
             st["predictions"] = model.predictions(gc)
-        st["combo_safe"], st["combo_value"], repriced = players.combos(free(gc), free(gps), free(gpl), CFG, pricer)
+        calm = lambda rows: [p for p in rows if not p.get("warning")]  # warned picks stay out of parlays
+        st["combo_safe"], st["combo_value"], repriced = players.combos(free(gc), calm(free(gps)), calm(free(gpl)), CFG, pricer)
         mark(st["combo_safe"]), mark(st["combo_value"])
         all_repriced.update(repriced)
         for q in repriced.values():
@@ -312,7 +314,8 @@ def build_card(group="all", old=None):
     if top_slips:
         pricer.budget += CFG.get("profit_price_credits", 2)
         rep = {**{c["id"]: c for c in top_ps + top_pl if c.get("odds")}, **all_repriced}
-        tiers["profit"] = mark(players.profit_parlay(free(top), free(ps + top_ps), free(pl + top_pl), CFG, pricer, rep))
+        tiers["profit"] = mark(players.profit_parlay(free(top), [p for p in free(ps + top_ps) if not p.get("warning")],
+                                                     [p for p in free(pl + top_pl) if not p.get("warning")], CFG, pricer, rep))
         all_repriced.update(rep)
         if not tiers["profit"]:
             log.append("Profit parlay: fewer than 2 legs priced above their chance today")
@@ -413,6 +416,8 @@ def list_picks(date):
             continue
         seen.add(i)
         bits = [i, p["league"], p["event"], p["commence"], p["selection"], str(p.get("american"))]
+        if p.get("warning"):
+            bits.append(f"WARNING: {p['warning']} Keep it only if the matchup review says it's strong; else drop it")
         bits += [f"flag: {x}" for x in p.get("flags", [])] + [f"note: {x}" for x in p.get("notes", [])]
         print(" | ".join(bits))
 
