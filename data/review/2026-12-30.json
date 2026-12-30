@@ -3,5 +3,50 @@
   "id": "ps:401879189:João Pedro:shots",
   "action": "drop",
   "reason": "Doubtful with a knee problem: Xabi Alonso said he \"felt something on the knee\" after the Coventry game, and predicted lineups have him rested or facing a fitness check, though Chelsea are confident it isn't serious (Sky Sports, Sports Mole, Yahoo Sports)."
+ },
+ {
+  "id": "ps:401910223:LeBron James:points",
+  "action": "drop",
+  "reason": "Expected to sit: he has skipped one half of all four 76ers back-to-backs this season (ESPN game logs), played Tuesday in Sacramento while managing a sore back, and FantasyPros says he'll likely sit in Phoenix."
+ },
+ {
+  "id": "ps:401910222:Caleb Wilson:rebounds",
+  "action": "drop",
+  "reason": "Played only 22 and 19 minutes off the bench since returning from hand surgery (restriction around 20 minutes, Chicago Sun-Times), with exactly 4 rebounds each time, and coach Tiago Splitter hadn't said he is cleared for back-to-backs (ClutchPoints); Chicago played in Atlanta on Tuesday."
+ },
+ {
+  "id": "ps:401910225:Alperen Sengun:points",
+  "action": "caution",
+  "reason": "Second night of a back-to-back after 38 minutes on Tuesday, and he missed the second leg of Houston's last one on Dec 14 (ESPN game log); he's not on the injury report, but check he's active, and the Warriors are short-handed enough for a blowout."
+ },
+ {
+  "id": "ps:401910225:Kevin Durant:pra",
+  "action": "caution",
+  "reason": "Second night of a back-to-back after 33 minutes on Tuesday, though he has played both games of all five back-to-backs this season and reached 15+ every time (ESPN game log); check he's active."
+ },
+ {
+  "id": "pl:401910222:Derrick White:pra",
+  "action": "caution",
+  "reason": "Blowout risk: Boston is a 12.5-point favourite, and in two earlier wins over Chicago he played 18 and 26 minutes and had 15 points + rebounds + assists both times, under this line (ESPN game log)."
+ },
+ {
+  "id": "9391e1cfef8d16e9f36568a37301f825:h2h::Houston Rockets:",
+  "action": "caution",
+  "reason": "The price comes largely from Golden State's absences: Curry, Butler and Melton are out, Davis can't play yet, and Green, Porzingis and Moody were just traded (ESPN). Houston has lost two straight by 17+ and is on the second night of a back-to-back."
+ },
+ {
+  "id": "4e10de9a396f152d6bb6b718c7a30d2f:h2h::Toronto Raptors:",
+  "action": "caution",
+  "reason": "Toronto lost 109-102 to Washington last week even with 40 points from Quickley, who is now questionable with a finger sprain, and Barnes and Leonard are out; the price also leans on Washington's trade absences (ESPN)."
+ },
+ {
+  "id": "3a1916abebfd93832e2e4509c09135a8:h2h::New York Knicks:",
+  "action": "caution",
+  "reason": "Utah beat New York 127-114 on Dec 23 and the Knicks have lost four of their last five; Shamet is listed as probable, McBride is out (ESPN)."
+ },
+ {
+  "id": "2067f17f6f4960ab53cebd83111bac60:h2h::Phoenix Suns:",
+  "action": "caution",
+  "reason": "The price partly reflects likely Philadelphia rest: Embiid has sat the second night of all four back-to-backs and LeBron is expected to sit, but neither is ruled out yet and Jaylen Brown, rested Tuesday, could return (ESPN)."
  }
 ]
