@@ -371,7 +371,8 @@ def spare_credits(credits, group):
 
 
 def apply_review(day):
-    """News check from the daily session (data/review/<date>.json): drop picks the news turned against.
+    """News and matchup check from the daily session (data/review/<date>.json): "drop" picks the news or
+    the matchup turned against, "caution" adds Claude's reasoning under a pick that stays on the card.
     A dropped pick stays on the card, marked, and out of the units; a parlay with a dropped leg too."""
     f = ROOT / "data" / "review" / f'{day["date"]}.json'
     if not f.exists():
@@ -379,6 +380,13 @@ def apply_review(day):
     changed = False
     for r in json.loads(f.read_text()):
         p = day["picks"].get(r.get("id", ""))
+        if p and r.get("action") == "caution":  # Claude's read of the matchup: shown under the pick, still bet
+            note = f'Caution (Claude\'s read): {r.get("reason", "")}'.strip()
+            if note not in p.setdefault("notes", []):
+                p["notes"].append(note)
+                p["caution"] = True
+                changed = True
+            continue
         if not p or r.get("action") != "drop" or p.get("dropped"):
             continue
         p["dropped"] = True
