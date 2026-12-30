@@ -483,15 +483,22 @@ def compare():
 
 
 def compare_models():
-    """`--models [from] [to]`: the current model against the value model (sb/models.py), real prices only."""
+    """`--models [from] [to]`: the original, no-repeat and value models (sb/models.py), real prices only.
+    With no dates: all dates, the no-repeat cards and the normal cards after them."""
     i = sys.argv.index("--models")
     args = [a for a in sys.argv[i + 1:i + 3] if not a.startswith("--")]
-    res = models.compare(load_days(), CFG, *(args + [None, None])[:2])
-    print(f"Period: {args[0] if args else 'start'} to {args[1] if len(args) > 1 else 'today'} (real book prices only)")
-    for m, r in res.items():
-        clv = f"{r['clv']:+.1%} on {r['clv_n']} moneylines" if r["clv"] is not None else "none yet"
-        print(f"  {m:8} {r['w']}-{r['l']} on {r['bets']} bets  {r['units']:+.2f}u  {r['per_bet']:+.3f}u a bet  "
-              f"{r['per_day']:+.2f}u a day over {r['days']} days  worst day {r['worst_day']:+.2f}u  closing line value {clv}")
+    days = load_days()
+    pers = [(f"{args[0]} to {args[1] if len(args) > 1 else 'today'}", args[0], args[1] if len(args) > 1 else None)] if args else models.periods(CFG)
+    names = {"original": "Original", "no_repeat": "No repeat", "value": "Value"}
+    for name, a, b in pers:
+        print(f"\n{name} (real book prices only)")
+        for m, r in models.compare(days, CFG, a, b).items():
+            if not r["bets"]:
+                print(f"  {names[m]:9} no bets" + (" (these cards were built without repeats)" if m == "original" and a and models.in_experiment(a, CFG) else ""))
+                continue
+            clv = f"{r['clv']:+.1%} on {r['clv_n']} moneylines" if r["clv"] is not None else "none yet"
+            print(f"  {names[m]:9} {r['w']}-{r['l']} on {r['bets']} bets  {r['units']:+.2f}u  {r['per_bet']:+.3f}u a bet  "
+                  f"{r['per_day']:+.2f}u a day over {r['days']} days  worst day {r['worst_day']:+.2f}u  closing line value {clv}")
 
 
 def main():

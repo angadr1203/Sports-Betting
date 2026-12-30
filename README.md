@@ -180,10 +180,11 @@ On Dec 27 two upsets (Rockets −1250, Heat −400) sat on six main slips and co
 
 Picks already on the night-before soccer card count as taken. From Jan 5 to Jan 10 (6 days) the cards go back to normal, and `python3 run.py --compare` sets the two periods side by side: main units, player picks and tiny stakes, with units per bet. `max_extra_pricing` is now 30, so spare odds credits go on pricing more legs. The 25-credit reserve still holds.
 
-## Current model against the value model (from Dec 30)
+## Three models compared: original, no repeat, value (from Dec 30)
 
-Both are scored on the same cards, at real FanDuel prices only (`sb/models.py`). Bets with no book price aren't counted in either, because their units would only be a guess. Tiny stakes are out of both.
-- **Current:** every bet the card makes.
+All three are scored at real FanDuel prices only (`sb/models.py`). Bets with no book price aren't counted, because their units would only be a guess. Tiny stakes are out of all three.
+- **Original:** every bet the card makes, as before Dec 30. It's scored only on dates outside the no-repeat experiment.
+- **No repeat:** each pick on one slip only. Dec 30 to Jan 4 uses the real cards. Other dates are simulated from the same cards: slips are taken best record first, and any slip that reuses an earlier pick is left out. That's close but not exact, because a real no-repeat card refills the slip with other legs.
 - **Value:** only bets whose real price pays more than the pick's chance is worth.
   - Game legs need FanDuel at or above the sharp no-vig fair price.
   - Player and goals legs need hit rate × price ≥ 1.02. The hit rate is capped at 93% for safe-level picks, 74% for the rest and 62% for goalscorers.
@@ -191,8 +192,9 @@ Both are scored on the same cards, at real FanDuel prices only (`sb/models.py`).
 
 **Closing line value:** each graded moneyline is compared with DraftKings' closing no-vig line from ESPN, so +3% means our price paid 3% more than the close said it was worth. It's the most reliable long-run sign of an edge.
 
-**To see it:** `python3 run.py --models [from] [to]` prints both models for any dates, and the dashboard's Results section shows all dates and the period since Dec 30.
+**To see it:** `python3 run.py --models` prints all three models for all dates, the no-repeat period (Dec 30 to Jan 4) and the normal period (Jan 5 to Jan 10). Add `[from] [to]` for any other dates. The dashboard's Results section shows the same table.
 
 **At the start (Dec 14 to Dec 29):**
-- **Current:** 155–53, −3.04u, closing line value −3.6% on 32 moneylines. FanDuel's favourites were priced worse than the close.
-- **Value:** 38–15, +0.10u. Its player picks went 20–3 for +3.56u, against −1.93u for all priced player picks.
+- **Original:** 155–53, −3.04u, worst day −7.75u, closing line value −3.6% on 32 moneylines. FanDuel's favourites were priced worse than the close.
+- **No repeat (simulated):** 108–30, −2.20u, worst day −3.00u.
+- **Value:** 38–15, +0.10u, worst day −2.13u. Its player picks went 20–3 for +3.56u, against −1.93u for all priced player picks.
