@@ -202,3 +202,34 @@ All three are scored at real FanDuel prices only (`sb/models.py`). Bets with no 
 ## NFL and NBA: moneylines only (Dec 30)
 
 Every card from Dec 14 to Dec 30 was checked. No NFL spread or total ever made a slip: all 9 NFL picks were moneylines. NBA had 109 moneylines, 1 total and no spreads. Both now fetch only `h2h`. That saves 2 credits on every NFL and NBA run, about 60–70 a month, which now go to pricing player picks.
+
+## Risk review of every pick (Dec 30)
+
+300 graded picks from the cards (Dec 14 to Dec 29) were checked against the NBA season backtest (3,543 picks) and the soccer backtest (7,382 starts). New rules:
+
+**NBA safe picks**
+- PRA milestones must be at most 70% of his average. PRA was the weakest safe stat on the cards (22–5, −3.48u at real prices), and in the backtest milestones at 70–80% of average hit 87%, against 93% below 60%.
+- Assists milestones must be at most 60% of his average (82% above that).
+- No PRA safe picks in lopsided games (a team at 85%+ to win): 86%, because starters sit late. Other safe picks in those games carry a blowout note.
+
+**NBA leads**
+- The line must be at most 90% of his average (lines closer to it hit 58%). Assists lines must be at most 80% (59% above).
+- Points leads are capped at 24.5 (over 25 hit 62%) and PRA leads at 34.5 (over 35 hit 65%).
+- No rebounds or assists leads on the second night of a back-to-back (44–50%, small sample).
+
+**Threes** stay as milestone picks in the leads, rated 80%. Safe-level threes milestones hit 83% in the backtest, against 90–95% for points, rebounds and assists. Threes over/under lines hit 20–41% and are never used.
+
+**Soccer:** 1+ shots stays safe (92%). 2+ and 3+ shots move to the leads, rated 82% (they hit 82–83%).
+
+**Moneylines:** a 75%+ favourite against a side with 3+ players out gets a caution note and a small risk penalty in the rankings. Its price leans on the absences, as with the Rockets at −1250 against a Thunder bench on Dec 27.
+
+**Strongest on the cards:**
+- NBA safe rebounds 17–0, assists 18–0 and points 20–1.
+- NBA rebounds leads at lines of 5.5 or under: 20–2.
+- Soccer 1+ shots: 22–1.
+
+**Weakest on the cards:**
+- NBA safe PRA (22–5) and PRA leads over 25 (5–3).
+- Points leads at 15.5–25 (16–7).
+- Soccer corners leads (7–5, under the old rules).
+- My NBA assists picks (2–3), and FanDuel moneylines at −200 to −400 (14–5, −0.45u).

@@ -180,6 +180,13 @@ def apply_injuries(cands, espn_inj, soccer_inj, impact=None, paths=None):
                             note = (f"If {n} ({t}{', ' + line if line else ''}) is ruled out, "
                                     "this gets stronger: still take it.")
                         c["notes"].append(note)
+            # A heavy favourite against a side with 3+ players out (Rockets -1250 lost to a Thunder bench
+            # that shot 18 of 36 from three, Dec 27): the price leans on the absences, so take care.
+            opp_out = [n for t in theirs for n, st, fs, _, _ in inj.get(t, []) if st.lower() == "out"]
+            if c["market"] == "h2h" and c.get("fair_p", 0) >= 0.75 and len(opp_out) >= 3:
+                c["notes"].append(f"Caution: the opponent has {len(opp_out)} players out, so much of this price comes from "
+                                  "their absences. Depleted benches can shoot hot: a straight, not a parlay leg.")
+                risk += 0.02
             c["risk"] = min(0.05, risk + 0.01 * len(q))
         elif c["sport"].startswith("soccer") and c["market"] == "h2h" and c["team"] != "Draw":
             team = best_match(c["team"], soccer_inj)
