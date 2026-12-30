@@ -233,3 +233,15 @@ Every card from Dec 14 to Dec 30 was checked. No NFL spread or total ever made a
 - Points leads at 15.5–25 (16–7).
 - Soccer corners leads (7–5, under the old rules).
 - My NBA assists picks (2–3), and FanDuel moneylines at −200 to −400 (14–5, −0.45u).
+
+## Context review: drop or caution (Dec 30)
+
+The rules give each pick its numbers, then the daily session reads every game before the card goes out. It looks at the matchup and the opponent (defense, pace, style, who guards whom), both teams' and the player's current form, and the situation:
+- rest and back-to-backs, travel
+- minutes and role changes, teammates returning or out
+- blowout risk, motivation, rotation before cup or European games
+- weather for NFL
+
+That covers moneylines and player picks alike. It writes `data/review/<date>.json` entries:
+- `{"id", "action": "drop", "reason"}`: concrete news or a matchup that makes the pick unlikely to land. The pick stays on the card, marked, and out of the units.
+- `{"id", "action": "caution", "reason"}`: a real risk that doesn't justify dropping. The reason shows under the pick as "Caution (Claude's read)", and the pick stays in.
