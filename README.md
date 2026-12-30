@@ -198,3 +198,7 @@ All three are scored at real FanDuel prices only (`sb/models.py`). Bets with no 
 - **Original:** 155–53, −3.04u, worst day −7.75u, closing line value −3.6% on 32 moneylines. FanDuel's favourites were priced worse than the close.
 - **No repeat (simulated):** 108–30, −2.20u, worst day −3.00u.
 - **Value:** 38–15, +0.10u, worst day −2.13u. Its player picks went 20–3 for +3.56u, against −1.93u for all priced player picks.
+
+## NFL and NBA: moneylines only (Dec 30)
+
+Every card from Dec 14 to Dec 30 was checked. No NFL spread or total ever made a slip: all 9 NFL picks were moneylines. NBA had 109 moneylines, 1 total and no spreads. Both now fetch only `h2h`. That saves 2 credits on every NFL and NBA run, about 60–70 a month, which now go to pricing player picks.
