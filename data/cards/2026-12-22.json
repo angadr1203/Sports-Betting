@@ -163,7 +163,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910169",
+   "clv": -0.1026
   },
   "ps:401910171:Brandin Podziemski:pra": {
    "sport": "basketball_nba",
@@ -250,7 +252,9 @@
     "If Stephen Curry (28.9 pts, 28 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910171",
+   "clv": -0.3039
   },
   "pl:401910170:Isaiah Hartenstein:rebounds": {
    "sport": "basketball_nba",
@@ -336,7 +340,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910170",
+   "clv": -0.1358
   },
   "ps:401910169:RJ Barrett:pra": {
    "sport": "basketball_nba",

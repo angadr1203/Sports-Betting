@@ -223,7 +223,9 @@
     "If Stephen Curry (Golden State Warriors, 29.1 pts, 28.2 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401909101",
+   "clv": -0.1172
   },
   "pl:401909098:Payton Pritchard:pra": {
    "sport": "basketball_nba",
@@ -308,7 +310,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401909098",
+   "clv": -0.0422
   },
   "ps:401909101:Nikola Jokic:assists": {
    "sport": "basketball_nba",
@@ -394,7 +398,9 @@
     "If LeBron James (Philadelphia 76ers, 17.8 pts, 32.9 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401909099",
+   "clv": 0.0514
   },
   "a6555e8b7252dfb32f1817fc8c59ad83:h2h::San Antonio Spurs:": {
    "id": "a6555e8b7252dfb32f1817fc8c59ad83:h2h::San Antonio Spurs:",
@@ -424,7 +430,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401909097",
+   "clv": -0.0462
   },
   "ps:401909097:Stephon Castle:pra": {
    "sport": "basketball_nba",
@@ -742,7 +750,9 @@
     "If Jonathan Kuminga (14.4 pts, 32.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401909100",
+   "clv": -0.0633
   },
   "pl:401909100:Isaiah Hartenstein:rebounds": {
    "sport": "basketball_nba",

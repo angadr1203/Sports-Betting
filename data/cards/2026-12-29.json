@@ -619,7 +619,9 @@
    "label": "points + rebounds + assists",
    "avg": 22.185185185185187,
    "boost": true,
-   "reason": "Cleared 18.5 in 21 of 27 games, 10 of his last 10. Averages 22.2, 22.2 over his last 5. Take it at 18.5 or lower. Nets allow 10% more points + rebounds + assists than average."
+   "reason": "Cleared 18.5 in 21 of 27 games, 10 of his last 10. Averages 22.2, 22.2 over his last 5. Take it at 18.5 or lower. Nets allow 10% more points + rebounds + assists than average.",
+   "espn_id": "401910217",
+   "result": "W"
   },
   "0e023bf1f7ff2a61820cef4bd15c82ba:h2h::Oklahoma City Thunder:": {
    "id": "0e023bf1f7ff2a61820cef4bd15c82ba:h2h::Oklahoma City Thunder:",
@@ -648,7 +650,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910216",
+   "clv": -0.0543
   },
   "ps:401879192:Erling Haaland:shots_on_target": {
    "sport": "soccer_epl",
@@ -729,7 +733,9 @@
     "If CJ McCollum (14.5 pts, 26.4 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910211",
+   "clv": -0.0279
   },
   "b219621a6cfcc507d0aaf8290c2600e0:h2h::Miami Heat:": {
    "id": "b219621a6cfcc507d0aaf8290c2600e0:h2h::Miami Heat:",
@@ -756,7 +762,9 @@
    "flags": [],
    "notes": [],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910214",
+   "clv": -0.0285
   },
   "c8bd3a929fd86a39fe412323fdc811af:h2h::Philadelphia 76ers:": {
    "id": "c8bd3a929fd86a39fe412323fdc811af:h2h::Philadelphia 76ers:",
@@ -788,7 +796,10 @@
     "If Joel Embiid (19.9 pts, 31.8 min a game) is ruled out, don't take this: find a replacement leg.",
     "If LeBron James (18.1 pts, 32.8 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.05
+   "risk": 0.05,
+   "espn_id": "401910218",
+   "result": "W",
+   "clv": 0.0246
   },
   "ps:401910211:Dyson Daniels:assists": {
    "sport": "basketball_nba",
@@ -876,7 +887,10 @@
    "notes": [
     "If Luka Doncic (Los Angeles Lakers, 36 pts, 35.9 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "espn_id": "401910219",
+   "result": "L",
+   "clv": -0.0999
   },
   "aac71b496263ce2637259cbac589d7bd:h2h::Portland Trail Blazers:": {
    "id": "aac71b496263ce2637259cbac589d7bd:h2h::Portland Trail Blazers:",
@@ -907,7 +921,10 @@
    "notes": [
     "If Damian Lillard (20.9 pts, 29.9 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "espn_id": "401910217",
+   "result": "W",
+   "clv": -0.0136
   },
   "pl:401910213:Ivica Zubac:rebounds": {
    "sport": "basketball_nba",
@@ -996,7 +1013,9 @@
     "If Pascal Siakam (21.9 pts, 31.5 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910213",
+   "clv": -0.0033
   },
   "ps:401910217:Day'Ron Sharpe:rebounds": {
    "sport": "basketball_nba",
@@ -1053,7 +1072,9 @@
     8.0
    ],
    "label": "rebounds",
-   "reason": "Reached 4+ in 30 of 31 games and all of his last 10. Averages 7.9. Blazers allow an average amount of rebounds."
+   "reason": "Reached 4+ in 30 of 31 games and all of his last 10. Averages 7.9. Blazers allow an average amount of rebounds.",
+   "espn_id": "401910217",
+   "result": "W"
   },
   "pl:401910216:Kenrich Williams:pra": {
    "sport": "basketball_nba",
@@ -1278,7 +1299,9 @@
     27.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 16 of 16 games and all of his last 10. Averages 27.8. Nets allow 10% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 16 of 16 games and all of his last 10. Averages 27.8. Nets allow 10% more points + rebounds + assists than average.",
+   "espn_id": "401910217",
+   "result": "W"
   },
   "pl:401910215:Stephon Castle:points": {
    "sport": "basketball_nba",
@@ -1373,7 +1396,10 @@
     "If Damian Lillard (Portland Trail Blazers, 20.9 pts, 29.9 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "kelly_pct": 0.19
+   "kelly_pct": 0.19,
+   "espn_id": "401910217",
+   "result": "L",
+   "clv": -0.117
   },
   "0fbfb5212bfa372cab98c23f8177d015:h2h::San Antonio Spurs:": {
    "id": "0fbfb5212bfa372cab98c23f8177d015:h2h::San Antonio Spurs:",
@@ -1405,7 +1431,9 @@
     "If Victor Wembanyama (31.9 pts, 31.9 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910215",
+   "clv": 0.0943
   },
   "e8c2d04da871e5407475648c46072552:h2h::Charlotte Hornets:": {
    "id": "e8c2d04da871e5407475648c46072552:h2h::Charlotte Hornets:",
@@ -1438,7 +1466,9 @@
     "If Naz Reid (17.7 pts, 33.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910212",
+   "clv": -0.0628
   },
   "ps:401910218:Darius Acuff Jr.:assists": {
    "sport": "basketball_nba",
@@ -1496,7 +1526,9 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 4+ in 29 of 30 games and all of his last 10. Averages 7.2. 76ers allow 1% more assists than average."
+   "reason": "Reached 4+ in 29 of 30 games and all of his last 10. Averages 7.2. 76ers allow 1% more assists than average.",
+   "espn_id": "401910218",
+   "result": "W"
   },
   "sc:401879192:lead:8.5": {
    "id": "sc:401879192:lead:8.5",
@@ -1740,7 +1772,7 @@
    "league": "NBA",
    "odds": 1.7812,
    "flags": [],
-   "result": null
+   "result": "L"
   }
  },
  "board": [

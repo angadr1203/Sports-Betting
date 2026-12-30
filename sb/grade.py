@@ -46,6 +46,7 @@ def grade_pick(p, cfg, cache):
     if not best:
         return None
     comp, sides = best
+    p["espn_id"] = comp.get("id")
     st = comp["status"]["type"]
     name = st.get("name", "").lower()
     if "cancel" in name or "postpon" in name:
@@ -197,10 +198,42 @@ def _grade_fight(p, comp, sides):
     return "W" if distance == want_distance else "L"
 
 
+def closing_value(p, cfg):
+    """Closing line value of a graded moneyline pick: what its price was worth at DraftKings' closing
+    no-vig chance (ESPN's match odds). +0.05 = our price paid 5% more than the closing line said it was
+    worth. The most reliable long-run sign of a real edge. None if ESPN has no closing odds."""
+    if p["market"] != "h2h" or not p.get("odds") or not p.get("espn_id"):
+        return None
+    try:
+        pc = (feeds.espn_summary(cfg["sports"][p["sport"]]["espn"], p["espn_id"]).get("pickcenter") or [None])[0]
+    except Exception:
+        return None
+    if not pc:
+        return None
+    ml = lambda side: (pc.get(side) or {}).get("moneyLine")
+    h, a, d = ml("homeTeamOdds"), ml("awayTeamOdds"), (pc.get("drawOdds") or {}).get("moneyLine")
+    if not h or not a:
+        return None
+    inv = {k: 1 / _decimal(v) for k, v in (("h", h), ("a", a), ("d", d)) if v}
+    tot = sum(inv.values())
+    if p["team"] == "Draw":
+        side = "d"
+    else:
+        side = "h" if sim(p["team"], p["home"]) >= sim(p["team"], p["away"]) else "a"
+    if side not in inv:
+        return None
+    return round(p["odds"] * inv[side] / tot - 1, 4)
+
+
 def grade_day(day, cfg, cache):
     now = dt.datetime.now(dt.timezone.utc)
     changed = False
     for p in day["picks"].values():
+        if p.get("result") and p["market"] == "h2h" and "clv" not in p:
+            if not p.get("espn_id"):
+                grade_pick(p, cfg, cache)
+            p["clv"] = closing_value(p, cfg)
+            changed = True
         if p.get("result"):
             continue
         start = dt.datetime.fromisoformat(p["commence"].replace("Z", "+00:00"))
@@ -211,6 +244,8 @@ def grade_day(day, cfg, cache):
             r = "P"  # no result found after 4 days: void it rather than guess
         if r:
             p["result"] = r
+            if p["market"] == "h2h":
+                p["clv"] = closing_value(p, cfg)
             changed = True
     return changed
 
@@ -237,7 +272,7 @@ def bets(day, cfg=None):
                 odds, est = round(_decimal(tiers_cfg[tier]["assumed_american"]), 4), True
             profit = None if not r or not odds else (odds - 1 if r == "W" else -1 if r == "L" else 0)
             out.append({"date": day["date"], "tier": tier, "label": p["selection"], "sport": p["league"],
-                        "odds": odds, "est": est, "result": r, "profit": profit, "clv": p.get("clv")})
+                        "odds": odds, "est": est, "result": r, "profit": profit, "clv": p.get("clv"), "ids": [pid]})
     def leg_odds(p):
         if p["odds"]:
             return p["odds"]
@@ -264,5 +299,5 @@ def bets(day, cfg=None):
             r, profit = ("W", odds - 1) if odds > 1 else ("P", 0)
         out.append({"date": day["date"], "tier": tier, "label": f'{prefix}{len(legs)}-leg parlay',
                     "sport": "Mixed", "odds": par["odds"], "est": bool(par.get("est")), "result": r,
-                    "profit": profit, "clv": None})
+                    "profit": profit, "clv": None, "ids": list(par["legs"])})
     return out

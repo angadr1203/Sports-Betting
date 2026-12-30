@@ -404,7 +404,9 @@
    ],
    "notes": [],
    "risk": 0.03,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910201",
+   "clv": -0.0697
   },
   "pl:401910198:Julius Randle:pra": {
    "sport": "basketball_nba",
@@ -496,7 +498,9 @@
    "risk": 0.04,
    "dropped": true,
    "not_bet": "Dropped after news check: Luka Doncic (quadriceps) is listed as doubtful for Sunday's game against Memphis, not just questionable (ESPN injury report, Dec 26).",
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910206",
+   "clv": -0.0751
   },
   "ps:401910200:Darius Acuff Jr.:assists": {
    "sport": "basketball_nba",
@@ -584,7 +588,9 @@
     "If Grayson Allen (Charlotte Hornets, 14 pts, 28.1 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910197",
+   "clv": -0.0217
   },
   "905903cb978f25e3d19378be9f4d166a:h2h::Philadelphia 76ers:": {
    "id": "905903cb978f25e3d19378be9f4d166a:h2h::Philadelphia 76ers:",
@@ -616,7 +622,9 @@
     "If Joel Embiid (20.1 pts, 31.9 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.03,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910205",
+   "clv": 0.0084
   },
   "8fd00347b6d77ce384d83cba814430d7:h2h::New Orleans Saints:": {
    "id": "8fd00347b6d77ce384d83cba814430d7:h2h::New Orleans Saints:",
@@ -645,7 +653,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873148",
+   "clv": -0.018
   },
   "pl:401910198:Trey Murphy III:rebounds": {
    "sport": "basketball_nba",
@@ -729,7 +739,9 @@
    "risk": 0.04,
    "dropped": true,
    "not_bet": "Dropped after news check: Victor Wembanyama (ankle) is listed as doubtful for Sunday's game against the Hawks, not just questionable (Matthew Tynan via ESPN injury report, Dec 26).",
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910202",
+   "clv": -0.0731
   },
   "pl:401910201:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -1168,7 +1180,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910200",
+   "clv": -0.0012
   },
   "c5c7e995033853dc33d3f59eec77f0d5:h2h::Cleveland Cavaliers:": {
    "id": "c5c7e995033853dc33d3f59eec77f0d5:h2h::Cleveland Cavaliers:",
@@ -1200,7 +1214,9 @@
     "If Anthony Davis (Washington Wizards, 24.3 pts, 34.6 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910196",
+   "clv": -0.0791
   },
   "ps:401910205:Tyrese Maxey:pra": {
    "sport": "basketball_nba",
@@ -1343,7 +1359,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910199",
+   "clv": -0.0598
   },
   "1d08c42d1c7e9e05aa7999caa59e843d:h2h::Houston Rockets:": {
    "id": "1d08c42d1c7e9e05aa7999caa59e843d:h2h::Houston Rockets:",
@@ -1374,7 +1392,9 @@
     "If Jabari Smith Jr. (15.1 pts, 31.6 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.03,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910195",
+   "clv": -0.0303
   },
   "ps:401910198:Jalen Brunson:pra": {
    "sport": "basketball_nba",
@@ -1467,7 +1487,9 @@
    "risk": 0.03,
    "dropped": true,
    "not_bet": "Dropped after news check: Rui Hachimura (illness) is listed as doubtful for Sunday's game against the Pacers, not just questionable, with DeMar DeRozan, Spencer Jones and Trevon Brazile already out (ESPN injury report, Dec 26-27).",
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910203",
+   "clv": -0.0026
   },
   "ps:401910201:Donovan Clingan:rebounds": {
    "sport": "basketball_nba",
@@ -1668,7 +1690,9 @@
     "If Landry Shamet (11.6 pts, 28.4 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.03,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910198",
+   "clv": -0.0556
   },
   "0c4be7559b2ad55500930c8d4fb66a9f:h2h::Minnesota Timberwolves:": {
    "id": "0c4be7559b2ad55500930c8d4fb66a9f:h2h::Minnesota Timberwolves:",
@@ -1701,7 +1725,9 @@
     "If Stephen Curry (Golden State Warriors, 28.7 pts, 28.3 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.03,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910204",
+   "clv": -0.1081
   },
   "ps:401879195:Liam Delap:shots": {
    "sport": "soccer_epl",
@@ -1798,7 +1824,9 @@
    "flags": [],
    "notes": [],
    "risk": 0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401878735",
+   "clv": -0.082
   },
   "ps:401878735:Y\u00e9remy Pino:shots": {
    "sport": "soccer_epl",

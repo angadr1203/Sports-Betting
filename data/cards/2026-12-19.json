@@ -921,7 +921,9 @@
     "Price from last night's 10pm soccer run: check FanDuel's current price."
    ],
    "risk": 0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401882762",
+   "clv": -0.0723
   },
   "pl:401910145:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -1114,7 +1116,9 @@
    "notes": [],
    "risk": 0.01,
    "kelly_pct": 0.25,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910147",
+   "clv": 0.0674
   },
   "ps:401910145:Ja Morant:points": {
    "sport": "basketball_nba",
@@ -1401,7 +1405,9 @@
     "If Zach Charbonnet (493 scrimmage yards) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873125",
+   "clv": -0.0445
   },
   "pl:401910148:Luka Doncic:assists": {
    "sport": "basketball_nba",
@@ -1594,7 +1600,9 @@
     "If Brandon Miller (Charlotte Hornets, 19.2 pts, 31.1 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910145",
+   "clv": -0.0613
   },
   "eb144fd68b70fe42e639abfb73c195cd:h2h::Atlanta Hawks:": {
    "id": "eb144fd68b70fe42e639abfb73c195cd:h2h::Atlanta Hawks:",
@@ -1625,7 +1633,9 @@
     "If Wendell Carter Jr. (Orlando Magic, 12.1 pts, 31.5 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910146",
+   "clv": -0.108
   },
   "pl:401910148:Walker Kessler:points": {
    "sport": "basketball_nba",
@@ -1764,7 +1774,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873126",
+   "clv": -0.0263
   },
   "8da3d43eeaf0f9bfd42607bad6dd5899:h2h::Denver Nuggets:": {
    "id": "8da3d43eeaf0f9bfd42607bad6dd5899:h2h::Denver Nuggets:",
@@ -1796,7 +1808,9 @@
     "If Rui Hachimura (14 pts, 29.7 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910148",
+   "clv": 0.014
   },
   "pl:401910146:Tristan da Silva:points": {
    "sport": "basketball_nba",
@@ -1944,7 +1958,9 @@
    "flags": [],
    "notes": [],
    "risk": 0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401879199",
+   "clv": -0.0317
   },
   "sg:401874813:totals:Over:1.5": {
    "sport": "soccer_italy_serie_a",
@@ -2269,7 +2285,9 @@
    "flags": [],
    "notes": [],
    "risk": 0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401878740",
+   "clv": -0.0645
   },
   "pl:401875044:Tasos Douvikas:shots": {
    "sport": "soccer_italy_serie_a",
