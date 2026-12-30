@@ -38,6 +38,7 @@ h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:16px}
 .leg .px{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
 .leg .meta{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .leg .flag{grid-column:1/-1;font-size:13px;color:var(--red)}
+.warn{grid-column:1/-1;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 10px;margin:4px 0}
 .res{font-weight:800;margin-left:6px}
 .note{grid-column:1/-1;font-size:14px;font-weight:700;border-left:3px solid var(--red);padding-left:8px;margin-top:4px}
 .check{font-weight:700}
@@ -150,11 +151,12 @@ $('kpis').innerHTML=[
  [(k.roi>0?'+':'')+k.roi+'%','Return on stakes'],
  [k.pending,'Bets still open'],
 ].map(([n,l],i)=>`<div class="kpi"><div class="num ${i===1&&k.units<0?'red':''}">${esc(n)}</div><div>${l}</div></div>`).join('');
-const leg=p=>`<div class="leg"><div class="sel">${esc(p.selection)}${resTag(p.result)}${p.not_bet?' <span class="mut" style="font-size:13px">· not bet, not in units</span>':''}</div><div class="px">${esc(p.american)}</div>
+const leg=p=>`<div class="leg"><div class="sel">${p.warning?'⚠ ':''}${esc(p.selection)}${resTag(p.result)}${p.not_bet?' <span class="mut" style="font-size:13px">· not bet, not in units</span>':''}</div><div class="px">${esc(p.american)}</div>
  <div class="meta">${esc(p.league)} · ${esc(p.event)} · ${time(p.commence)}</div>
  ${p.fair_p==null?`<div class="meta">${esc(p.reason||'')}</div>`:`<div class="meta">Fair chance ${pct(p.fair_p)} · bet365: take ${esc(p.fair_american)} or better${p.ev>0?` · <b class="red">edge +${(p.ev*100).toFixed(1)}%</b>`:''}${p.kelly_pct?` · stake ${p.kelly_pct}% of bankroll`:''}${p.sharp?'':' · no sharp price'}</div>`}
+ ${p.warning?`<div class="warn">⚠ ${esc(p.warning)}</div>`:''}
  ${(p.flags||[]).map(f=>`<div class="flag">${esc(f)}</div>`).join('')}
- ${(p.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')}</div>`;
+ ${(p.notes||[]).map(n=>/^Caution/.test(n)?`<div class="warn">⚠ ${esc(n)}</div>`:`<div class="note">${esc(n)}</div>`).join('')}</div>`;
 const SUB={straight:'Highest chance to win',value:'FanDuel pays more than fair',props:'FanDuel pays more than the other books',claude:'Judgment calls from news and matchups',player_safe:'Milestones and goals lines that almost always hit: add to parlays',player_lead:'Ranked safest to weakest by hit rate',predictions:'Who we think wins each game. Strong 75%+, lean 60-75%, toss-up under 60%. A record only, not in the units.'};
 const parSlip=(t,par,name)=>!par?null:`<div class="slip ${t==='banker'?'hot':''}"><header><div><b>${esc(name)}</b><div style="font-size:14px">${par.legs.length} legs · about ${pct(par.fair_p)} to hit${par.est?' (est.)':''}</div></div><div class="num">${esc(par.american)}${par.est?'<div style="font-size:12px;font-weight:600">est.</div>':''}</div></header>
   ${par.dropped?`<footer class="check">${esc(par.dropped)}</footer>`:''}

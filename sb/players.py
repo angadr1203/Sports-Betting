@@ -203,33 +203,43 @@ def build(start, end, win_prob, cfg):
             # Cushion (Dec 30 review): PRA milestones above 70% of his average hit 87% in the backtest and
             # PRA was the weakest safe stat on the cards (22-5); assists above 60% hit 82%.
             top = {"pra": 0.70, "assists": 0.60}.get(stat, 1.0)
+            held_why = f"milestone above {round(100 * top)}% of his average" if top < 1 else ""
             if stat == "pra" and blowout:
-                top = 0  # PRA safe picks in lopsided games hit 86%: starters sit late
-            for m in sorted(marks, reverse=True):
-                if m < 0.5 * avg or m > top * avg:
-                    continue
-                season, recent = _rate(vals, m - 0.5), _rate(v10, m - 0.5)
-                if season >= 0.92 and recent == 1.0:
-                    hits = sum(v >= m for v in vals)
-                    if stat == "threes":
-                        # 3PT milestones hit about 80% in the season backtest, not the 90%+ of other safe
-                        # picks: they go to the leads, rated at 80%.
-                        leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
-                                      "selection": f"{name} {m}+ {label}", "hit": min(season, 0.80), "avg": avg,
-                                      "vals": vals, "label": label, "boost": False, "american": f"{m}+",
-                                      "reason": f"Made {m}+ threes in {hits} of {len(vals)} games and all of his last 10. "
-                                                f"Averages {avg:.1f}. Threes swing more than other stats: rated 80%." + vs})
-                        break
-                    if blowout:
-                        base_notes = base["notes"] + ["Blowout risk: one team is a heavy favourite, so starters may sit late."]
-                    else:
-                        base_notes = base["notes"]
-                    safe.append({**base, "notes": base_notes, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
-                                 "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
-                                 "vals": vals, "label": label,
-                                 "american": f"{round(100 * season)}%",
-                                 "reason": f"Reached {m}+ in {hits} of {len(vals)} games and all of his last 10. Averages {avg:.1f}." + vs})
-                    break
+                top, held_why = 0, "PRA in a lopsided game (starters may sit late)"
+
+            def find_safe(top):
+                for m in sorted(marks, reverse=True):
+                    if m < 0.5 * avg or m > top * avg:
+                        continue
+                    season, recent = _rate(vals, m - 0.5), _rate(v10, m - 0.5)
+                    if season >= 0.92 and recent == 1.0:
+                        hits = sum(v >= m for v in vals)
+                        if stat == "threes":
+                            # 3PT milestones hit about 80% in the season backtest, not the 90%+ of other safe
+                            # picks: they go to the leads, rated at 80%.
+                            return "lead", {**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                                            "selection": f"{name} {m}+ {label}", "hit": min(season, 0.80), "avg": avg,
+                                            "vals": vals, "label": label, "boost": False, "american": f"{m}+",
+                                            "reason": f"Made {m}+ threes in {hits} of {len(vals)} games and all of his last 10. "
+                                                      f"Averages {avg:.1f}. Threes swing more than other stats: rated 80%." + vs}
+                        notes = base["notes"] + (["Blowout risk: one team is a heavy favourite, so starters may sit late."] if blowout else [])
+                        return "safe", {**base, "notes": notes, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                                        "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
+                                        "vals": vals, "label": label,
+                                        "american": f"{round(100 * season)}%",
+                                        "reason": f"Reached {m}+ in {hits} of {len(vals)} games and all of his last 10. Averages {avg:.1f}." + vs}
+                return None, None
+
+            kind, q = find_safe(top)
+            if not q and held_why:
+                # Nothing inside the cushion rule, but he clears a higher milestone: it stays in the list,
+                # marked with a warning, for the daily review to keep or drop on the matchup and form.
+                kind, q = find_safe(1.0)
+                if q:
+                    q = {**q, "warning": f"Riskier than the rules allow: {held_why}. Kept for his form; check the matchup.",
+                         "hit": q["hit"] - 0.05}
+            if q:
+                (leads if kind == "lead" else safe).append(q)
             # Lead: the highest x.5 line near his average that he clears 65%+ of the time, and 70%+ lately.
             if stat == "threes" or (blowout and stat != "rebounds"):
                 continue
@@ -237,31 +247,45 @@ def build(start, end, win_prob, cfg):
                 continue  # a depleted team's passer has no one left to finish (Anthony Black, Dec 16)
             if min_trend < rule.get("min_minutes_trend", 0.97):
                 continue  # minutes falling lately: leads hit 63% vs 69%
-            if b2b and stat in ("rebounds", "assists"):
-                continue
+            avg5 = sum(vals[:5]) / 5
+
+            def find_lead(cap):
+                line = int(avg) + 0.5
+                while line > cap:
+                    line -= 1
+                while line >= 0.75 * avg:
+                    season, recent, r5 = _rate(vals, line), _rate(v10, line), _rate(vals[:5], line)
+                    if avg5 < rule.get("min_form_cushion", 1.15) * line:
+                        line -= 1
+                        continue  # last-5 average barely above the line: leads hit 59-62%
+                    if season >= 0.70 and recent >= 0.8 and r5 >= 0.8:  # likely only: 70%+ this season, 8 of last 10
+                        return {**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
+                                "selection": f"{name} over {line:g} {label}", "hit": (season + recent) / 2,
+                                "vals": vals, "label": label,
+                                "avg": avg, "boost": bool(out), "american": f"≤ {line:g}",
+                                "reason": f"Cleared {line:g} in {sum(v > line for v in vals)} of {len(vals)} games, "
+                                          f"{sum(v > line for v in v10)} of his last 10. Averages {avg:.1f}, "
+                                          f"{avg5:.1f} over his last 5. Take it at {line:g} or lower." + vs}
+                    line -= 1
+                return None
+
             # Line caps (Dec 30 review): lines within 10% of his average hit 58%; assists above 80% of it
             # hit 59%; points over 25 hit 62% and PRA over 35 hit 65%.
             cap = min(0.80 * avg if stat == "assists" else 0.90 * avg,
                       {"points": 24.5, "pra": 34.5}.get(stat, 99))
-            line = int(avg) + 0.5
-            avg5 = sum(vals[:5]) / 5
-            while line > cap:
-                line -= 1
-            while line >= 0.75 * avg:
-                season, recent, r5 = _rate(vals, line), _rate(v10, line), _rate(vals[:5], line)
-                if avg5 < rule.get("min_form_cushion", 1.15) * line:
-                    line -= 1
-                    continue  # last-5 average barely above the line: leads hit 59-62%
-                if season >= 0.70 and recent >= 0.8 and r5 >= 0.8:  # likely only: 70%+ this season, 8 of last 10
-                    leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": line,
-                                  "selection": f"{name} over {line:g} {label}", "hit": (season + recent) / 2,
-                                  "vals": vals, "label": label,
-                                  "avg": avg, "boost": bool(out), "american": f"≤ {line:g}",
-                                  "reason": f"Cleared {line:g} in {sum(v > line for v in vals)} of {len(vals)} games, "
-                                            f"{sum(v > line for v in v10)} of his last 10. Averages {avg:.1f}, "
-                                            f"{avg5:.1f} over his last 5. Take it at {line:g} or lower." + vs})
-                    break
-                line -= 1
+            q = find_lead(cap)
+            why = []
+            if not q:  # no line inside the caps: a higher line he still clears stays in, with a warning
+                q = find_lead(99)
+                if q:
+                    why.append("line above the cap (24.5 points, 34.5 PRA, 90% of his average, 80% for assists)")
+            if q and b2b and stat in ("rebounds", "assists"):
+                why.append("second night of a back-to-back (rebounds and assists leads ran 44-50%)")
+            if q and why:
+                q = {**q, "warning": "Riskier than the rules allow: " + "; ".join(why) + ". Kept for his form; check the matchup.",
+                     "hit": q["hit"] - 0.05}
+            if q:
+                leads.append(q)
 
     def pick(rows, n, per_game, rank, skip=()):
         rows = sorted(rows, key=rank, reverse=True)
