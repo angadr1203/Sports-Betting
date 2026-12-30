@@ -170,3 +170,12 @@ Every completed league match this season in the six tracked leagues: 862 matches
 **Straights.** At closing prices, favourites priced at 68–75% lost money this season (NBA −17% ROI on 70 games, soccer −5% on 57). Favourites at 75%+ roughly broke even (NBA +1.8u on 108). `straight.min_prob` is now 0.75. No rule here beats the closing moneyline: these are hit-rate picks, not edges.
 
 **Goals markets against real prices.** On the 498 matches with an Over/Under 2.5 line, the team-record model didn't beat DraftKings. Overs it rated higher than the market won 51–59% at about even money, for −8% to +1% ROI. Goals picks are therefore safe and lead legs, judged on hit rate.
+
+## No-repeat experiment (Dec 30 to Jan 5)
+
+On Dec 27 two upsets (Rockets −1250, Heat −400) sat on six main slips and cost 6 units. From Dec 30 to Jan 5, `config.json` → `experiment` makes every pick go on one slip only. Slips are filled best record first:
+- **All-sports:** banker, then safe, then Hail Mary.
+- **Each sport:** banker, safe, Hail Mary, straights, value, safe player picks, player leads, then the combos.
+- **Profit parlay:** built from whatever is left.
+
+Picks already on the night-before soccer card count as taken. From Jan 6 to Jan 10 the cards go back to normal, and `python3 run.py --compare` sets the two periods side by side: main units, player picks and tiny stakes, with units per bet. `max_extra_pricing` is now 30, so spare odds credits go on pricing more legs. The 25-credit reserve still holds.

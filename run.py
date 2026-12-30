@@ -67,6 +67,24 @@ def three_parlays(cands, t):
     return safe, banker, model.parlay(rest, t["hailmary"])
 
 
+def experiment(day):
+    """The no-repeat experiment (config "experiment"): on these card dates no pick goes on more than one
+    slip, so one upset sinks one slip, not five."""
+    e = CFG.get("experiment") or {}
+    return bool(e) and e["start"] <= day.isoformat() <= e["end"]
+
+
+def slip_legs(card):
+    """Every pick id already on one of a saved card's slips (straights and player lists included)."""
+    out = set()
+    for st in [card.get("tiers") or {}] + list((card.get("sports") or {}).values()):
+        for k, v in st.items():
+            if k in ("predictions", "claude", "props") or not v:
+                continue
+            out |= set(v["legs"] if isinstance(v, dict) else v)
+    return out
+
+
 def ufc_names(start, end):
     """Fighters on ESPN's UFC cards in the window, to keep UFC fights and drop other MMA promotions."""
     names = []
@@ -178,13 +196,32 @@ def build_card(group="all", old=None):
     if pool:
         log.append(f"All-sports slips: {len(pool)} soccer legs from last night's run still to kick off")
     top_slips = group != "soccer"
-    safe, banker, hail = three_parlays(top, t) if top_slips else (None, None, None)
+    # No-repeat experiment: each pick goes on one slip only, best-performing slips first.
+    exp = experiment(day)
+    taken = slip_legs(old) if exp and old else set()
+    if exp:
+        log.append(f"No-repeat experiment ({CFG['experiment']['start']} to {CFG['experiment']['end']}): every pick is on one slip only")
+
+    def free(pool):
+        return [c for c in pool if c["id"] not in taken] if exp else pool
+
+    def mark(slip):
+        if exp and slip:
+            taken.update(slip["legs"] if isinstance(slip, dict) else slip)
+        return slip
+
+    if exp and top_slips:  # banker (8-2) first, then safe, then Hail Mary, each from what's left
+        banker = mark(model.parlay(free(top), t["banker"]))
+        safe = mark(model.parlay(free(top), t["safe"]))
+        hail = mark(model.parlay(free(top), t["hailmary"]))
+    else:
+        safe, banker, hail = three_parlays(top, t) if top_slips else (None, None, None)
     tiers = {
         "safe": safe,
         "banker": banker,
         "hailmary": hail,
-        "straight": model.straights(cands, t["straight"]),
-        "value": model.value(cands, t["value"]),
+        "straight": [],
+        "value": [],
         "props": model.props(cands, t["props"]),
     }
     # Player picks from ESPN game logs (NBA and soccer): free, so they run even when odds credits are low.
@@ -240,19 +277,31 @@ def build_card(group="all", old=None):
         gpl = [p for p in pl if p["sport"].startswith(prefix)]
         if not (gc or gps or gpl):
             continue
-        g_safe, g_banker, g_hail = three_parlays(gc, t)
+        if exp:  # order: sport banker, safe, Hail Mary, straights, value, player singles, then combos
+            g_banker = mark(model.parlay(free(gc), t["banker"]))
+            g_safe = mark(model.parlay(free(gc), t["safe"]))
+            g_hail = mark(model.parlay(free(gc), t["hailmary"]))
+            g_str = mark(model.straights(free(gc), t["straight"]))
+            g_val = mark(model.value(free(gc), t["value"]))
+            g_ps = mark([p["id"] for p in free(gps)])
+            g_pl = mark([p["id"] for p in free(gpl)])
+        else:
+            g_safe, g_banker, g_hail = three_parlays(gc, t)
+            g_str, g_val = model.straights(gc, t["straight"]), model.value(gc, t["value"])
+            g_ps, g_pl = [p["id"] for p in gps], [p["id"] for p in gpl]
         st = {
             "safe": g_safe,
             "banker": g_banker,
             "hailmary": g_hail,
-            "straight": model.straights(gc, t["straight"]),
-            "value": model.value(gc, t["value"]),
-            "player_safe": [p["id"] for p in gps],
-            "player_lead": [p["id"] for p in gpl],
+            "straight": g_str,
+            "value": g_val,
+            "player_safe": g_ps,
+            "player_lead": g_pl,
         }
         if prefix == "basketball_nba":
             st["predictions"] = model.predictions(gc)
-        st["combo_safe"], st["combo_value"], repriced = players.combos(gc, gps, gpl, CFG, pricer)
+        st["combo_safe"], st["combo_value"], repriced = players.combos(free(gc), free(gps), free(gpl), CFG, pricer)
+        mark(st["combo_safe"]), mark(st["combo_value"])
         all_repriced.update(repriced)
         for q in repriced.values():
             by_id[q["id"]] = q  # the standalone lists show the FanDuel line and price too
@@ -263,7 +312,7 @@ def build_card(group="all", old=None):
     if top_slips:
         pricer.budget += CFG.get("profit_price_credits", 2)
         rep = {**{c["id"]: c for c in top_ps + top_pl if c.get("odds")}, **all_repriced}
-        tiers["profit"] = players.profit_parlay(top, ps + top_ps, pl + top_pl, CFG, pricer, rep)
+        tiers["profit"] = mark(players.profit_parlay(free(top), free(ps + top_ps), free(pl + top_pl), CFG, pricer, rep))
         all_repriced.update(rep)
         if not tiers["profit"]:
             log.append("Profit parlay: fewer than 2 legs priced above their chance today")
@@ -295,6 +344,7 @@ def build_card(group="all", old=None):
         "date": day.isoformat(),
         "pool": new_pool,
         "built": [group],
+        "experiment": "no_repeat" if exp else None,
         "generated_at": dt.datetime.now(TZ).isoformat(timespec="minutes"),
         "credits_left": credits,
         "log": log,
@@ -407,7 +457,35 @@ def merge_claude(day):
     return True
 
 
+def compare():
+    """The no-repeat experiment against the normal cards that follow it (config "experiment")."""
+    e = CFG["experiment"]
+    periods = {"No repeats (" + e["start"] + " to " + e["end"] + ")": (e["start"], e["end"]),
+               "Normal (" + e["compare_with"][0] + " to " + e["compare_with"][1] + ")": tuple(e["compare_with"])}
+    for name, (a, b) in periods.items():
+        rows = {}
+        n_days = 0
+        for day in load_days():
+            if not a <= day["date"] <= b:
+                continue
+            n_days += 1
+            for x in grade.bets(day, CFG):
+                if x["result"] not in ("W", "L", "P"):
+                    continue
+                grp = ("tiny" if x["tier"] in dashboard.TINY else "player" if x["tier"] in dashboard.UNPRICED else "main")
+                r = rows.setdefault(grp, [0, 0, 0.0, 0])
+                r[0 if x["result"] == "W" else 1] += x["result"] != "P"
+                r[2] += x["profit"] or 0
+                r[3] += 1
+        print(f"\n{name}: {n_days} days")
+        for grp, (w, l, u, n) in rows.items():
+            print(f"  {grp:7} {w}-{l}  {u:+.2f}u on {n} bets ({u / max(n, 1):+.1%} a bet)")
+
+
 def main():
+    if "--compare" in sys.argv:
+        compare()
+        return
     if "--list" in sys.argv:
         list_picks(sys.argv[sys.argv.index("--list") + 1])
         return
