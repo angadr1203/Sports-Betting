@@ -224,7 +224,7 @@
     "soccer": 2
   },
   "daily_base_credits": 26,
-  "max_extra_pricing": 10,
+  "max_extra_pricing": 30,
   "goal_price_credits": 4,
   "soccer_shots_avg": {
     "soccer_epl": 13.82,
@@ -233,5 +233,14 @@
     "soccer_germany_bundesliga": 15.58,
     "soccer_france_ligue_one": 13.53,
     "soccer_uefa_champs_league": 14.64
+  },
+  "experiment": {
+    "name": "no_repeat",
+    "start": "2026-12-30",
+    "end": "2027-01-05",
+    "compare_with": [
+      "2027-01-06",
+      "2027-01-10"
+    ]
   }
 }
