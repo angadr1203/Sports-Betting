@@ -792,7 +792,9 @@
     "If Ollie Gordon II (Miami Dolphins, 817 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.03,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873133",
+   "clv": -0.0586
   },
   "pl:401910154:Aday Mara:points": {
    "sport": "basketball_nba",
@@ -873,7 +875,9 @@
     "Price from last night's 10pm soccer run: check FanDuel's current price."
    ],
    "risk": 0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401882763",
+   "clv": -0.0402
   },
   "e58faf763286daa4529f08c169a0f70a:h2h::Detroit Pistons:": {
    "id": "e58faf763286daa4529f08c169a0f70a:h2h::Detroit Pistons:",
@@ -904,7 +908,9 @@
    "notes": [],
    "risk": 0.03,
    "kelly_pct": 0.26,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910156",
+   "clv": 0.035
   },
   "ps:401910155:Zion Williamson:points": {
    "sport": "basketball_nba",
@@ -1041,7 +1047,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910152",
+   "clv": -0.0277
   },
   "b6dbc24afd9de9febdc6ca54794f18b1:h2h::Houston Rockets:": {
    "id": "b6dbc24afd9de9febdc6ca54794f18b1:h2h::Houston Rockets:",
@@ -1070,7 +1078,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910150",
+   "clv": -0.0156
   },
   "ps:401910153:Darius Acuff Jr.:assists": {
    "sport": "basketball_nba",
@@ -1154,7 +1164,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910155",
+   "clv": -0.0542
   },
   "pl:401910152:Donovan Mitchell:points": {
    "sport": "basketball_nba",
@@ -1575,7 +1587,9 @@
     "If Davion Mitchell (15.7 pts, 35.4 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910153",
+   "clv": -0.0199
   },
   "ps:401910152:James Harden:assists": {
    "sport": "basketball_nba",
@@ -1657,7 +1671,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873137",
+   "clv": -0.0481
   },
   "63710a92da97008a76f8505525594146:totals::Over:238.5": {
    "id": "63710a92da97008a76f8505525594146:totals::Over:238.5",
@@ -1719,7 +1735,9 @@
    "risk": 0.04,
    "dropped": true,
    "not_bet": "Dropped after news check: Cameron Boozer (right medial ankle sprain) is listed doubtful for Sunday along with five Grizzlies ruled out, per Athlon Sports' Suns vs. Grizzlies injury report for Dec 20, and the card says not to take this leg without Boozer.",
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910151",
+   "clv": 0.0088
   },
   "ps:401879198:Kiernan Dewsbury-Hall:shots": {
    "sport": "soccer_epl",
@@ -2288,7 +2306,9 @@
     "If Anthony Davis (Washington Wizards, 24.8 pts, 34.6 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910149",
+   "clv": -0.0577
   },
   "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:": {
    "id": "f619028bc3348673fa24593a827e1b4f:h2h::Oklahoma City Thunder:",
@@ -2318,7 +2338,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910154",
+   "clv": -0.0831
   },
   "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:": {
    "id": "e58faf763286daa4529f08c169a0f70a:h2h::Boston Celtics:",
@@ -2347,7 +2369,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910156",
+   "clv": -0.067
   },
   "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:": {
    "id": "b1721a91fff98ad0e9ea93c9efdff72e:h2h::Golden State Warriors:",
@@ -2379,7 +2403,9 @@
     "If Stephen Curry (28.7 pts, 27.8 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910157",
+   "clv": 0.1865
   },
   "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:": {
    "id": "0f149fbe9cee55717a879f879613bbc2:h2h::Indiana Pacers:",
@@ -2409,7 +2435,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910158",
+   "clv": -0.0562
   }
  },
  "board": [

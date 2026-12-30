@@ -98,7 +98,9 @@
     "If Kyrie Irving (Dallas Mavericks, 19.4 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910131",
+   "clv": -0.0497
   },
   "pl:401910130:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -238,7 +240,9 @@
     "If Tre' Harris (Los Angeles Chargers, 442 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401873124",
+   "clv": -0.0805
   },
   "pl:401910130:Deni Avdija:points": {
    "sport": "basketball_nba",

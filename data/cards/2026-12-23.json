@@ -162,7 +162,9 @@
     "If Domantas Sabonis (Sacramento Kings, 14.1 pts, 31.2 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910185",
+   "clv": -0.0242
   },
   "2e586aeb4e336bdecc29a43d15e1d1e4:h2h::New Orleans Pelicans:": {
    "id": "2e586aeb4e336bdecc29a43d15e1d1e4:h2h::New Orleans Pelicans:",
@@ -192,7 +194,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910182",
+   "clv": -0.1447
   },
   "69f628aec5d6e8c8d01f3ed078188c6e:h2h::Boston Celtics:": {
    "id": "69f628aec5d6e8c8d01f3ed078188c6e:h2h::Boston Celtics:",
@@ -223,7 +227,9 @@
     "If Ja Morant (Portland Trail Blazers, 18.2 pts, 29.9 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910175",
+   "clv": -0.0281
   },
   "a215e7359254ae74596ad8c6867202ab:h2h::Minnesota Timberwolves:": {
    "id": "a215e7359254ae74596ad8c6867202ab:h2h::Minnesota Timberwolves:",
@@ -255,7 +261,9 @@
     "If Tyler Herro (Milwaukee Bucks, 20.9 pts, 31.6 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910181",
+   "clv": -0.0021
   },
   "f566c9b3cf70295263ff224411c34bfb:h2h::Memphis Grizzlies:": {
    "id": "f566c9b3cf70295263ff224411c34bfb:h2h::Memphis Grizzlies:",
@@ -287,7 +295,9 @@
     "If Cedric Coward (17.7 pts, 29.7 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910180",
+   "clv": -0.0835
   },
   "pl:401910174:Anthony Davis:rebounds": {
    "sport": "basketball_nba",
@@ -483,7 +493,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910172",
+   "clv": -0.0436
   },
   "eb98535bebbe883e46240dc1f45a5edb:h2h::Cleveland Cavaliers:": {
    "id": "eb98535bebbe883e46240dc1f45a5edb:h2h::Cleveland Cavaliers:",
@@ -513,7 +525,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910174",
+   "clv": 0.0335
   },
   "pl:401910175:Deni Avdija:pra": {
    "sport": "basketball_nba",
@@ -600,7 +614,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910176",
+   "clv": -0.0577
   },
   "f280078e36ae003a2ac61fc8b38f3855:h2h::Houston Rockets:": {
    "id": "f280078e36ae003a2ac61fc8b38f3855:h2h::Houston Rockets:",
@@ -630,7 +646,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910179",
+   "clv": 0.0072
   },
   "ps:401910175:Donovan Clingan:rebounds": {
    "sport": "basketball_nba",
@@ -826,7 +844,9 @@
     "If Jalen Brunson (25.4 pts, 35.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.03,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910178",
+   "clv": 0.0179
   },
   "pl:401910182:Shai Gilgeous-Alexander:pra": {
    "sport": "basketball_nba",
@@ -913,7 +933,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910184",
+   "clv": -0.0658
   },
   "869555c0d043b4f1e82dd6bba2a02ee4:h2h::Golden State Warriors:": {
    "id": "869555c0d043b4f1e82dd6bba2a02ee4:h2h::Golden State Warriors:",
@@ -945,7 +967,9 @@
     "If Stephen Curry (28.9 pts, 28 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.05,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910186",
+   "clv": 0.0317
   },
   "e98182283bdfd957bebeb75f998a8bd0:h2h::Phoenix Suns:": {
    "id": "e98182283bdfd957bebeb75f998a8bd0:h2h::Phoenix Suns:",
@@ -975,7 +999,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910183",
+   "clv": -0.0659
   },
   "ps:401910178:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -1060,7 +1086,9 @@
     "If Caleb Wilson (Chicago Bulls, 18.9 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910177",
+   "clv": -0.0395
   },
   "pl:401910172:Ausar Thompson:points": {
    "sport": "basketball_nba",
@@ -1147,7 +1175,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910173",
+   "clv": -0.0346
   },
   "pl:401910182:Kenrich Williams:pra": {
    "sport": "basketball_nba",

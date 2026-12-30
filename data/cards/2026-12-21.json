@@ -309,7 +309,9 @@
     "If Jrue Holiday (13.6 pts, 28.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.03,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910162",
+   "clv": 0.0347
   },
   "pl:401910159:LeBron James:points": {
    "sport": "basketball_nba",
@@ -393,7 +395,9 @@
     "If Jaime Jaquez Jr. (Milwaukee Bucks, 14.8 pts, 27.7 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910166",
+   "clv": -0.0864
   },
   "ps:401910167:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -639,7 +643,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910163",
+   "clv": -0.029
   },
   "ps:401910165:Zion Williamson:points": {
    "sport": "basketball_nba",
@@ -727,7 +733,9 @@
    "risk": 0.05,
    "dropped": true,
    "not_bet": "Dropped after news check: Cameron Boozer (ankle) is listed out for tonight at New Orleans (FS Roundup Dec 21 10am ET update, HoopsNightly; ESPN injury feed status Out), which the pick's own note says rules this leg out, and Memphis is on the second night of a back-to-back.",
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910165",
+   "clv": -0.0831
   },
   "b2759105c27a25289ea1938f290c50fd:h2h::Kansas City Chiefs:": {
    "id": "b2759105c27a25289ea1938f290c50fd:h2h::Kansas City Chiefs:",
@@ -758,7 +766,9 @@
     "If DeMario Douglas (New England Patriots, 585 scrimmage yards) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.04,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401873139",
+   "clv": -0.0359
   },
   "f5a5219eab1cc44727004fe2bbc4ea22:h2h::Minnesota Timberwolves:": {
    "id": "f5a5219eab1cc44727004fe2bbc4ea22:h2h::Minnesota Timberwolves:",
@@ -790,7 +800,9 @@
     "If Dillon Brooks (Phoenix Suns, 17.3 pts, 29.1 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.02,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910164",
+   "clv": -0.063
   },
   "ps:401910162:Ja Morant:points": {
    "sport": "basketball_nba",
@@ -917,7 +929,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910159",
+   "clv": -0.0719
   },
   "f8ea204f50d5bb3fef7bea4eed6acd37:h2h::Cleveland Cavaliers:": {
    "id": "f8ea204f50d5bb3fef7bea4eed6acd37:h2h::Cleveland Cavaliers:",
@@ -946,7 +960,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910160",
+   "clv": 0.0132
   },
   "pl:401910162:Toumani Camara:rebounds": {
    "sport": "basketball_nba",
@@ -1142,7 +1158,9 @@
     "If Keegan Murray (Sacramento Kings, 10.8 pts, 30.6 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910161",
+   "clv": -0.0495
   },
   "9536629c7d2edf902f2dd7eac0729c35:h2h::Denver Nuggets:": {
    "id": "9536629c7d2edf902f2dd7eac0729c35:h2h::Denver Nuggets:",
@@ -1171,7 +1189,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910168",
+   "clv": -0.013
   },
   "ps:401910160:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -1311,7 +1331,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910167",
+   "clv": -0.052
   },
   "pl:401910164:Rudy Gobert:points": {
    "sport": "basketball_nba",

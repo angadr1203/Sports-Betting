@@ -4,6 +4,7 @@ import json
 from zoneinfo import ZoneInfo
 
 from .grade import bets
+from . import models
 
 TIER_ORDER = ["safe", "banker", "hailmary", "profit", "sport_safe", "sport_banker", "sport_hailmary", "straight", "value",
               "props", "claude", "player_safe", "player_lead", "combo_safe", "combo_value"]
@@ -60,6 +61,8 @@ def build(days, cfg, out_path):
                     **{t: _summary([b for b in all_bets if b["tier"] == t]) for t in UNPRICED},
                     "assumed": {t: cfg["tiers"][t].get("assumed_american") for t in UNPRICED},
                     "curve": _curve([b for b in all_bets if b["tier"] in UNPRICED])},
+        "models": [["All dates", models.compare(days, cfg)],
+                   ["Since Dec 30 (experiment start)", models.compare(days, cfg, "2026-12-30")]],
     }
     blob = json.dumps(data).replace("</", "<\\/")
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -150,6 +153,9 @@ ul{padding-left:20px}
 <section class="band" id="results"><div class="in">
  <h2>Results</h2>
  <p class="mut" style="margin-top:-8px">Every slip is tracked as a flat 1-unit bet.</p>
+ <h3>Current model against the value model (real FanDuel prices only)</h3>
+ <p class="mut" style="margin-top:-4px">Current: every bet the card makes, tiny stakes out. Value: only bets whose real price pays more than the pick's chance is worth. Bets with no book price aren't counted in either. Closing line value: how our moneyline price compared with the closing line (positive is good).</p>
+ <div class="scroll"><table id="models"></table></div>
  <svg id="curve" role="img" aria-label="Cumulative units won over time"></svg>
  <div class="two" style="margin-top:24px">
   <div><h3>By slip type</h3><div class="scroll"><table id="bytier"></table></div></div>
@@ -274,6 +280,7 @@ $('bysport').innerHTML=sp.length?sp.map(([n,s])=>`<div style="margin-bottom:12px
 $('recent').innerHTML='<thead><tr><th>Date</th><th>Bet</th><th>Slip</th><th class="r">Odds</th><th>Result</th><th class="r">Units</th></tr></thead>'+D.recent.map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.label)}</td><td>${esc(D.tier_names[b.tier])}</td><td class="r">${b.odds?esc(am(b.odds))+(b.est?' est.':''):'—'}</td><td>${b.result?resTag(b.result):'Open'}</td><td class="r ${b.profit<0?'red':''}">${b.profit==null?'':u(b.profit)}</td></tr>`).join('');
 $('boardt').innerHTML='<thead><tr><th>Pick</th><th>Game</th><th class="r">FanDuel</th><th class="r">Fair chance</th><th class="r">Edge</th></tr></thead>'+(T?T.board:[]).map(c=>`<tr><td><b>${esc(c.selection)}</b></td><td>${esc(c.league)} · ${esc(c.event)}</td><td class="r">${esc(c.american)}</td><td class="r">${pct(c.fair_p)}</td><td class="r ${c.ev>0?'red':''}">${(c.ev*100).toFixed(1)}%</td></tr>`).join('');
 const P=D.players;
+$('models').innerHTML='<tr><th>Period</th><th>Model</th><th class="r">Record</th><th class="r">Units</th><th class="r">Per bet</th><th class="r">Per day</th><th class="r">Worst day</th><th class="r">Closing line value</th></tr>'+D.models.map(([name,m])=>['current','value'].map(k=>{const r=m[k];return `<tr><td>${esc(name)}</td><td>${k==='current'?'Current':'Value'}</td><td class="r">${r.w}–${r.l}</td><td class="r ${r.units<0?'red':''}">${u(r.units)}</td><td class="r">${r.per_bet>=0?'+':''}${r.per_bet.toFixed(3)}</td><td class="r">${u(r.per_day)}</td><td class="r">${u(r.worst_day)}</td><td class="r">${r.clv==null?'–':(r.clv>=0?'+':'')+(100*r.clv).toFixed(1)+'% ('+r.clv_n+')'}</td></tr>`}).join('')).join('');
 $('pnote').textContent=`A flat 1-unit bet on every safe player pick and player lead, tracked separately from the card above. The feed has no FanDuel price for these, so units are estimated: safe player picks at ${P.assumed.player_safe}, player leads at ${P.assumed.player_lead}. The combo parlays use the real FanDuel price for moneyline legs and these estimates for player legs. Your real price can be shorter or longer.`;
 $('pkpis').innerHTML=[['all','All player picks and combos'],['player_safe',D.tier_names.player_safe],['player_lead',D.tier_names.player_lead],['combo_safe',D.tier_names.combo_safe],['combo_value',D.tier_names.combo_value]].map(([t,l])=>{const s=P[t];return `<div class="kpi"><div class="num ${s.units<0?'red':''}">${u(s.units)}</div><div>${esc(l)} · ${s.w}–${s.l}${s.pending?` · ${s.pending} open`:''}</div></div>`}).join('');
 function drawCurve(svg,pts){

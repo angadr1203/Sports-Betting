@@ -13,7 +13,7 @@ import pathlib
 import sys
 from zoneinfo import ZoneInfo
 
-from sb import feeds, grade, model, dashboard, players, leagues
+from sb import feeds, grade, model, dashboard, players, leagues, models
 
 ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "data" / "cards"
@@ -482,7 +482,22 @@ def compare():
             print(f"  {grp:7} {w}-{l}  {u:+.2f}u on {n} bets ({u / max(n, 1):+.1%} a bet)")
 
 
+def compare_models():
+    """`--models [from] [to]`: the current model against the value model (sb/models.py), real prices only."""
+    i = sys.argv.index("--models")
+    args = [a for a in sys.argv[i + 1:i + 3] if not a.startswith("--")]
+    res = models.compare(load_days(), CFG, *(args + [None, None])[:2])
+    print(f"Period: {args[0] if args else 'start'} to {args[1] if len(args) > 1 else 'today'} (real book prices only)")
+    for m, r in res.items():
+        clv = f"{r['clv']:+.1%} on {r['clv_n']} moneylines" if r["clv"] is not None else "none yet"
+        print(f"  {m:8} {r['w']}-{r['l']} on {r['bets']} bets  {r['units']:+.2f}u  {r['per_bet']:+.3f}u a bet  "
+              f"{r['per_day']:+.2f}u a day over {r['days']} days  worst day {r['worst_day']:+.2f}u  closing line value {clv}")
+
+
 def main():
+    if "--models" in sys.argv:
+        compare_models()
+        return
     if "--compare" in sys.argv:
         compare()
         return

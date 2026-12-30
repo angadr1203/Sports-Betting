@@ -186,7 +186,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910144",
+   "clv": -0.0367
   },
   "ps:401910136:Jayson Tatum:rebounds": {
    "sport": "basketball_nba",
@@ -406,7 +408,9 @@
    "flags": [],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910134",
+   "clv": -0.0785
   },
   "ps:401874996:Nicol\u00f2 Barella:shots": {
    "sport": "soccer_italy_serie_a",
@@ -479,7 +483,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910133",
+   "clv": -0.0422
   },
   "pl:401910144:Stephon Castle:points": {
    "sport": "basketball_nba",
@@ -664,7 +670,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910135",
+   "clv": 0.029
   },
   "ps:401910142:Walker Kessler:rebounds": {
    "sport": "basketball_nba",
@@ -887,7 +895,9 @@
     "If Payton Pritchard (13.7 pts, 28.3 min a game) is ruled out, don't take this: find a replacement leg."
    ],
    "risk": 0.04,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910136",
+   "clv": -0.0562
   },
   "d635602acc416b9ef25bd0c0fa032440:h2h::Milwaukee Bucks:": {
    "id": "d635602acc416b9ef25bd0c0fa032440:h2h::Milwaukee Bucks:",
@@ -920,7 +930,9 @@
    ],
    "risk": 0.05,
    "kelly_pct": 0.42,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910141",
+   "clv": -0.0426
   },
   "pl:401910133:Moussa Diabate:rebounds": {
    "sport": "basketball_nba",
@@ -1057,7 +1069,9 @@
    ],
    "notes": [],
    "risk": 0.02,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910143",
+   "clv": -0.0497
   },
   "ps:401910138:Donovan Mitchell:assists": {
    "sport": "basketball_nba",
@@ -1195,7 +1209,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910137",
+   "clv": -0.1057
   },
   "289f751f39fdc169b7f561f73c13c116:h2h::Houston Rockets:": {
    "id": "289f751f39fdc169b7f561f73c13c116:h2h::Houston Rockets:",
@@ -1224,7 +1240,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910140",
+   "clv": 0.0193
   },
   "ps:401910133:Shai Gilgeous-Alexander:points": {
    "sport": "basketball_nba",

@@ -1069,7 +1069,9 @@
    ],
    "notes": [],
    "risk": 0.03,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910193",
+   "clv": -0.0601
   },
   "de67d90d643a0a3e7b6c41da95a1a0a5:h2h::Portland Trail Blazers:": {
    "id": "de67d90d643a0a3e7b6c41da95a1a0a5:h2h::Portland Trail Blazers:",
@@ -1101,7 +1103,9 @@
     "If Kyshawn George (Washington Wizards, 17.6 pts, 33.7 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910187",
+   "clv": 0.0558
   },
   "ps:401910191:RJ Barrett:pra": {
    "sport": "basketball_nba",
@@ -1236,7 +1240,9 @@
    ],
    "notes": [],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910190",
+   "clv": -0.0115
   },
   "pl:401910193:Miles Bridges:points": {
    "sport": "basketball_nba",
@@ -1326,7 +1332,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910191",
+   "clv": 0.0217
   },
   "pl:401910187:Deni Avdija:pra": {
    "sport": "basketball_nba",
@@ -1521,7 +1529,9 @@
     "If Lauri Markkanen (Utah Jazz, 18 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910189",
+   "clv": -0.1153
   },
   "ps:401910190:Julius Randle:rebounds": {
    "sport": "basketball_nba",
@@ -1609,7 +1619,9 @@
     "If Grayson Allen (Charlotte Hornets, 14 pts, 28.1 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401910188",
+   "clv": -0.0082
   },
   "ca8982dccb6c3ae01525800317287f02:h2h::Indianapolis Colts:": {
    "id": "ca8982dccb6c3ae01525800317287f02:h2h::Indianapolis Colts:",
@@ -1641,7 +1653,9 @@
    ],
    "risk": 0.0,
    "kelly_pct": 0.18,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401873145",
+   "clv": 0.1098
   },
   "cf5cefa5556bcd0156bd394171ef6c8e:h2h::Minnesota Vikings:": {
    "id": "cf5cefa5556bcd0156bd394171ef6c8e:h2h::Minnesota Vikings:",
@@ -1671,7 +1685,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "L"
+   "result": "L",
+   "espn_id": "401873147",
+   "clv": -0.0272
   },
   "3301eda55963f5f3b07831c63daf38c8:h2h::Detroit Pistons:": {
    "id": "3301eda55963f5f3b07831c63daf38c8:h2h::Detroit Pistons:",
@@ -1702,7 +1718,9 @@
     "If Caleb Wilson (Chicago Bulls, 18.9 pts, 30.8 min a game) is ruled out, this gets stronger: still take it."
    ],
    "risk": 0.0,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910192",
+   "clv": 0.0044
   },
   "pl:401910192:Kevin Huerter:pra": {
    "sport": "basketball_nba",
@@ -1909,7 +1927,9 @@
    ],
    "notes": [],
    "risk": 0.01,
-   "result": "W"
+   "result": "W",
+   "espn_id": "401910194",
+   "clv": -0.0136
   },
   "pl:401910187:Jrue Holiday:pra": {
    "sport": "basketball_nba",
