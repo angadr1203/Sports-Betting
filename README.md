@@ -259,3 +259,5 @@ Warned picks never go into the auto-built parlays or combos. The daily review th
 - `drop` removes it
 
 "Caution (Claude's read)" notes also show as red warnings.
+
+**Update (Dec 30): warned picks have their own section.** Each sport now has a "⚠ Warned picks" section, and warned picks are no longer listed in safe picks or leads. They get their own graded record, units and return (dashboard, Results, "⚠ Warned picks: separate record"; `python3 run.py --models` prints it last). They are not in the overall units, the % return, any of the three models, or any parlay. A warned pick the daily review drops is left out of the warned record too.
