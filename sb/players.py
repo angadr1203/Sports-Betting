@@ -179,6 +179,11 @@ def build(start, end, win_prob, cfg):
         away = next(x for x in comp["competitors"] if x["homeAway"] == "away")["team"]["displayName"]
         out = missing.get(team, [])
         blowout = max(win_prob.get(team, 0), win_prob.get(opp, 0)) >= 0.85
+        try:  # second night of a back-to-back: rebounds and assists leads ran 44-50% (small sample)
+            b2b = (dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+                   - dt.datetime.fromisoformat(gl[0]["_date"].replace("Z", "+00:00"))).total_seconds() < 36 * 3600
+        except Exception:
+            b2b = False
         base = {"sport": "basketball_nba", "league": "NBA", "event": f"{away} at {home}", "home": home,
                 "away": away, "commence": ev["date"], "team": "Over", "player": name, "book": "fanduel",
                 "odds": None, "american": "", "fair_p": None, "flags": [], "notes": []}
@@ -195,8 +200,13 @@ def build(start, end, win_prob, cfg):
                   f" {opp.split()[-1]} allow an average amount of {label}." if abs(dfac - 1) < 0.01 else
                   f" {opp.split()[-1]} allow {abs(dfac - 1):.0%} {'more' if dfac >= 1 else 'fewer'} {label} than average.")
             # Safe: highest milestone hit in 92%+ of games and all of the last 10, not a throwaway line.
+            # Cushion (Dec 30 review): PRA milestones above 70% of his average hit 87% in the backtest and
+            # PRA was the weakest safe stat on the cards (22-5); assists above 60% hit 82%.
+            top = {"pra": 0.70, "assists": 0.60}.get(stat, 1.0)
+            if stat == "pra" and blowout:
+                top = 0  # PRA safe picks in lopsided games hit 86%: starters sit late
             for m in sorted(marks, reverse=True):
-                if m < 0.5 * avg or m > avg:
+                if m < 0.5 * avg or m > top * avg:
                     continue
                 season, recent = _rate(vals, m - 0.5), _rate(v10, m - 0.5)
                 if season >= 0.92 and recent == 1.0:
@@ -210,7 +220,11 @@ def build(start, end, win_prob, cfg):
                                       "reason": f"Made {m}+ threes in {hits} of {len(vals)} games and all of his last 10. "
                                                 f"Averages {avg:.1f}. Threes swing more than other stats: rated 80%." + vs})
                         break
-                    safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                    if blowout:
+                        base_notes = base["notes"] + ["Blowout risk: one team is a heavy favourite, so starters may sit late."]
+                    else:
+                        base_notes = base["notes"]
+                    safe.append({**base, "notes": base_notes, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                  "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
                                  "vals": vals, "label": label,
                                  "american": f"{round(100 * season)}%",
@@ -223,8 +237,16 @@ def build(start, end, win_prob, cfg):
                 continue  # a depleted team's passer has no one left to finish (Anthony Black, Dec 16)
             if min_trend < rule.get("min_minutes_trend", 0.97):
                 continue  # minutes falling lately: leads hit 63% vs 69%
+            if b2b and stat in ("rebounds", "assists"):
+                continue
+            # Line caps (Dec 30 review): lines within 10% of his average hit 58%; assists above 80% of it
+            # hit 59%; points over 25 hit 62% and PRA over 35 hit 65%.
+            cap = min(0.80 * avg if stat == "assists" else 0.90 * avg,
+                      {"points": 24.5, "pra": 34.5}.get(stat, 99))
             line = int(avg) + 0.5
             avg5 = sum(vals[:5]) / 5
+            while line > cap:
+                line -= 1
             while line >= 0.75 * avg:
                 season, recent, r5 = _rate(vals, line), _rate(v10, line), _rate(vals[:5], line)
                 if avg5 < rule.get("min_form_cushion", 1.15) * line:
@@ -587,6 +609,18 @@ def build_soccer(start, end, cfg):
                     season, recent = _rate(vals, m - 0.5), _rate(v6, m - 0.5)
                     if season >= 0.90 and recent == 1.0:
                         hits = sum(v >= m for v in vals)
+                        if m >= 2 and not any(l["id"] == f"pl:{ev['id']}:{name}:{stat}" for l in leads[-3:]):
+                            # 2+ and 3+ shots hit 82-83% in the backtest, against 92% for 1+ (Dec 30 review):
+                            # they go to the leads, rated 82%.
+                            leads.append({**base, "id": f"pl:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
+                                          "selection": f"{name} {m}+ {label}", "hit": min(season, 0.82), "avg": avg,
+                                          "vals": vals, "label": label, "boost": False, "season": season, "recent": recent,
+                                          "american": f"{m}+",
+                                          "reason": f"{m}+ {label} in {hits} of {len(vals)} games and all of his last 6. Averages {avg:.1f}. "
+                                                    f"2+ shots swing more than 1+: rated 82%."})
+                            continue  # and check 1+ for the safe list
+                        if m >= 2:
+                            continue
                         safe.append({**base, "id": f"ps:{ev['id']}:{name}:{stat}", "market": market, "point": m - 0.5,
                                      "selection": f"{name} {m}+ {label}", "hit": season, "avg": avg,
                                  "vals": vals, "label": label,
