@@ -845,7 +845,9 @@
    "label": "points + rebounds + assists",
    "avg": 34.75,
    "boost": true,
-   "reason": "Cleared 28.5 in 25 of 32 games, 9 of his last 10. Averages 34.8, 41.2 over his last 5. Take it at 28.5 or lower. 76ers allow 7% more points + rebounds + assists than average."
+   "reason": "Cleared 28.5 in 25 of 32 games, 9 of his last 10. Averages 34.8, 41.2 over his last 5. Take it at 28.5 or lower. 76ers allow 7% more points + rebounds + assists than average.",
+   "espn_id": "401910223",
+   "result": "W"
   },
   "9391e1cfef8d16e9f36568a37301f825:h2h::Houston Rockets:": {
    "id": "9391e1cfef8d16e9f36568a37301f825:h2h::Houston Rockets:",
@@ -876,7 +878,10 @@
     "Caution (Claude's read): The price comes largely from Golden State's absences: Curry, Butler and Melton are out, Davis can't play yet, and Green, Porzingis and Moody were just traded (ESPN). Houston has lost two straight by 17+ and is on the second night of a back-to-back."
    ],
    "risk": 0.01,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910225",
+   "result": "L",
+   "clv": -0.113
   },
   "4e10de9a396f152d6bb6b718c7a30d2f:h2h::Toronto Raptors:": {
    "id": "4e10de9a396f152d6bb6b718c7a30d2f:h2h::Toronto Raptors:",
@@ -1028,7 +1033,9 @@
    ],
    "label": "points + rebounds + assists",
    "reason": "Reached 15+ in 32 of 32 games and all of his last 10. Averages 29.8. Warriors allow an average amount of points + rebounds + assists.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910225",
+   "result": "P"
   },
   "ps:401910225:Alperen Sengun:points": {
    "sport": "basketball_nba",
@@ -1086,7 +1093,9 @@
    ],
    "label": "points",
    "reason": "Reached 15+ in 28 of 29 games and all of his last 10. Averages 23.2. Warriors allow an average amount of points.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910225",
+   "result": "W"
   },
   "ps:401910222:Caleb Wilson:rebounds": {
    "sport": "basketball_nba",
@@ -1161,7 +1170,10 @@
     "Caution (Claude's read): Utah beat New York 127-114 on Dec 23 and the Knicks have lost four of their last five; Shamet is listed as probable, McBride is out (ESPN)."
    ],
    "risk": 0.04,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910224",
+   "result": "W",
+   "clv": 0.0165
   },
   "pl:401910223:Miles Bridges:pra": {
    "sport": "basketball_nba",
@@ -1222,7 +1234,9 @@
    "label": "points + rebounds + assists",
    "avg": 24.5625,
    "boost": true,
-   "reason": "Cleared 19.5 in 25 of 32 games, 8 of his last 10. Averages 24.6, 24.4 over his last 5. Take it at 19.5 or lower. 76ers allow 7% more points + rebounds + assists than average."
+   "reason": "Cleared 19.5 in 25 of 32 games, 8 of his last 10. Averages 24.6, 24.4 over his last 5. Take it at 19.5 or lower. 76ers allow 7% more points + rebounds + assists than average.",
+   "espn_id": "401910223",
+   "result": "W"
   },
   "79a6bc9f88e9fe5c3bd2da5b741ff0b6:h2h::Boston Celtics:": {
    "id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6:h2h::Boston Celtics:",
@@ -1341,7 +1355,9 @@
     29.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 31 of 31 games and all of his last 10. Averages 34.8. Jazz allow 1% more points + rebounds + assists than average."
+   "reason": "Reached 20+ in 31 of 31 games and all of his last 10. Averages 34.8. Jazz allow 1% more points + rebounds + assists than average.",
+   "espn_id": "401910224",
+   "result": "W"
   },
   "ps:401910223:LeBron James:points": {
    "sport": "basketball_nba",
@@ -1394,7 +1410,9 @@
    "label": "points",
    "reason": "Reached 10+ in 24 of 25 games and all of his last 10. Averages 18.0. Suns allow 2% more points than average.",
    "dropped": true,
-   "not_bet": "Dropped after news check: Expected to sit: he has skipped one half of all four 76ers back-to-backs this season (ESPN game logs), played Tuesday in Sacramento while managing a sore back, and FantasyPros says he'll likely sit in Phoenix."
+   "not_bet": "Dropped after news check: Expected to sit: he has skipped one half of all four 76ers back-to-backs this season (ESPN game logs), played Tuesday in Sacramento while managing a sore back, and FantasyPros says he'll likely sit in Phoenix.",
+   "espn_id": "401910223",
+   "result": "P"
   },
   "pl:401910220:Isaiah Joe:points": {
    "sport": "basketball_nba",
@@ -1567,7 +1585,9 @@
     37.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 32 of 32 games and all of his last 10. Averages 33.1. Suns allow an average amount of points + rebounds + assists."
+   "reason": "Reached 20+ in 32 of 32 games and all of his last 10. Averages 33.1. Suns allow an average amount of points + rebounds + assists.",
+   "espn_id": "401910223",
+   "result": "W"
   },
   "ps:401910224:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -1623,7 +1643,9 @@
     12.0
    ],
    "label": "rebounds",
-   "reason": "Reached 10+ in 30 of 30 games and all of his last 10. Averages 13.4. Jazz allow 1% fewer rebounds than average."
+   "reason": "Reached 10+ in 30 of 30 games and all of his last 10. Averages 13.4. Jazz allow 1% fewer rebounds than average.",
+   "espn_id": "401910224",
+   "result": "W"
   },
   "2067f17f6f4960ab53cebd83111bac60:h2h::Phoenix Suns:": {
    "id": "2067f17f6f4960ab53cebd83111bac60:h2h::Phoenix Suns:",
@@ -1655,7 +1677,10 @@
     "Caution (Claude's read): The price partly reflects likely Philadelphia rest: Embiid has sat the second night of all four back-to-backs and LeBron is expected to sit, but neither is ruled out yet and Jaylen Brown, rested Tuesday, could return (ESPN)."
    ],
    "risk": 0.0,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910223",
+   "result": "W",
+   "clv": 0.0083
   },
   "ps:401910222:Jayson Tatum:pra": {
    "sport": "basketball_nba",
@@ -1775,7 +1800,9 @@
    "label": "points",
    "avg": 14.848484848484848,
    "boost": true,
-   "reason": "Cleared 11.5 in 24 of 33 games, 9 of his last 10. Averages 14.8, 19.2 over his last 5. Take it at 11.5 or lower. Knicks allow an average amount of points."
+   "reason": "Cleared 11.5 in 24 of 33 games, 9 of his last 10. Averages 14.8, 19.2 over his last 5. Take it at 11.5 or lower. Knicks allow an average amount of points.",
+   "espn_id": "401910224",
+   "result": "W"
   },
   "9a72878e17a23550f37b45ef493181a6:h2h::Detroit Pistons:": {
    "id": "9a72878e17a23550f37b45ef493181a6:h2h::Detroit Pistons:",
