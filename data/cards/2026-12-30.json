@@ -910,7 +910,10 @@
     "Caution (Claude's read): Toronto lost 109-102 to Washington last week even with 40 points from Quickley, who is now questionable with a finger sprain, and Barnes and Leonard are out; the price also leans on Washington's trade absences (ESPN)."
    ],
    "risk": 0.04,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910221",
+   "result": "W",
+   "clv": -0.0637
   },
   "pl:401910221:RJ Barrett:points": {
    "sport": "basketball_nba",
@@ -962,7 +965,9 @@
    "label": "points",
    "avg": 20.0,
    "boost": true,
-   "reason": "Cleared 15.5 in 19 of 23 games, 9 of his last 10. Averages 20.0, 19.8 over his last 5. Take it at 15.5 or lower. Wizards allow 14% more points than average."
+   "reason": "Cleared 15.5 in 19 of 23 games, 9 of his last 10. Averages 20.0, 19.8 over his last 5. Take it at 15.5 or lower. Wizards allow 14% more points than average.",
+   "espn_id": "401910221",
+   "result": "W"
   },
   "ps:401910225:Kevin Durant:pra": {
    "sport": "basketball_nba",
@@ -1121,7 +1126,9 @@
    "label": "rebounds",
    "reason": "Reached 4+ in 12 of 12 games and all of his last 10. Averages 5.8. Celtics allow 2% more rebounds than average.",
    "dropped": true,
-   "not_bet": "Dropped after news check: Played only 22 and 19 minutes off the bench since returning from hand surgery (restriction around 20 minutes, Chicago Sun-Times), with exactly 4 rebounds each time, and coach Tiago Splitter hadn't said he is cleared for back-to-backs (ClutchPoints); Chicago played in Atlanta on Tuesday."
+   "not_bet": "Dropped after news check: Played only 22 and 19 minutes off the bench since returning from hand surgery (restriction around 20 minutes, Chicago Sun-Times), with exactly 4 rebounds each time, and coach Tiago Splitter hadn't said he is cleared for back-to-backs (ClutchPoints); Chicago played in Atlanta on Tuesday.",
+   "espn_id": "401910222",
+   "result": "W"
   },
   "3a1916abebfd93832e2e4509c09135a8:h2h::New York Knicks:": {
    "id": "3a1916abebfd93832e2e4509c09135a8:h2h::New York Knicks:",
@@ -1243,7 +1250,10 @@
     "Questionable: Devin Carter (GTD)"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "espn_id": "401910222",
+   "result": "W",
+   "clv": -0.0363
   },
   "9c2249676e25040a6e28e430b8067ed3:double_chance::Chelsea:": {
    "id": "9c2249676e25040a6e28e430b8067ed3:double_chance::Chelsea:",
@@ -1272,7 +1282,9 @@
     "Price from last night's 10pm soccer run: check FanDuel's current price.",
     "Win or draw instead of the moneyline: FanDuel's Chelsea moneyline (-161) was 6.3% below the fair price."
    ],
-   "risk": 0
+   "risk": 0,
+   "espn_id": "401879189",
+   "result": "W"
   },
   "ps:401910224:Jalen Brunson:pra": {
    "sport": "basketball_nba",
@@ -1432,7 +1444,9 @@
    "label": "points",
    "avg": 14.476190476190476,
    "boost": true,
-   "reason": "Cleared 11.5 in 15 of 21 games, 8 of his last 10. Averages 14.5, 15.6 over his last 5. Take it at 11.5 or lower. Pelicans allow 1% fewer points than average."
+   "reason": "Cleared 11.5 in 15 of 21 games, 8 of his last 10. Averages 14.5, 15.6 over his last 5. Take it at 11.5 or lower. Pelicans allow 1% fewer points than average.",
+   "espn_id": "401910220",
+   "result": "W"
   },
   "pl:401910222:Derrick White:pra": {
    "sport": "basketball_nba",
@@ -1493,7 +1507,9 @@
    "avg": 22.580645161290324,
    "boost": false,
    "reason": "Cleared 19.5 in 22 of 31 games, 10 of his last 10. Averages 22.6, 26.0 over his last 5. Take it at 19.5 or lower. Bulls allow 9% more points + rebounds + assists than average.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910222",
+   "result": "L"
   },
   "ps:401910223:Tyrese Maxey:pra": {
    "sport": "basketball_nba",
@@ -1695,7 +1711,9 @@
     28.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 25+ in 30 of 30 games and all of his last 10. Averages 41.3. Bulls allow 9% more points + rebounds + assists than average."
+   "reason": "Reached 25+ in 30 of 30 games and all of his last 10. Averages 41.3. Bulls allow 9% more points + rebounds + assists than average.",
+   "espn_id": "401910222",
+   "result": "W"
   },
   "pl:401910224:Ace Bailey:points": {
    "sport": "basketball_nba",
@@ -1788,7 +1806,10 @@
    "notes": [
     "If Saddiq Bey (New Orleans Pelicans, 14.3 pts, 28.4 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.02
+   "risk": 0.02,
+   "espn_id": "401910220",
+   "result": "W",
+   "clv": -0.0024
   },
   "pl:401910222:Payton Pritchard:pra": {
    "sport": "basketball_nba",
@@ -1845,7 +1866,9 @@
    "label": "points + rebounds + assists",
    "avg": 21.033333333333335,
    "boost": false,
-   "reason": "Cleared 16.5 in 23 of 30 games, 9 of his last 10. Averages 21.0, 24.4 over his last 5. Take it at 16.5 or lower. Bulls allow 9% more points + rebounds + assists than average."
+   "reason": "Cleared 16.5 in 23 of 30 games, 9 of his last 10. Averages 21.0, 24.4 over his last 5. Take it at 16.5 or lower. Bulls allow 9% more points + rebounds + assists than average.",
+   "espn_id": "401910222",
+   "result": "W"
   },
   "ps:401878730:Igor Thiago:shots": {
    "sport": "soccer_epl",
@@ -1887,7 +1910,9 @@
     2.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 14 of 14 games and all of his last 6. Averages 2.2. The opponent allows +24% shots against the league average."
+   "reason": "1+ shots in 14 of 14 games and all of his last 6. Averages 2.2. The opponent allows +24% shots against the league average.",
+   "espn_id": "401878730",
+   "result": "W"
   },
   "ps:401879194:Alexander Isak:shots": {
    "sport": "soccer_epl",
@@ -1931,7 +1956,9 @@
     4.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 3.1. The opponent allows +1% shots against the league average."
+   "reason": "1+ shots in 16 of 16 games and all of his last 6. Averages 3.1. The opponent allows +1% shots against the league average.",
+   "espn_id": "401879194",
+   "result": "W"
   },
   "ps:401879194:Florian Wirtz:shots": {
    "sport": "soccer_epl",
@@ -1976,7 +2003,9 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 17 of 17 games and all of his last 6. Averages 2.4. The opponent allows +1% shots against the league average."
+   "reason": "1+ shots in 17 of 17 games and all of his last 6. Averages 2.4. The opponent allows +1% shots against the league average.",
+   "espn_id": "401879194",
+   "result": "W"
   },
   "ps:401879189:Morgan Rogers:shots": {
    "sport": "soccer_epl",
@@ -2021,7 +2050,9 @@
     3.0
    ],
    "label": "shots",
-   "reason": "1+ shots in 17 of 17 games and all of his last 6. Averages 2.5. The opponent allows +17% shots against the league average."
+   "reason": "1+ shots in 17 of 17 games and all of his last 6. Averages 2.5. The opponent allows +17% shots against the league average.",
+   "espn_id": "401879189",
+   "result": "W"
   },
   "sg:401879189:totals:Over:1.5": {
    "sport": "soccer_epl",
@@ -2047,7 +2078,9 @@
    "hit": 0.9117647058823529,
    "selection": "Over 1.5 goals (Chelsea at Ipswich Town)",
    "reason": "About 91% from both teams' records this season. Ipswich Town and Chelsea games average 3.4 goals (17 and 17 league games).",
-   "recent": 0.9166666666666667
+   "recent": 0.9166666666666667,
+   "espn_id": "401879189",
+   "result": "W"
   },
   "sg:401878730:team_totals:Brentford:0.5": {
    "sport": "soccer_epl",
@@ -2073,7 +2106,9 @@
    "hit": 0.8823529411764706,
    "selection": "Brentford to score 1+",
    "reason": "About 88% from both teams' records this season. Coventry City and Brentford games average 3.0 goals (17 and 17 league games).",
-   "recent": 0.8333333333333334
+   "recent": 0.8333333333333334,
+   "espn_id": "401878730",
+   "result": "W"
   },
   "ps:401879189:Jo\u00e3o Pedro:shots": {
    "sport": "soccer_epl",
@@ -2111,7 +2146,9 @@
    "label": "shots",
    "reason": "1+ shots in 8 of 8 games and all of his last 6. Averages 2.6. The opponent allows +17% shots against the league average.",
    "dropped": true,
-   "not_bet": "Dropped after news check: Doubtful with a knee problem: Xabi Alonso said he \"felt something on the knee\" after the Coventry game, and predicted lineups have him rested or facing a fitness check, though Chelsea are confident it isn't serious (Sky Sports, Sports Mole, Yahoo Sports)."
+   "not_bet": "Dropped after news check: Doubtful with a knee problem: Xabi Alonso said he \"felt something on the knee\" after the Coventry game, and predicted lineups have him rested or facing a fitness check, though Chelsea are confident it isn't serious (Sky Sports, Sports Mole, Yahoo Sports).",
+   "espn_id": "401879189",
+   "result": "W"
   },
   "sc:401879194:lead:7.5": {
    "id": "sc:401879194:lead:7.5",
@@ -2137,7 +2174,9 @@
    "avg": 11.5625,
    "selection": "Over 7.5 corners (Liverpool at Aston Villa)",
    "reason": "About 100% from both teams' last 8 and 8 league matches (76% all season). Their matches average 11.6 corners; their corners for and against point to about 11.6.",
-   "recent": 1.0
+   "recent": 1.0,
+   "espn_id": "401879194",
+   "result": "W"
   },
   "sc:401879193:lead:7.5": {
    "id": "sc:401879193:lead:7.5",
@@ -2163,7 +2202,9 @@
    "avg": 10.5625,
    "selection": "Over 7.5 corners (AFC Bournemouth at Crystal Palace)",
    "reason": "About 94% from both teams' last 8 and 8 league matches (82% all season). Their matches average 10.6 corners; their corners for and against point to about 10.6.",
-   "recent": 1.0
+   "recent": 1.0,
+   "espn_id": "401879193",
+   "result": "W"
   },
   "sg:401879188:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -2189,7 +2230,9 @@
    "hit": 0.8823529411764706,
    "selection": "Under 4.5 goals (Sunderland at Manchester United)",
    "reason": "About 88% from both teams' records this season. Manchester United and Sunderland games average 2.9 goals (17 and 17 league games).",
-   "recent": 0.9166666666666666
+   "recent": 0.9166666666666666,
+   "espn_id": "401879188",
+   "result": "W"
   },
   "sg:401879189:team_totals:Chelsea:0.5": {
    "sport": "soccer_epl",
@@ -2215,7 +2258,9 @@
    "hit": 0.8529411764705882,
    "selection": "Chelsea to score 1+",
    "reason": "About 85% from both teams' records this season. Ipswich Town and Chelsea games average 3.4 goals (17 and 17 league games).",
-   "recent": 0.8333333333333334
+   "recent": 0.8333333333333334,
+   "espn_id": "401879189",
+   "result": "W"
   }
  },
  "board": [
