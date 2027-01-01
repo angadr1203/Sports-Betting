@@ -1,0 +1,187 @@
+{
+ "date": "2027-01-01",
+ "pool": [
+  {
+   "id": "13207f9928ae7f8b9c7649a7cd22d9db:h2h::Everton:",
+   "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
+   "sport": "soccer_epl",
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "home": "Leeds United",
+   "away": "Everton",
+   "commence": "2027-01-01T20:00:00Z",
+   "market": "h2h",
+   "team": "Everton",
+   "player": null,
+   "point": null,
+   "selection": "Everton",
+   "book": "fanduel",
+   "odds": 4.7,
+   "american": "+370",
+   "fair_p": 0.2012,
+   "fair_american": "+397",
+   "ev": -0.0542,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [],
+   "notes": [],
+   "risk": 0
+  },
+  {
+   "id": "13207f9928ae7f8b9c7649a7cd22d9db:h2h::Leeds United:",
+   "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
+   "sport": "soccer_epl",
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "home": "Leeds United",
+   "away": "Everton",
+   "commence": "2027-01-01T20:00:00Z",
+   "market": "h2h",
+   "team": "Leeds United",
+   "player": null,
+   "point": null,
+   "selection": "Leeds United",
+   "book": "fanduel",
+   "odds": 1.8,
+   "american": "-125",
+   "fair_p": 0.5301,
+   "fair_american": "-113",
+   "ev": -0.0458,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [],
+   "notes": [],
+   "risk": 0
+  },
+  {
+   "id": "13207f9928ae7f8b9c7649a7cd22d9db:h2h::Draw:",
+   "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
+   "sport": "soccer_epl",
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "home": "Leeds United",
+   "away": "Everton",
+   "commence": "2027-01-01T20:00:00Z",
+   "market": "h2h",
+   "team": "Draw",
+   "player": null,
+   "point": null,
+   "selection": "Draw",
+   "book": "fanduel",
+   "odds": 3.5,
+   "american": "+250",
+   "fair_p": 0.2687,
+   "fair_american": "+272",
+   "ev": -0.0596,
+   "sharp": true,
+   "n_books": 2,
+   "flags": [],
+   "notes": [],
+   "risk": 0
+  }
+ ],
+ "built": [
+  "soccer"
+ ],
+ "experiment": "no_repeat",
+ "generated_at": "2026-12-31T21:46-06:00",
+ "credits_left": 498,
+ "log": [
+  "Odds API credits left this month: 500",
+  "Premier League: 1 games in window, 1 priced at FanDuel",
+  "No-repeat experiment (2026-12-30 to 2027-01-04): every pick is on one slip only",
+  "Goalscorers: 0 checked against FanDuel's price, 0 kept",
+  "Soccer player picks from game logs: 0 safe, 0 leads",
+  "Soccer goals picks from team results: 1 safe, 0 leads",
+  "Soccer injury feed unavailable ({'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}): injured players are not filtered out, check team news",
+  "Spare credits this month: up to 30 more today to price player legs at FanDuel"
+ ],
+ "picks": {
+  "sg:401879182:totals:Under:4.5": {
+   "sport": "soccer_epl",
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "home": "Leeds United",
+   "away": "Everton",
+   "commence": "2027-01-01T20:00Z",
+   "player": null,
+   "book": "fanduel",
+   "odds": null,
+   "american": "92%",
+   "fair_p": null,
+   "flags": [],
+   "notes": [
+    "Lower risk: 92% this season, 92% in the last 6."
+   ],
+   "avg": 2.333333333333333,
+   "id": "sg:401879182:totals:Under:4.5",
+   "market": "totals",
+   "team": "Under",
+   "point": 4.5,
+   "hit": 0.9166666666666666,
+   "selection": "Under 4.5 goals (Everton at Leeds United)",
+   "reason": "About 92% from both teams' records this season. Leeds United and Everton games average 2.3 goals (18 and 18 league games).",
+   "recent": 0.9166666666666666
+  }
+ },
+ "board": [
+  {
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "selection": "Leeds United",
+   "american": "-125",
+   "fair_p": 0.5301,
+   "ev": -0.0458,
+   "commence": "2027-01-01T20:00:00Z"
+  },
+  {
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "selection": "Draw",
+   "american": "+250",
+   "fair_p": 0.2687,
+   "ev": -0.0596,
+   "commence": "2027-01-01T20:00:00Z"
+  },
+  {
+   "league": "Premier League",
+   "event": "Everton at Leeds United",
+   "selection": "Everton",
+   "american": "+370",
+   "fair_p": 0.2012,
+   "ev": -0.0542,
+   "commence": "2027-01-01T20:00:00Z"
+  }
+ ],
+ "tiers": {
+  "safe": null,
+  "banker": null,
+  "hailmary": null,
+  "straight": [],
+  "value": [],
+  "props": [],
+  "profit": null,
+  "player_safe": [
+   "sg:401879182:totals:Under:4.5"
+  ],
+  "player_lead": [],
+  "warned": [],
+  "claude": []
+ },
+ "sports": {
+  "Soccer": {
+   "warned": [],
+   "safe": null,
+   "banker": null,
+   "hailmary": null,
+   "straight": [],
+   "value": [],
+   "player_safe": [
+    "sg:401879182:totals:Under:4.5"
+   ],
+   "player_lead": [],
+   "combo_safe": null,
+   "combo_value": null
+  }
+ }
+}

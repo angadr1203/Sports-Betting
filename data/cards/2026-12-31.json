@@ -82,7 +82,9 @@
     3.0
    ],
    "label": "assists",
-   "reason": "Reached 3+ in 32 of 32 games and all of his last 10. Averages 5.8. Bucks allow 19% more assists than average."
+   "reason": "Reached 3+ in 32 of 32 games and all of his last 10. Averages 5.8. Bucks allow 19% more assists than average.",
+   "espn_id": "401910227",
+   "result": "W"
   },
   "d1a909f847c9085dbe2bc5f154f47fe5:h2h::Indiana Pacers:": {
    "id": "d1a909f847c9085dbe2bc5f154f47fe5:h2h::Indiana Pacers:",
@@ -111,7 +113,10 @@
     "Out: Tyrese Haliburton, Quenton Jackson, Ben Sheppard"
    ],
    "notes": [],
-   "risk": 0.01
+   "risk": 0.01,
+   "espn_id": "401910229",
+   "result": "L",
+   "clv": -0.0812
   },
   "ps:401910234:Jalen Brunson:pra": {
    "sport": "basketball_nba",
@@ -200,7 +205,10 @@
     "Caution (Claude's read): Denver lost 113-101 at home to this same short-handed Minnesota team on Monday and is without Hachimura, Derrick Jones Jr., Brazile and Spencer Jones: close to a coin flip (ESPN injury report, AP preview)."
    ],
    "risk": 0.0,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910230",
+   "result": "W",
+   "clv": -0.0128
   },
   "pl:401910230:LaMelo Ball:pra": {
    "sport": "basketball_nba",
@@ -259,7 +267,9 @@
    "avg": 29.59259259259259,
    "boost": true,
    "reason": "Cleared 23.5 in 21 of 27 games, 9 of his last 10. Averages 29.6, 31.0 over his last 5. Take it at 23.5 or lower. Nuggets allow an average amount of points + rebounds + assists.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910230",
+   "result": "W"
   },
   "676fea61db81a60da331758e3f6c434b:h2h::Los Angeles Lakers:": {
    "id": "676fea61db81a60da331758e3f6c434b:h2h::Los Angeles Lakers:",
@@ -290,7 +300,10 @@
     "If Michael Porter Jr. (New Orleans Pelicans, 19 pts, 32.9 min a game) is ruled out, this gets stronger: still take it.",
     "If Saddiq Bey (New Orleans Pelicans, 14.3 pts, 28.4 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.01
+   "risk": 0.01,
+   "espn_id": "401910232",
+   "result": "W",
+   "clv": -0.0205
   },
   "ps:401910227:Onyeka Okongwu:pra": {
    "sport": "basketball_nba",
@@ -350,7 +363,9 @@
     20.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 32 of 32 games and all of his last 10. Averages 25.8. Bucks allow 16% more points + rebounds + assists than average."
+   "reason": "Reached 15+ in 32 of 32 games and all of his last 10. Averages 25.8. Bucks allow 16% more points + rebounds + assists than average.",
+   "espn_id": "401910227",
+   "result": "W"
   },
   "ps:401910232:Luka Doncic:pra": {
    "sport": "basketball_nba",
@@ -402,7 +417,9 @@
     43.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 30+ in 26 of 26 games and all of his last 10. Averages 50.4. Pelicans allow an average amount of points + rebounds + assists."
+   "reason": "Reached 30+ in 26 of 26 games and all of his last 10. Averages 50.4. Pelicans allow an average amount of points + rebounds + assists.",
+   "espn_id": "401910232",
+   "result": "W"
   },
   "ps:401910232:Austin Reaves:points": {
    "sport": "basketball_nba",
@@ -455,7 +472,9 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 27 of 27 games and all of his last 10. Averages 25.4. Pelicans allow an average amount of points."
+   "reason": "Reached 15+ in 27 of 27 games and all of his last 10. Averages 25.4. Pelicans allow an average amount of points.",
+   "espn_id": "401910232",
+   "result": "W"
   },
   "387a0bb14c3c956ac5d8064d804c8442:h2h::San Antonio Spurs:": {
    "id": "387a0bb14c3c956ac5d8064d804c8442:h2h::San Antonio Spurs:",
@@ -488,7 +507,10 @@
     "Caution (Claude's read): Charlotte is 9-1 in its last 10 with the East's fifth-best scoring defense, and the Spurs play again tomorrow in Washington, so the -370 price is thinner than the records suggest (AP preview, ESPN schedule)."
    ],
    "risk": 0.03,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910226",
+   "result": "W",
+   "clv": -0.0461
   },
   "ps:401910234:Karl-Anthony Towns:rebounds": {
    "sport": "basketball_nba",
@@ -602,7 +624,9 @@
    "label": "points",
    "avg": 11.857142857142858,
    "boost": true,
-   "reason": "Cleared 9.5 in 20 of 28 games, 9 of his last 10. Averages 11.9, 16.0 over his last 5. Take it at 9.5 or lower. Heat allow 6% more points than average."
+   "reason": "Cleared 9.5 in 20 of 28 games, 9 of his last 10. Averages 11.9, 16.0 over his last 5. Take it at 9.5 or lower. Heat allow 6% more points than average.",
+   "espn_id": "401910233",
+   "result": "L"
   },
   "66abf40b523ff6a4121e1f6b3576635e:h2h::Cleveland Cavaliers:": {
    "id": "66abf40b523ff6a4121e1f6b3576635e:h2h::Cleveland Cavaliers:",
@@ -630,7 +654,10 @@
     "Out: Jaylon Tyson, Nae'Qwan Tomlin"
    ],
    "notes": [],
-   "risk": 0.0
+   "risk": 0.0,
+   "espn_id": "401910228",
+   "result": "W",
+   "clv": -0.067
   },
   "3d321437ea99e86cb237f71333fad8fc:h2h::New York Knicks:": {
    "id": "3d321437ea99e86cb237f71333fad8fc:h2h::New York Knicks:",
@@ -758,7 +785,10 @@
     "If De'Andre Hunter (Sacramento Kings, 14.1 pts, 33.8 min a game) is ruled out, this gets stronger: still take it.",
     "If Keegan Murray (Sacramento Kings, 10.8 pts, 30.6 min a game) is ruled out, this gets stronger: still take it."
    ],
-   "risk": 0.0
+   "risk": 0.0,
+   "espn_id": "401910231",
+   "result": "W",
+   "clv": -0.0335
   },
   "ps:401910228:Donovan Mitchell:points": {
    "sport": "basketball_nba",
@@ -816,7 +846,9 @@
     32.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 25.2. Clippers allow 2% fewer points than average."
+   "reason": "Reached 15+ in 31 of 32 games and all of his last 10. Averages 25.2. Clippers allow 2% fewer points than average.",
+   "espn_id": "401910228",
+   "result": "W"
   },
   "pl:401910230:Rudy Gobert:points": {
    "sport": "basketball_nba",
@@ -877,7 +909,9 @@
    "label": "points",
    "avg": 9.9375,
    "boost": true,
-   "reason": "Cleared 7.5 in 24 of 32 games, 9 of his last 10. Averages 9.9, 16.0 over his last 5. Take it at 7.5 or lower. Nuggets allow 1% fewer points than average."
+   "reason": "Cleared 7.5 in 24 of 32 games, 9 of his last 10. Averages 9.9, 16.0 over his last 5. Take it at 7.5 or lower. Nuggets allow 1% fewer points than average.",
+   "espn_id": "401910230",
+   "result": "W"
   },
   "pl:401910228:James Harden:points": {
    "sport": "basketball_nba",
@@ -935,7 +969,9 @@
    "label": "points",
    "avg": 19.70967741935484,
    "boost": false,
-   "reason": "Cleared 15.5 in 22 of 31 games, 9 of his last 10. Averages 19.7, 23.6 over his last 5. Take it at 15.5 or lower. Clippers allow 2% fewer points than average."
+   "reason": "Cleared 15.5 in 22 of 31 games, 9 of his last 10. Averages 19.7, 23.6 over his last 5. Take it at 15.5 or lower. Clippers allow 2% fewer points than average.",
+   "espn_id": "401910228",
+   "result": "W"
   },
   "pl:401910233:Jared McCain:pra": {
    "sport": "basketball_nba",
@@ -997,7 +1033,9 @@
    "label": "points + rebounds + assists",
    "avg": 21.272727272727273,
    "boost": true,
-   "reason": "Cleared 17.5 in 25 of 33 games, 10 of his last 10. Averages 21.3, 29.2 over his last 5. Take it at 17.5 or lower. Heat allow 6% more points + rebounds + assists than average."
+   "reason": "Cleared 17.5 in 25 of 33 games, 10 of his last 10. Averages 21.3, 29.2 over his last 5. Take it at 17.5 or lower. Heat allow 6% more points + rebounds + assists than average.",
+   "espn_id": "401910233",
+   "result": "W"
   },
   "8d621fd7ab8d2863f8d1423ea8953741:h2h::Oklahoma City Thunder:": {
    "id": "8d621fd7ab8d2863f8d1423ea8953741:h2h::Oklahoma City Thunder:",
@@ -1028,7 +1066,10 @@
     "Caution (Claude's read): Oklahoma City is missing Holmgren, Jalen Williams, Mitchell, Wallace and Sorber against a Heat team with no main-rotation absences that beat it 123-113 on Nov. 22: close to a coin flip (ESPN injury report, AP preview)."
    ],
    "risk": 0.0,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910233",
+   "result": "W",
+   "clv": -0.0171
   },
   "ps:401910230:Jaden McDaniels:pra": {
    "sport": "basketball_nba",
@@ -1089,7 +1130,9 @@
     26.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 15+ in 32 of 33 games and all of his last 10. Averages 27.7. Nuggets allow an average amount of points + rebounds + assists."
+   "reason": "Reached 15+ in 32 of 33 games and all of his last 10. Averages 27.7. Nuggets allow an average amount of points + rebounds + assists.",
+   "espn_id": "401910230",
+   "result": "W"
   },
   "1cb16ad5e5d0dd34d9655220b5be52a7:h2h::Atlanta Hawks:": {
    "id": "1cb16ad5e5d0dd34d9655220b5be52a7:h2h::Atlanta Hawks:",
@@ -1119,7 +1162,10 @@
    "notes": [
     "Caution: the opponent has 4 players out, so much of this price comes from their absences. Depleted benches can shoot hot: a straight, not a parlay leg."
    ],
-   "risk": 0.02
+   "risk": 0.02,
+   "espn_id": "401910227",
+   "result": "W",
+   "clv": -0.0178
   },
   "pl:401910234:Devin Booker:pra": {
    "sport": "basketball_nba",
@@ -1244,7 +1290,9 @@
    "label": "points",
    "avg": 22.575757575757574,
    "boost": false,
-   "reason": "Cleared 18.5 in 25 of 33 games, 8 of his last 10. Averages 22.6, 22.2 over his last 5. Take it at 18.5 or lower. Kings allow 2% fewer points than average."
+   "reason": "Cleared 18.5 in 25 of 33 games, 8 of his last 10. Averages 22.6, 22.2 over his last 5. Take it at 18.5 or lower. Kings allow 2% fewer points than average.",
+   "espn_id": "401910231",
+   "result": "W"
   }
  },
  "board": [
