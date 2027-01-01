@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "id": "ps:401910239:Kevin Durant:pra",
+  "action": "caution",
+  "reason": "Kept: he has reached 15 in all 32 games (season low 18) and had 24 in 33 minutes of Tuesday's 18-point loss; he's off the injury report after resting Wednesday. The risk is an early exit, with Houston a 13.5-point favourite and Flagg doubtful (ESPN injury report, game log)."
+ },
+ {
+  "id": "73848306120bddb1683f27c1ce84357a:h2h::Houston Rockets:",
+  "action": "caution",
+  "reason": "Much of this price is Dallas's absences: Irving, Washington and Lively are out, and Flagg, Gafford and Martin are doubtful. Houston has lost three straight, and Dallas had won five in a row and beat it on Oct. 31; recheck if Flagg is cleared (ESPN injury report, AP preview)."
+ },
+ {
+  "id": "6aaf2faa33b42f9639075b084d480ddb:h2h::San Antonio Spurs:",
+  "action": "caution",
+  "reason": "Second night of a back-to-back after Thursday's 115-93 win over Charlotte, and part of the price is Washington missing George, Porzingis and Green with Sarr questionable; confirm Wembanyama is playing (ESPN scoreboard and injury report)."
+ },
+ {
+  "id": "8e77ce35933c6111ecd32e5cfd7bf93f:h2h::Philadelphia 76ers:",
+  "action": "caution",
+  "reason": "Edgecombe (back) and Caldwell-Pope (toe) are questionable, and Philadelphia is 4-6 in its last 10; part of the price is Milwaukee missing Turner, Kuzma, Jaquez and Rollins on a back-to-back (ESPN injury report, AP preview)."
+ },
+ {
+  "id": "1ab2241c43e97bc22420e000a1521e9e:h2h::Boston Celtics:",
+  "action": "caution",
+  "reason": "Tatum and Mitchell Robinson are questionable for rest, with Boston playing again tomorrow in Portland; part of the price is Utah missing Bailey, Peterson, Nurkic, Hayes and Green (ESPN injury report and schedule)."
+ },
+ {
+  "id": "fd7f1e2627194d4c3aac56e52b2313f2:h2h::Detroit Pistons:",
+  "action": "caution",
+  "reason": "Detroit is without Cunningham, and much of this price is Orlando missing Banchero and Wagner on a back-to-back; Orlando still won 135-110 last night without them (ESPN injury report and scoreboard)."
+ },
+ {
+  "id": "ps:401910235:Dylan Harper:pra",
+  "action": "caution",
+  "reason": "He scored 4 on Dec. 25 and 6 last night, finishing with 16 and 19 points + rebounds + assists, close to this line, and it's the second night of a back-to-back with the Spurs favoured by 12.5 (ESPN game log)."
+ },
+ {
+  "id": "pl:401910235:Julian Champagnie:pra",
+  "action": "caution",
+  "reason": "Second night of a back-to-back after 36 minutes, with the Spurs favoured by 12.5; he finished with 15 last night and 14 on Christmas, barely over this line (ESPN game log)."
+ },
+ {
+  "id": "ps:401910240:Neemias Queta:rebounds",
+  "action": "caution",
+  "reason": "He played only 23 and 20 minutes in his last two games while Mitchell Robinson took 20 and 19, and had 5 rebounds on Wednesday; safer if Robinson (questionable, rest) sits (ESPN box scores and injury report)."
+ }
+]

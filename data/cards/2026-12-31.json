@@ -175,7 +175,8 @@
    ],
    "label": "points + rebounds + assists",
    "reason": "Reached 20+ in 32 of 32 games and all of his last 10. Averages 34.7. Suns allow 1% more points + rebounds + assists than average.",
-   "espn_id": "401910234"
+   "espn_id": "401910234",
+   "result": "W"
   },
   "ca33b55d99e905c3ed048ef900ce25c4:h2h::Denver Nuggets:": {
    "id": "ca33b55d99e905c3ed048ef900ce25c4:h2h::Denver Nuggets:",
@@ -569,7 +570,8 @@
    ],
    "label": "rebounds",
    "reason": "Reached 10+ in 31 of 31 games and all of his last 10. Averages 13.4. Suns allow an average amount of rebounds.",
-   "espn_id": "401910234"
+   "espn_id": "401910234",
+   "result": "W"
   },
   "pl:401910233:Aday Mara:points": {
    "sport": "basketball_nba",
@@ -692,7 +694,9 @@
    ],
    "risk": 0.01,
    "caution": true,
-   "espn_id": "401910234"
+   "espn_id": "401910234",
+   "result": "L",
+   "clv": -0.0697
   },
   "pl:401910234:Miles Bridges:pra": {
    "sport": "basketball_nba",
@@ -758,7 +762,8 @@
    "boost": true,
    "reason": "Cleared 19.5 in 26 of 33 games, 9 of his last 10. Averages 25.2, 28.2 over his last 5. Take it at 19.5 or lower. Knicks allow 3% more points + rebounds + assists than average.",
    "caution": true,
-   "espn_id": "401910234"
+   "espn_id": "401910234",
+   "result": "W"
   },
   "b7ccf8b2dade04b0ca055b43a1591b9b:h2h::Brooklyn Nets:": {
    "id": "b7ccf8b2dade04b0ca055b43a1591b9b:h2h::Brooklyn Nets:",
@@ -1235,7 +1240,8 @@
    "boost": true,
    "reason": "Cleared 28.5 in 26 of 33 games, 9 of his last 10. Averages 35.0, 40.0 over his last 5. Take it at 28.5 or lower. Knicks allow 3% more points + rebounds + assists than average.",
    "caution": true,
-   "espn_id": "401910234"
+   "espn_id": "401910234",
+   "result": "W"
   },
   "pl:401910231:Julius Randle:points": {
    "sport": "basketball_nba",
