@@ -1,0 +1,32 @@
+[
+ {
+  "id": "pl:401874986:Adrien Rabiot:goal_or_assist",
+  "action": "drop",
+  "reason": "Still training apart from the squad with the muscle injury that kept him out against Napoli and Como, and expected to miss Monza and return against Fiorentina on Jan. 5 (Goal.com Italy, Calciomercato)."
+ },
+ {
+  "id": "ps:401875076:Paulo Dybala:shots",
+  "action": "drop",
+  "reason": "Expected on the bench, with Soule and Mora predicted behind Malen (Fantamaster predicted lineup; Goal.com Italy also has him at risk of being benched)."
+ },
+ {
+  "id": "pl:401882754:Lamine Yamal:shots",
+  "action": "caution",
+  "reason": "Back from a hamstring injury that kept him out of Barcelona's last three league games; he's predicted to start, but an early substitution would make 3 shots harder (OK Diario, ESPN match rosters)."
+ },
+ {
+  "id": "4702c08839779282168d2aa43c5574e3:h2h::Barcelona:",
+  "action": "caution",
+  "reason": "Away derby against an Espanyol side unbeaten in its last six league games with four clean sheets; Barcelona is without Frenkie de Jong, Christensen and the suspended Gerard Martin, and keeper Joan Garcia is a doubt (Spanish previews, ESPN results)."
+ },
+ {
+  "id": "c56867f3f674ea9250a42bfb53903091:double_chance::AC Milan:",
+  "action": "caution",
+  "reason": "Monza has won three straight, including 2-0 over Como and 2-1 at Juventus, and Milan is expected to be without Rabiot, Gila, Gabbia, Estupinan, Saelemaekers and Chukwueze (Tuttosport via SempreMilan, ESPN results)."
+ },
+ {
+  "id": "0adfaae378e6b3c226a470a9b771409e:h2h::Liverpool:",
+  "action": "caution",
+  "reason": "Van Dijk is ruled out, with Bradley, Ekitike and Endo also missing, and Liverpool has drawn six of 18 league games, including 0-0 at home to Leeds on Dec. 12 (ESPN, Squawka preview)."
+ }
+]

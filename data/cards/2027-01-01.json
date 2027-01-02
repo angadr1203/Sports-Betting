@@ -166,7 +166,9 @@
    "label": "points + rebounds + assists",
    "avg": 21.457142857142856,
    "boost": true,
-   "reason": "Cleared 16.5 in 26 of 35 games, 9 of his last 10. Averages 21.5, 26.8 over his last 5. Take it at 16.5 or lower. 76ers allow 7% more points + rebounds + assists than average."
+   "reason": "Cleared 16.5 in 26 of 35 games, 9 of his last 10. Averages 21.5, 26.8 over his last 5. Take it at 16.5 or lower. 76ers allow 7% more points + rebounds + assists than average.",
+   "espn_id": "401910238",
+   "result": "W"
   },
   "ps:401910240:Neemias Queta:rebounds": {
    "sport": "basketball_nba",
@@ -353,7 +355,9 @@
    "avg": 17.027027027027028,
    "boost": true,
    "reason": "Cleared 13.5 in 27 of 37 games, 9 of his last 10. Averages 17.0, 17.2 over his last 5. Take it at 13.5 or lower. Wizards allow 16% more points + rebounds + assists than average.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910235",
+   "result": "P"
   },
   "ps:401910238:LeBron James:pra": {
    "sport": "basketball_nba",
@@ -404,7 +408,9 @@
     30.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 24 of 25 games and all of his last 10. Averages 31.4. Bucks allow 18% more points + rebounds + assists than average."
+   "reason": "Reached 20+ in 24 of 25 games and all of his last 10. Averages 31.4. Bucks allow 18% more points + rebounds + assists than average.",
+   "espn_id": "401910238",
+   "result": "W"
   },
   "4bf3ad85e25b0ca7e0a5a6931312fc6c:h2h::Toronto Raptors:": {
    "id": "4bf3ad85e25b0ca7e0a5a6931312fc6c:h2h::Toronto Raptors:",
@@ -435,7 +441,10 @@
    "notes": [
     "If Immanuel Quickley (18 pts, 32.1 min a game) is ruled out, don't take this: find a replacement leg."
    ],
-   "risk": 0.04
+   "risk": 0.04,
+   "espn_id": "401910237",
+   "result": "W",
+   "clv": -0.0353
   },
   "ps:401910239:Alperen Sengun:points": {
    "sport": "basketball_nba",
@@ -493,7 +502,8 @@
     23.0
    ],
    "label": "points",
-   "reason": "Reached 15+ in 29 of 30 games and all of his last 10. Averages 23.0. Mavericks allow 4% more points than average."
+   "reason": "Reached 15+ in 29 of 30 games and all of his last 10. Averages 23.0. Mavericks allow 4% more points than average.",
+   "espn_id": "401910239"
   },
   "ps:401910235:Dylan Harper:pra": {
    "sport": "basketball_nba",
@@ -554,7 +564,9 @@
    ],
    "label": "points + rebounds + assists",
    "reason": "Reached 15+ in 29 of 30 games and all of his last 10. Averages 28.3. Wizards allow 16% more points + rebounds + assists than average.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910235",
+   "result": "W"
   },
   "ps:401910240:Lauri Markkanen:rebounds": {
    "sport": "basketball_nba",
@@ -659,7 +671,9 @@
     37.0
    ],
    "label": "points + rebounds + assists",
-   "reason": "Reached 20+ in 33 of 33 games and all of his last 10. Averages 33.5. Bucks allow 18% more points + rebounds + assists than average."
+   "reason": "Reached 20+ in 33 of 33 games and all of his last 10. Averages 33.5. Bucks allow 18% more points + rebounds + assists than average.",
+   "espn_id": "401910238",
+   "result": "W"
   },
   "fd7f1e2627194d4c3aac56e52b2313f2:h2h::Detroit Pistons:": {
    "id": "fd7f1e2627194d4c3aac56e52b2313f2:h2h::Detroit Pistons:",
@@ -691,7 +705,10 @@
     "Caution (Claude's read): Detroit is without Cunningham, and much of this price is Orlando missing Banchero and Wagner on a back-to-back; Orlando still won 135-110 last night without them (ESPN injury report and scoreboard)."
    ],
    "risk": 0.01,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910236",
+   "result": "W",
+   "clv": -0.0376
   },
   "73848306120bddb1683f27c1ce84357a:h2h::Houston Rockets:": {
    "id": "73848306120bddb1683f27c1ce84357a:h2h::Houston Rockets:",
@@ -724,7 +741,8 @@
     "Caution (Claude's read): Much of this price is Dallas's absences: Irving, Washington and Lively are out, and Flagg, Gafford and Martin are doubtful. Houston has lost three straight, and Dallas had won five in a row and beat it on Oct. 31; recheck if Flagg is cleared (ESPN injury report, AP preview)."
    ],
    "risk": 0.04,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910239"
   },
   "pl:401910237:RJ Barrett:points": {
    "sport": "basketball_nba",
@@ -777,7 +795,9 @@
    "label": "points",
    "avg": 20.625,
    "boost": true,
-   "reason": "Cleared 15.5 in 20 of 24 games, 9 of his last 10. Averages 20.6, 23.6 over his last 5. Take it at 15.5 or lower. Clippers allow 1% fewer points than average."
+   "reason": "Cleared 15.5 in 20 of 24 games, 9 of his last 10. Averages 20.6, 23.6 over his last 5. Take it at 15.5 or lower. Clippers allow 1% fewer points than average.",
+   "espn_id": "401910237",
+   "result": "W"
   },
   "ps:401910239:Kevin Durant:pra": {
    "sport": "basketball_nba",
@@ -840,7 +860,8 @@
    "label": "points + rebounds + assists",
    "reason": "Reached 15+ in 32 of 32 games and all of his last 10. Averages 29.8. Mavericks allow 3% more points + rebounds + assists than average.",
    "warning": "Riskier than the rules allow: PRA in a lopsided game (starters may sit late). Kept for his form; check the matchup.",
-   "caution": true
+   "caution": true,
+   "espn_id": "401910239"
   },
   "8e77ce35933c6111ecd32e5cfd7bf93f:h2h::Philadelphia 76ers:": {
    "id": "8e77ce35933c6111ecd32e5cfd7bf93f:h2h::Philadelphia 76ers:",
@@ -874,7 +895,10 @@
     "Caution (Claude's read): Edgecombe (back) and Caldwell-Pope (toe) are questionable, and Philadelphia is 4-6 in its last 10; part of the price is Milwaukee missing Turner, Kuzma, Jaquez and Rollins on a back-to-back (ESPN injury report, AP preview)."
    ],
    "risk": 0.05,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910238",
+   "result": "W",
+   "clv": -0.0943
   },
   "1ab2241c43e97bc22420e000a1521e9e:h2h::Boston Celtics:": {
    "id": "1ab2241c43e97bc22420e000a1521e9e:h2h::Boston Celtics:",
@@ -940,7 +964,10 @@
     "Caution (Claude's read): Second night of a back-to-back after Thursday's 115-93 win over Charlotte, and part of the price is Washington missing George, Porzingis and Green with Sarr questionable; confirm Wembanyama is playing (ESPN scoreboard and injury report)."
    ],
    "risk": 0.04,
-   "caution": true
+   "caution": true,
+   "espn_id": "401910235",
+   "result": "W",
+   "clv": -0.069
   },
   "sg:401879182:totals:Under:4.5": {
    "sport": "soccer_epl",
@@ -966,7 +993,9 @@
    "hit": 0.9166666666666666,
    "selection": "Under 4.5 goals (Everton at Leeds United)",
    "reason": "About 92% from both teams' records this season. Leeds United and Everton games average 2.3 goals (18 and 18 league games).",
-   "recent": 0.9166666666666666
+   "recent": 0.9166666666666666,
+   "espn_id": "401879182",
+   "result": "W"
   }
  },
  "board": [
